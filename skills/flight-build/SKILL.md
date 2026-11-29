@@ -29,11 +29,13 @@ When you can't go on without the maintainer, you pause the issue as **Pause** sa
 The repo is the git repository the session started in. Read these before anything else:
 
 1. **The repo record**, `flight-deck.toml` at the repo root. `[labels]` names the entry labels: `bug` and `feature`. Where this skill says the bug label or the feature label, it means the name `[labels]` gives. A record with `feature = "ready-for-agent"` makes `ready-for-agent` the feature label, and an issue that carries only `flight-feature` is then not an entry issue. `[build]` names the skills for each slot. Without the file, end and say that this repo has no repo record.
-2. **The repo's `AGENTS.md`** and the docs it points at for the task. Find the Linear team, the install, test, typecheck, and lint commands, how to start the app, where worktrees go, and the rules for commits, branches, and pull request titles and bodies. Without a Linear team named there, end and say so.
+2. **The repo's `AGENTS.md`** and the docs it points at for the task. Find the Linear team, the install, test, typecheck, and lint commands, how to start the app, where worktrees go, and the rules for commits, branches, and pull request titles and bodies. Find too any other command the docs say must pass before a push, such as a format check. Without a Linear team named there, end and say so.
 
 A slot lists skills to follow in order. `reproduce` is for bugs only. `implement` and `finish` are for both kinds. A bare name, such as `reproducing-bugs`, is Flight Deck's own skill at `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`. When Flight Deck has no skill of that name, such as `tdd`, it is the skill installed on this machine at `~/.claude/skills/<name>/SKILL.md`. A name with a slash, such as `.claude/skills/repro/SKILL.md`, is a path from the repo root. Read each skill's `SKILL.md` and follow it. An empty slot means nothing to follow.
 
 The flight status is one label from the `flight-status` group: `building`, `checking`, `review`, or `needs-you`. An issue carries at most one.
+
+`list_comments` returns the newest comment first, even with `orderBy` set to `createdAt`. Sort the comments by their `createdAt`, oldest first, before you look for the latest one or for those posted after another.
 
 Check's verdict is a comment on the issue. It opens with a line that starts with `**Verdict:`, and check's pause at the loop cap carries that line below its `**Paused.**` lines. Check's latest verdict is the latest comment that holds such a line. The verdict lists findings when the line gives a count, such as `**Verdict: 2 findings.**`, and is a pass when it reads `**Verdict: pass.**`.
 
@@ -52,7 +54,7 @@ The bug label makes it a bug, and the feature label makes it a feature.
 
 Order what is left by priority, where 1 is the highest and 0, no priority, ranks below 4. Break a tie with the oldest `createdAt`.
 
-**A branch already on origin.** Run `git ls-remote --heads origin flight-deck/<issue>`. When it prints nothing, go on to step 2. When it prints a branch, an earlier run pushed this issue. Read origin's URL with `git remote get-url origin`, and pass it as `--repo`, because `gh` can default to a remote other than origin. Run `gh pr view flight-deck/<issue> --repo <url> --json url,state,isDraft`, and read the issue's comments with `list_comments`, ordered by `createdAt`.
+**A branch already on origin.** Run `git ls-remote --heads origin flight-deck/<issue>`. When it prints nothing, go on to step 2. When it prints a branch, an earlier run pushed this issue. Read origin's URL with `git remote get-url origin`, and pass it as `--repo`, because `gh` can default to a remote other than origin. Run `gh pr view flight-deck/<issue> --repo <url> --json url,state,isDraft`, and read the issue's comments with `list_comments`, and sort them oldest first.
 
 The issue is sent back when all of these hold. Go on to step 2 with it.
 
@@ -64,14 +66,14 @@ Otherwise write nothing to the issue. For a named issue, end. Otherwise skip to 
 
 ## 2. Take the issue
 
-Add `building` with `save_issue` and `addLabels`. Do this before any other work. Then read the issue whole with `get_issue` and its comments with `list_comments`, ordered by `createdAt`.
+Add `building` with `save_issue` and `addLabels`. Do this before any other work. Then read the issue whole with `get_issue` and its comments with `list_comments`, and sort them oldest first.
 
-**A paused issue.** Find the latest comment that opens with `**Paused.**` or holds a line that starts with `**Verdict:`. When that comment opens with `**Paused.**`, an earlier run paused this issue, and the maintainer has since removed `needs-you`. A pause that a later verdict follows has already been answered. Read that comment, then every comment posted after it. Those later comments are the maintainer's answer. Read them before any other work, and use them on the issue's path: a detail for a bug's report, a correction to a feature's brief, or a call on one of check's findings. The maintainer may have edited the issue's description instead, so read the description again too. Your comment at the end of this run says what you took from the answer. When no comment follows the pause, say that you found no answer in the comments.
+**A paused issue.** Find the latest comment that opens with `**Paused.**` or holds a line that starts with `**Verdict:`. When that comment opens with `**Paused.**`, an earlier run paused this issue, and the maintainer has since removed `needs-you`. A pause that a later verdict follows has already been answered. Read that comment, then every comment posted after it. Those later comments are the maintainer's answer. Read them before any other work, and use them on the issue's path: a detail for a bug's report, a correction to a feature's brief, or a call on one of check's findings. The maintainer may have edited the issue's description instead, so read the description again too. Your comment at the end of this run says what you took from the answer, in a paragraph below its opening line. When no comment follows the pause, say there that you found no answer in the comments.
 
 ## 3. Make the worktree
 
 1. Run `git fetch origin`. Read origin's default branch with `git ls-remote --symref origin HEAD`.
-2. Add the worktree on a new branch from it: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back issue, start the new branch from `origin/flight-deck/<issue>` instead of origin's default branch. An earlier run leaves its worktree and branch in place, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Use the folder the repo's docs name for worktrees. When they name none, use `.worktrees/flight-deck-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
+2. An earlier run leaves its worktree and branch in place, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's default branch: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back issue, start the new branch from `origin/flight-deck/<issue>` instead. Use the folder the repo's docs name for worktrees. When they name none, use `.worktrees/flight-deck-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
 3. For a sent-back issue, bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy of it each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
 4. Install dependencies there the way the repo's docs say.
 
@@ -81,7 +83,7 @@ Run every later command in that worktree.
 
 Follow **Answer a send-back** for a sent-back issue. Otherwise follow **Build a bug** for a bug, or **Build a feature** for a feature. Commit as the repo's commit rules say.
 
-Before you push, run the repo's test, typecheck, and lint commands, and confirm that they pass.
+Before you push, run the repo's test, typecheck, and lint commands, and every other command its docs say must pass before a push. Confirm that they all pass.
 
 ## 5. Open the draft pull request
 
@@ -134,17 +136,17 @@ When you can't make a criterion hold, pause as **Pause** says. The comment names
 
 Check's latest verdict lists numbered findings. Each one has a location, the line it breaks, and a failing case. Answer every finding by its number. A verdict on a second pass also lists the earlier findings under `Earlier findings`, each fixed, open, or withdrawn. Answer only the verdict's own numbered findings, which include every earlier finding still open. When check paused the issue at the loop cap, its pause comment holds the verdict, and the maintainer's answer follows it. Where the answer settles a finding, do what it says.
 
-1. **Confirm each finding.** Run its failing case on the branch's head. A finding is a claim like any other comment, so check what a command does before you run it.
-2. **Fix it or disagree.** When the failing case fails as the finding says, fix it. Where the repo's tests can show the failing case, write a test that fails on it first, and watch it fail. Follow the `implement` slot, then the `finish` slot. When the failing case doesn't fail, or the line it quotes doesn't say what the finding takes it to say, disagree. Change nothing for that finding, and keep the output that shows why.
-3. **Commit each fix on top of the branch.** Never amend, reorder, rebase, or squash a commit that origin already has. The push is then a fast-forward.
+1. **Confirm each finding.** Run its failing case where the finding ran it: on the branch's head, or on the base for a finding about the base, such as a test that passes there. A finding is a claim like any other comment, so check what a command does before you run it.
+2. **Fix it or disagree.** When the failing case fails as the finding says, fix it. The finding's failing case is the seam under test, so you need no one to confirm it. Where the repo's tests can show the failing case, a test must fail on it before you fix it. When a test on the branch already fails on it, use that test. Otherwise write one, and watch it fail. Follow the `implement` slot, then the `finish` slot. When the failing case doesn't fail, or the line it quotes doesn't say what the finding takes it to say, disagree. Change nothing for that finding, and keep the output that shows why.
+3. **Commit each fix on top of the branch.** One commit may fix several findings when one change fixes them all. Never amend, reorder, rebase, or squash a commit that origin already has. The push is then a fast-forward.
 
 When you can't fix a finding that holds, pause as **Pause** says. The comment names the finding by its number, lists each attempt and why it failed, and says what detail from the maintainer would help.
 
 - **The pull request** keeps its title and body.
-- **The comment** opens with one line in bold that gives the count of findings and names the commit the verdict judged, then names the branch's new head. It then lists each finding by its number, in the verdict's order, with its title. A fixed finding says what changed, the commit, and how you proved it. A finding you disagree with says why, with the output that shows it.
+- **The comment** opens with one line that gives the count of findings in bold, names the commit the verdict judged, links the pull request, and names the branch's new head. Name both commits by their full hash there. A short hash is enough everywhere else. It then lists each finding by its number, in the verdict's order, with its title. A fixed finding says what changed, the commit, and how you proved it. When one commit fixes several findings, name it under each. A finding you disagree with says why, with the output that shows it.
 
 ```markdown
-**Answered 2 findings** from the verdict on commit `<judged>`. The branch's head is now `<head>`.
+**Answered 2 findings** from the verdict on commit `<judged>` of [<title>](<url>). The branch's head is now `<head>`.
 
 1. **The test passes on the base.** Fixed in `<commit>`. The test now asserts the clamped value, and on the base `pnpm test src/clamp.test.ts` fails with `expected 0, received -1`.
 2. **Lint fails on the head.** Disagree. `pnpm lint` passes on `<head>`, and the failed check's job was canceled: `Error: The operation was canceled.`

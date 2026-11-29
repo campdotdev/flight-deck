@@ -65,7 +65,7 @@ A check whose `bucket` is `fail` or `cancel` is a finding. Read its log with `gh
 
 ## 3. Read the issue and the diff
 
-Read the issue whole with `get_issue`, and its comments with `list_comments`, ordered by `createdAt`. From build's comments, note only the latest test they name and the command build ran it with.
+Read the issue whole with `get_issue`, and its comments with `list_comments`. `list_comments` returns the newest comment first, even with `orderBy` set to `createdAt`. Sort the comments by their `createdAt`, oldest first, before you look for the latest one or for those posted after another. For a bug, note from build's comments only the bug's test and the command build ran it with. Build's answers to a send-back can name other tests, and those are not the bug's test.
 
 **An earlier verdict.** Your verdicts open with a line that starts with `**Verdict:`, and your pause at the loop cap carries that line below its `**Paused.**` lines. Find the latest comment that holds such a line. When its line gives a count of findings, such as `**Verdict: 2 findings.**`, build has answered a send-back, and this run is a second pass. Keep that verdict's commit and its findings for step 7.
 
@@ -120,14 +120,16 @@ Check's rules, for findings that come from step 2 or step 5:
 - "The repo's test, typecheck, and lint commands pass on the head, or fail on the base too."
 - "Each acceptance criterion holds on the head."
 
-Treat what each review skill reports as a guess. Re-read the lines and confirm the case yourself before a finding goes in the verdict. Keep only the findings that have all four parts. A judgement call, such as a possible code smell, is not a finding. From `ponytail-review`, keep only the findings its `Verdict:` line names.
+Treat what each review skill reports as a guess. Re-read the lines and confirm the case yourself before a finding goes in the verdict. Keep only the findings that have all four parts. A judgement call, such as a possible code smell, is not a finding. From `ponytail-review`, keep only the findings its `Verdict:` line names. When it prints no `Verdict:` line, such as `Looks good. Ship.`, it found nothing.
+
+When several failing cases share one cause, make them one finding, and list each failing case under it. Build then fixes the cause once.
 
 Every finding sends the issue back to build, so leave out style taste, hypotheticals, and problems in code the diff neither changes nor breaks.
 
-**Earlier findings.** A second pass judges the head in full, as a first pass does: steps 5 and 6 run on the whole diff from the base, not only on the commits since the earlier verdict. Then run each earlier finding's failing case on the head, and give the finding one of three states:
+**Earlier findings.** A second pass judges the head in full, as a first pass does: steps 5 and 6 run on the whole diff from the base, not only on the commits since the earlier verdict. Then run each earlier finding's failing case again where it ran: on the head, or on the base for a finding about the base. Give the finding one of three states:
 
-- **Fixed**: the failing case no longer fails.
-- **Open**: the failing case still fails. The finding goes in this verdict again, with a new number.
+- **Fixed**: the failing case no longer shows the problem anywhere. A command that failed now passes in full. A failed CI check now passes. A bug's test that passed on the base now fails there for the reason the report gives.
+- **Open**: the failing case still shows the problem, even on another line or in another assertion. The finding goes in this verdict again, with a new number.
 - **Withdrawn**: re-reading the lines shows the finding never held, such as a quoted line that doesn't say what the finding took it to say. Say why.
 
 ## 8. Post the verdict and move the issue
@@ -153,7 +155,7 @@ Then remove the worktree with `git worktree remove --force <folder>`, end, and g
 
 ### The verdict comment
 
-Open it with one line in bold that names the result, then name the head commit in full and link the pull request:
+Open it with one line in bold that names the result, then name the head commit by its full hash and link the pull request. A short hash is enough everywhere else, except for the earlier verdict's head below.
 
 ```markdown
 **Verdict: pass.** Judged commit `<head>` of [<title>](<url>).
@@ -163,7 +165,7 @@ Open it with one line in bold that names the result, then name the head commit i
 **Verdict: 2 findings.** Judged commit `<head>` of [<title>](<url>).
 ```
 
-On a second pass, list the earlier findings below that line, under their numbers in the earlier verdict, each with its state from step 7:
+On a second pass, list the earlier findings below that line, under their numbers in the earlier verdict, each with its state from step 7. Name the earlier verdict's head by its full hash:
 
 ```markdown
 Earlier findings, from the verdict on commit `<earlier head>`:
@@ -189,10 +191,10 @@ When a step above says to pause, follow the pause step in `${CLAUDE_PLUGIN_ROOT}
 - The flight status to remove is `checking`.
 - The maintainer resumes the issue by replacing `needs-you` with `checking`, which sends it back to check. At the loop cap, the maintainer resumes it by removing `needs-you` instead, and build then takes it again.
 
-At the loop cap, the comment's opening sentences say that the findings below are still open after 3 verdicts, and ask the maintainer to answer each one. Below them, put the whole verdict, as **The verdict comment** says, from its `**Verdict:` line on. Build reads the findings from it.
+At the loop cap, the comment's opening sentences say how many verdicts with findings check has posted since the maintainer last answered, counting this one: the send-back count plus 1. They say that the findings below are still open, and ask the maintainer to answer each one. Below them, put the whole verdict, as **The verdict comment** says, from its `**Verdict:` line on. Build reads the findings from it.
 
 ```markdown
-**Paused.** These findings are still open after 3 verdicts with findings. Answer each one in a comment, such as how build should fix it or that build should drop it, then remove `needs-you`, and build takes the issue again.
+**Paused.** These findings are still open after <count> verdicts with findings. Answer each one in a comment, such as how build should fix it or that build should drop it, then remove `needs-you`, and build takes the issue again.
 
 **Verdict: 1 finding.** Judged commit `<head>` of [<title>](<url>).
 ```
