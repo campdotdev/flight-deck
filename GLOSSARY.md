@@ -87,8 +87,12 @@ _Avoid_: Approval, review
 One numbered problem in a verdict that sends work back, with the line it breaks and a failing case.
 _Avoid_: Issue (that word means a Linear issue), comment, nit
 
+**Send-back**:
+Check's move when its verdict lists findings. Check removes the issue's flight status, and build then takes the issue again and answers each finding on the same pull request.
+_Avoid_: Rejection, retry
+
 **Loop cap**:
-The limit of 3 trips back to build before check pauses an issue.
+The limit of 2 send-backs for one issue. On the third verdict with findings, check pauses the issue in place of a send-back, and the count starts again once the maintainer answers.
 _Avoid_: Retry limit
 
 **Review bot**:

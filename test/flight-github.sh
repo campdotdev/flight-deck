@@ -125,6 +125,18 @@ test_push_never_rewrites_a_pushed_commit() {
 	[ "$(remote_sha flight-deck/SHA-12)" = "$pushed" ] || fail "origin's commit was replaced" || return 1
 }
 
+test_push_adds_commits_to_a_pushed_branch() {
+	on_issue_branch_with_a_commit SHA-12
+	run push SHA-12
+	[ -n "$(remote_sha flight-deck/SHA-12)" ] || fail "the first push failed" || return 1
+	echo answer >answer.txt
+	git add answer.txt
+	git commit -q -m answer
+	run push SHA-12
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	[ "$(remote_sha flight-deck/SHA-12)" = "$(git rev-parse HEAD)" ] || fail "origin lacks the new commit" || return 1
+}
+
 test_push_sends_no_tags_under_follow_tags() {
 	on_issue_branch_with_a_commit SHA-12
 	git tag -a v9 -m unreleased
