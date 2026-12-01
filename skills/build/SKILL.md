@@ -1,11 +1,11 @@
 ---
-name: flight-build
+name: build
 description: Take one labelled issue from Linear to a draft pull request, a bug it reproduces and fixes or a feature it builds from a brief.
 argument-hint: "[issue]"
 disable-model-invocation: true
 ---
 
-# /flight-build
+# /flight-deck:build
 
 You take one issue to a draft pull request. The issue is the one named after the command. With none named, you find the next ready issue yourself.
 
@@ -98,7 +98,7 @@ The script refuses to push anything but `flight-deck/<issue>`, refuses to push o
 1. Post one comment with `save_comment`. It holds what the issue's path asks for, and links the pull request.
 2. Move the issue to `checking` in one `save_issue` call, with `removeLabels` `["building"]` and `addLabels` `["checking"]`.
 
-Then end. In your reply, give the pull request's URL and the maintainer's next step: run `/flight-check <issue>` once the pull request's CI finishes. No flow starts another, so never say that you sent the issue to check.
+Then end. In your reply, give the pull request's URL and the maintainer's next step: run `/flight-deck:check <issue>` once the pull request's CI finishes. No flow starts another, so never say that you sent the issue to check.
 
 ## Build a bug
 
