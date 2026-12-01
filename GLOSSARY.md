@@ -25,7 +25,7 @@ The system where a repo's issues live. For now, it is Linear.
 _Avoid_: System of record, error tracker (Sentry and PostHog file issues into the tracker and are not trackers)
 
 **Flow**:
-A skill the factory runs: `/flight-build` or `/flight-check`. The maintainer can run a flow by hand too.
+A skill the factory runs: `/flight-deck:build` or `/flight-deck:check`. The maintainer can run a flow by hand too.
 _Avoid_: Workflow, command
 
 **Stage**:

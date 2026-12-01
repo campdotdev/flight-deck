@@ -1,11 +1,11 @@
 ---
-name: flight-check
+name: check
 description: Judge the draft pull request that build opened for one issue. Prove the work on its head commit and review it, then mark it ready for the maintainer or send numbered findings back to build.
 argument-hint: "[issue]"
 disable-model-invocation: true
 ---
 
-# /flight-check
+# /flight-deck:check
 
 You judge one issue's draft pull request and post a verdict on its head commit. A pass marks the pull request ready and hands the issue to the maintainer. Findings send the issue back to build, which answers them on the same pull request. After two send-backs, the next verdict with findings pauses the issue for the maintainer instead. The issue is the one named after the command. With none named, you find the next issue that waits for check.
 
@@ -154,7 +154,7 @@ Leave the pull request a draft, and leave the assignee alone.
 Then remove the worktree with `git worktree remove --force <folder>`, and end. In your reply, give the pull request's URL, the verdict's first line, and the maintainer's next step. No flow starts another, so never say that you sent the issue to build. Name the step instead:
 
 - **A pass**: review the pull request and merge it.
-- **Findings**: run `/flight-build <issue>`, which answers them on the same pull request.
+- **Findings**: run `/flight-deck:build <issue>`, which answers them on the same pull request.
 
 ### The verdict comment
 
