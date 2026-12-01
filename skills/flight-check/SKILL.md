@@ -151,7 +151,10 @@ Leave the pull request a draft, and leave the assignee alone.
 
 **Findings at the loop cap**, when the send-back count from step 3 is 2 or more: this verdict would be the third send-back since the maintainer last answered. Pause as **Pause** says, in place of the send-back, and leave the pull request a draft.
 
-Then remove the worktree with `git worktree remove --force <folder>`, end, and give the pull request's URL and the verdict's first line in your reply.
+Then remove the worktree with `git worktree remove --force <folder>`, and end. In your reply, give the pull request's URL, the verdict's first line, and the maintainer's next step. No flow starts another, so never say that you sent the issue to build. Name the step instead:
+
+- **A pass**: review the pull request and merge it.
+- **Findings**: run `/flight-build <issue>`, which answers them on the same pull request.
 
 ### The verdict comment
 
