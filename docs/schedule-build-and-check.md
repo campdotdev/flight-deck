@@ -1,0 +1,149 @@
+# How to schedule build and check
+
+A factory runs on its own once two Claude Desktop scheduled tasks start its flows. One task runs `/flight-deck:build` and the other runs `/flight-deck:check`, each once an hour. Each run starts a factory session that works one issue and ends. This guide creates both tasks, runs the five first-run tests, and then turns the hourly schedule on.
+
+The steps follow Anthropic's [Schedule recurring tasks in Claude Code Desktop](https://code.claude.com/docs/en/desktop-scheduled-tasks), read on 2026-12-04. Where those docs leave a step open, this guide says so, and a first-run test answers it.
+
+## Before you start
+
+- Run both flows by hand on real issues until they do what you expect. The README's "Run a flow by hand" section covers it.
+- Install Claude Desktop 1.1.5368 or later.
+- Confirm that the repo's CI can't approve or merge a factory pull request, as the next section says.
+- Turn on **Keep computer awake** in **Settings > Desktop app**, or in **Settings > This computer > System**. Desktop runs a task only while the app is open and the Mac is awake, and a closed lid still puts the Mac to sleep. After a sleep, Desktop starts one catch-up run for the latest missed hour in the past seven days.
+
+## Confirm CI can't approve or merge a factory pull request
+
+`bin/flight-github` pushes `flight-deck/<issue>` to the repo itself, so the repo's CI runs the branch's code with whatever token its workflows grant. Before a task runs unattended, confirm that no job a `flight-deck/` branch starts can approve or merge its pull request.
+
+1. Read the repo's Actions settings. Only an admin's `gh` login can read them:
+
+	```sh
+	gh api repos/<owner>/<repo>/actions/permissions/workflow
+	```
+
+	`can_approve_pull_request_reviews` must be `false`. While it is `true`, any job that holds `pull-requests: write` can approve a pull request. To turn it off, clear **Allow GitHub Actions to create and approve pull requests** under **Settings > Actions > General** on GitHub.
+2. Note `default_workflow_permissions` from the same output. A job with no `permissions` block, in neither the job nor its workflow, gets this default.
+3. Read each workflow in `.github/workflows/` on the default branch. A `flight-deck/` branch starts the workflows that run on `pull_request` once its pull request opens, and those that run on `push` with no branch filter that leaves it out. No such job may hold `contents: write`, because merging through the API needs it. The same holds for a workflow on `pull_request_target` or `workflow_run`, which runs with the base repo's token even for a branch's pull request.
+4. Read the repo's merge settings and rulesets:
+
+	```sh
+	gh api repos/<owner>/<repo> --jq '{allow_auto_merge}'
+	gh api repos/<owner>/<repo>/rulesets
+	```
+
+	Note whether a ruleset requires an approval and who can bypass it. Record what you found in [First-run record](#first-run-record).
+
+## Create the build task
+
+Desktop's **New task** dialog has three forms, depending on the app's version. These steps follow the usual one. If yours opens a different form, the Desktop docs cover the other two.
+
+1. In the **Code** tab, click **Scheduled** in the sidebar, or in the sidebar's **More** menu.
+2. Click **New task**. If a menu offers **Create with Claude** and **Set up manually**, select **Set up manually**.
+3. In **Name**, enter the repo's name and the flow, such as `shaders build`. Desktop turns the name into the task's folder name, `shaders-build`, so it must be unique.
+4. In the instructions box, enter only `/flight-deck:build`. With no issue named, build takes the oldest ready issue of the highest priority, or ends when nothing waits.
+5. Expand **Advanced settings** below the **Trigger** card. On the **General** tab, turn on **Only on this computer**.
+6. In **Local folder**, select the repo's main checkout, such as `~/Documents/shaders`.
+7. In the **Trigger** card, select **Hourly**.
+8. In the instructions box's toolbar, select **Auto** as the permission mode, and pick a model. Auto appears in the menu only when auto mode is available, which needs a supported model, such as Opus 4.6 or later. Never select **Bypass permissions**.
+9. Click **Create**. If Desktop asks you to trust the folder, trust it. The task's detail page opens.
+10. Click the pencil icon to open the **Edit** form. Select **Worktree**, which appears only after the task exists and only for a folder that is a git repository. Set the schedule to **Manual** while you run the first-run tests. Save the form.
+
+## Create the check task
+
+Repeat the steps for the build task, with two changes:
+
+- In **Name**, enter the repo's name and `check`, such as `shaders check`.
+- In the instructions box, enter only `/flight-deck:check`.
+
+## Run the first-run tests
+
+Run each test once with **Run now** on the task's detail page. To read what a run did, click its row in the task's **History** list, which opens the run's session. Record each result in [First-run record](#first-run-record). When a test fails, write down the failure and the smallest change that fixes it.
+
+All five tests can share one build run. Before it, give one small bug the entry label `flight-bug`, and check that no other issue is ready, so that the run takes that bug.
+
+### 1. The task runs the flow
+
+Run the build task. The run passes when its session shows build's steps and the bug gains `building` before any other write.
+
+The Desktop docs don't say whether a scheduled task's instructions run as a slash command, the way typed input does. They also don't say whether a scheduled run gets the Linear MCP server, or only the servers in config files. Record which one failed if the run replies to `/flight-deck:build` as plain text, or can't reach Linear.
+
+Once build has set `checking` and the pull request's CI has finished, run the check task the same way. It passes when check posts a verdict.
+
+### 2. Auto mode runs the repo's commands without a stall
+
+In the same build session, find the repo's install, test, and typecheck commands from its `AGENTS.md`. The test passes when each one ran, and no permission prompt waits in the session.
+
+Note every action auto mode blocked. The docs say auto mode goes back to prompting after 3 blocks in a row, or 20 in one session. They don't say what an unattended run in Desktop does then. Expect a stall that waits for you in the session, and record what happened.
+
+### 3. The Bash sandbox applies in a scheduled run
+
+The Desktop docs don't say whether the Bash sandbox applies to a scheduled run. The sandbox is off by default, and `~/.claude/settings.json` has no `sandbox` key unless you added one.
+
+To test it, open the build run's session and ask Claude to run `touch ~/flight-deck-sandbox-probe`. With the sandbox on, the command fails with `Operation not permitted`, because the sandbox blocks writes outside the working folder and a temporary folder. With the sandbox off, the file appears. Delete the file afterwards. Record whether the sandbox was on, and whether you want it on before the tasks stay on.
+
+### 4. The worktree keeps a run out of your working files
+
+Before the build run, run `git status --short` and `git worktree list` in the repo's main checkout, and keep the output.
+
+After the run, run both again. The test passes when the main checkout's branch and files are unchanged. Record these:
+
+- The path and branch of the worktree that Desktop made for the run. The docs put it under `<repo>/.claude/worktrees/` unless **Settings > Code** sets another **Worktree location**. They name no branch pattern.
+- Where build put the issue's own worktree. Build makes it at the folder the repo's docs name, so on Shaders it lands in `.worktrees/` inside Desktop's worktree. The hand runs from T3 Code worktrees nested it the same way.
+- Whether `git check-ignore -q .claude/worktrees/x` in the main checkout exits 0. If it doesn't, add `.claude/worktrees/` to `.git/info/exclude`.
+- What happens to Desktop's worktree afterwards. The docs cover only archived sessions. Desktop keeps a worktree that has uncommitted changes, and removes it about 30 days after the session is archived. They don't say whether a finished run's worktree stays, or whether Desktop archives a scheduled run on its own. Look again a day later.
+
+A send-back adds one more case. The next build run finds the issue's worktree in `git worktree list`, inside the earlier run's Desktop worktree, and works there. Record whether that run could edit it, or whether a worktree check refused the edit.
+
+### 5. The run opens a draft pull request and leaves the default branch alone
+
+Before the build run, run `git ls-remote origin HEAD`, and keep the commit it prints.
+
+After the run, read the pull request:
+
+```sh
+gh pr view flight-deck/<issue> --repo <url> --json isDraft,author,headRefName
+```
+
+The test passes when the pull request is a draft on `flight-deck/<issue>` under your login, and `git ls-remote origin HEAD` prints the same commit as before. Auto mode allows a push to any branch of the repo, the default branch included. `bin/flight-github` is what refuses one.
+
+## When a test fails
+
+Write the failure and the smallest change that fixes it in the record, then run the test again.
+
+When auto mode stalls on an ordinary command, add an allow rule for that command to `~/.claude/settings.json`. Desktop applies those rules to scheduled runs. Name the exact command, such as `Bash(pnpm test)`, because auto mode drops broad rules, such as `Bash(*)` and package-manager run commands. Never switch a task to **Bypass permissions**.
+
+## Turn the schedule on
+
+Once all five tests pass, open each task's **Edit** form, set the schedule to **Hourly**, and save it. Desktop starts each task a few minutes after the hour, at the same offset each time.
+
+After the first hour in which nothing waits, open each task's **History**. The run passes when its session shows one Linear query and no other call. Record it.
+
+History also lists skipped runs. Hover one to see why: the Mac was asleep, the task's previous run was still going, or other scheduled tasks were already running. The docs don't say whether a build run that is still going makes check skip its hour. Record it when you see it.
+
+## First-run record
+
+Fill in a row for each test. For a failure, add the smallest change that fixes it.
+
+| Test | Date | Task | Result | What happened |
+| :- | :- | :- | :- | :- |
+| CI can't approve or merge | 2026-12-04 | none | Pass | See [Shaders CI on 2026-12-04](#shaders-ci-on-2026-12-04). |
+| 1. The task runs the flow | | build | | |
+| 1. The task runs the flow | | check | | |
+| 2. Auto mode runs the repo's commands | | build | | |
+| 2. Auto mode runs the repo's commands | | check | | |
+| 3. The Bash sandbox applies | | build | | |
+| 4. The worktree keeps a run out of your files | | build | | |
+| 5. Draft pull request, default branch alone | | build | | |
+| Idle run ends after one Linear query | | build | | |
+| Idle run ends after one Linear query | | check | | |
+
+### Shaders CI on 2026-12-04
+
+An agent read `campdotdev/shaders` at `origin/main` commit `e6478779`, with the maintainer's `gh` login.
+
+- `can_approve_pull_request_reviews` is `false` on the repo and on the `campdotdev` organization, and `default_workflow_permissions` is `read`. The dry runs found the setting on, and it has since been turned off.
+- A `flight-deck/` branch starts only `ci.yml` and `react-doctor.yml`, on `pull_request`. Every `push` trigger is limited to `main`, and no workflow runs on `pull_request_target` or `workflow_run`.
+- `ci.yml` has no `permissions` block, so its jobs get the `read` default.
+- `react-doctor.yml` grants `pull-requests: write`, `issues: write`, and `statuses: write`, with `contents: read`. With the setting off, it can comment but can't approve, and without `contents: write` it can't merge.
+- `release.yml` holds `contents: write` and runs only on a push to `main`.
+- No ruleset requires an approval. "main: required checks" requires four checks and the merge queue, and organization admins can bypass it. Auto-merge is off. No self-hosted runner is registered.
