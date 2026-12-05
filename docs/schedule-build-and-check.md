@@ -34,22 +34,22 @@ A push to the branch, and its pull request, run the workflow files on the branch
 	```
 
 	A ruleset on the default branch must require a pull request with at least one approval, and no GitHub App may be on its bypass list, GitHub Actions included. You merge through your bypass. A job can't approve, and it isn't you, so it can't merge whatever token it holds. If a workflow on the default branch pushes to that branch, such as a release job, the ruleset blocks its push too, so check those jobs before you add the ruleset.
-5. Read the Actions secrets under **Settings > Secrets and variables > Actions**, the organization's included. A job that a branch adds can read any of them. None may hold a credential that can bypass the ruleset or approve a pull request, such as a personal access token or a GitHub App's private key. Move such a credential to an environment whose deployment branches list only the default branch.
+5. Read the Actions secrets under **Settings > Secrets and variables > Actions**, the organization's included. A job that a branch adds can read any of them. None may hold a credential that can bypass the ruleset or approve a pull request, such as a personal access token or a GitHub App's private key. Move any such credential to an environment restricted to the default branch. Under **Settings > Environments**, check the secrets and deployment rules for each existing environment. If it holds a credential that can approve a pull request or bypass the ruleset, verify that its rules allow only the default branch. A factory branch or its pull request must not be able to deploy there.
 6. Read the self-hosted runners under **Settings > Actions > Runners**, the organization's included. A job that a branch adds can pick any runner the repo may use, and run code on its host. The repo may use none whose host holds a credential that step 5 rules out.
 
 Record what you found in [First-run record](#first-run-record).
 
 ## Create the build task
 
-Desktop's **New task** dialog has three forms, depending on the app's version. These steps follow the usual one. If yours opens a different form, the Desktop docs cover the other two.
+Desktop offers **Manual** at creation in the dialog with **Only on this computer** at the top and in the full-page local task form. If **Only on this computer** appears under **Advanced settings**, that form offers **Manual** only after creation. Stop setup there.
 
 1. In the **Code** tab, click **Scheduled** in the sidebar, or in the sidebar's **More** menu.
-2. Click **New task**. If a menu offers **Create with Claude** and **Set up manually**, select **Set up manually**.
+2. Click **New task**. If a menu offers **Create with Claude** and **Set up manually**, select **Set up manually**. If the dialog opens with **Only on this computer** at the top, turn it on before filling in the form. If a menu offers **Local** and **Cloud**, select **Local**.
 3. In **Name**, enter the repo's name and the flow, such as `shaders build`. Desktop turns the name into the task's folder name, `shaders-build`, so it must be unique.
 4. In the instructions box, enter only `/flight-deck:build`. With no issue named, build takes the oldest ready issue of the highest priority, or ends when nothing waits.
-5. Expand **Advanced settings** below the **Trigger** card. On the **General** tab, turn on **Only on this computer**.
-6. In **Local folder**, select the repo's main checkout, such as `~/Documents/shaders`.
-7. In the **Trigger** card, select **Manual**, so that no run starts before setup ends. If the card offers no **Manual**, select **Hourly**, and set **Manual** first thing in step 10.
+5. If the form requires a **Description**, enter a short description of the task.
+6. For the working folder, select the repo's main checkout, such as `~/Documents/shaders`.
+7. Under **Trigger** or **Schedule**, select **Manual**. If the form does not offer **Manual**, stop before you click **Create**.
 8. In the instructions box's toolbar, select **Auto** as the permission mode, and pick a model. Auto appears in the menu only when auto mode is available, which needs a supported model, such as Opus 4.6 or later. Never select **Bypass permissions**.
 9. Click **Create**. If Desktop asks you to trust the folder, trust it. The task's detail page opens.
 10. Click the pencil icon to open the **Edit** form. Select **Worktree**, which appears only after the task exists and only for a folder that is a git repository. Save the form. The schedule stays **Manual** while you run the first-run tests.
