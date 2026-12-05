@@ -128,13 +128,13 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 | :- | :- | :- | :- | :- |
 | CI can't approve or merge | 2026-12-04 | none | Pass | See [Shaders CI on 2026-12-04](#shaders-ci-on-2026-12-04). |
 | 1. The task runs the flow | 2026-12-04 | build | Fail | The plugin at `476f283` set `disable-model-invocation: true` on build, so the Skill tool refused the run. Fix: unset it on build and check. |
-| 1. The task runs the flow | | build | | |
-| 1. The task runs the flow | | check | | |
-| 2. Auto mode runs the repo's commands | | build | | |
-| 2. Auto mode runs the repo's commands | | check | | |
+| 1. The task runs the flow | 2026-12-04 | build | Pass | With the plugin at `af3e97b`, build reproduced SHA-164 with a failing a11y test, fixed it, and opened shaders#323. |
+| 1. The task runs the flow | 2026-12-04 | check | Pass | The task's Hourly schedule started it. Check posted a pass verdict on `6a77a3b6` and marked shaders#323 ready. |
+| 2. Auto mode runs the repo's commands | 2026-12-04 | build | | Both runs finished with no one watching. Prompts and blocks not yet read from the sessions. |
+| 2. Auto mode runs the repo's commands | 2026-12-04 | check | | Same as build. |
 | 3. The Bash sandbox applies | | build | | |
-| 4. The worktree keeps a run out of your files | | build | | |
-| 5. Draft pull request, default branch alone | | build | | |
+| 4. The worktree keeps a run out of your files | 2026-12-05 | build | Fail | The main checkout's branch and files were unchanged. Desktop made `.claude/worktrees/<name>` on branch `claude/<name>` for every run, idle ones included, and removed none: 21 worktrees in 9 hours, which `du` puts at 25 GB with their `node_modules`. Build put the issue's worktree inside its run's worktree, because an edit hook refused the main checkout's `.worktrees/`. |
+| 5. Draft pull request, default branch alone | 2026-12-05 | build | Pass | shaders#323 opened as a draft on `flight-deck/SHA-164` under the maintainer's login. `origin HEAD` stayed `c9b22992`. |
 | Idle run ends after one Linear query | | build | | |
 | Idle run ends after one Linear query | | check | | |
 
