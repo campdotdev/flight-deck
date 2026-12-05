@@ -1,8 +1,7 @@
 ---
 name: check
-description: Judge the draft pull request that build opened for one issue. Prove the work on its head commit and review it, then mark it ready for the maintainer or send numbered findings back to build.
+description: Judge the draft pull request that build opened for one issue. Prove the work on its head commit and review it, then mark it ready for the maintainer or send numbered findings back to build. Run it only when the prompt is /flight-deck:check.
 argument-hint: "[issue]"
-disable-model-invocation: true
 ---
 
 # /flight-deck:check

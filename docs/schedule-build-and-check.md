@@ -65,7 +65,7 @@ All five tests can share one build run. Before it, give one small bug the entry 
 
 Run the build task. The run passes when its session shows build's steps and the bug gains `building` before any other write.
 
-The Desktop docs don't say whether a scheduled task's instructions run as a slash command, the way typed input does. They also don't say whether a scheduled run gets the Linear MCP server, or only the servers in config files. Record which one failed if the run replies to `/flight-deck:build` as plain text, or can't reach Linear.
+A scheduled task's instructions don't run as a typed slash command. Claude reads `/flight-deck:build` as text and starts the skill with its Skill tool, so build and check leave `disable-model-invocation` unset. A skill that sets it refuses a scheduled run. The Desktop docs don't say whether a scheduled run gets the Linear MCP server, or only the servers in config files. Record it if the run can't reach Linear.
 
 Once build has set `checking` and the pull request's CI has finished, run the check task the same way. It passes when check posts a verdict.
 
@@ -127,6 +127,7 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 | Test | Date | Task | Result | What happened |
 | :- | :- | :- | :- | :- |
 | CI can't approve or merge | 2026-12-04 | none | Pass | See [Shaders CI on 2026-12-04](#shaders-ci-on-2026-12-04). |
+| 1. The task runs the flow | 2026-12-04 | build | Fail | The plugin at `476f283` set `disable-model-invocation: true` on build, so the Skill tool refused the run. Fix: unset it on build and check. |
 | 1. The task runs the flow | | build | | |
 | 1. The task runs the flow | | check | | |
 | 2. Auto mode runs the repo's commands | | build | | |
