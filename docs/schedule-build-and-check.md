@@ -15,7 +15,7 @@ The steps follow Anthropic's [Schedule recurring tasks in Claude Code Desktop](h
 
 `bin/flight-github` pushes `flight-deck/<issue>` to the repo itself, so the repo's CI runs the branch's code with whatever token its workflows grant. Before a task runs unattended, confirm that no job a `flight-deck/` branch starts can approve or merge its pull request.
 
-A push to the branch, and its pull request, run the workflow files on the branch, and build can change those files. A job that build adds can ask for `contents: write` and read the repo's secrets, whatever the default branch's workflows hold. Steps 1 to 3 cover the workflows you have. Steps 4 and 5 cover the ones a branch adds.
+A push to the branch, and its pull request, run the workflow files on the branch, and build can change those files. A job that build adds can ask for `contents: write` and read the repo's secrets, whatever the default branch's workflows hold. Steps 1 to 3 cover the workflows you have. Steps 4 to 6 cover the ones a branch adds.
 
 1. Read the repo's Actions settings. Only an admin's `gh` login can read them:
 
@@ -34,7 +34,8 @@ A push to the branch, and its pull request, run the workflow files on the branch
 	```
 
 	A ruleset on the default branch must require a pull request with at least one approval, and no GitHub App may be on its bypass list, GitHub Actions included. You merge through your bypass. A job can't approve, and it isn't you, so it can't merge whatever token it holds. If a workflow on the default branch pushes to that branch, such as a release job, the ruleset blocks its push too, so check those jobs before you add the ruleset.
-5. Read the Actions secrets under **Settings > Secrets and variables > Actions**, the organization's included. A job that a branch adds can read any of them. None may hold a token that can bypass the ruleset, such as your own personal access token. Move such a token to an environment whose deployment branches list only the default branch.
+5. Read the Actions secrets under **Settings > Secrets and variables > Actions**, the organization's included. A job that a branch adds can read any of them. None may hold a credential that can bypass the ruleset or approve a pull request, such as a personal access token or a GitHub App's private key. Move such a credential to an environment whose deployment branches list only the default branch.
+6. Read the self-hosted runners under **Settings > Actions > Runners**, the organization's included. A job that a branch adds can pick any runner the repo may use, and run code on its host. The repo may use none whose host holds a credential that step 5 rules out.
 
 Record what you found in [First-run record](#first-run-record).
 
@@ -132,7 +133,7 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 | Test | Date | Task | Result | What happened |
 | :- | :- | :- | :- | :- |
 | CI can't approve or merge | 2026-12-04 | none | Pass | See [Shaders CI on 2026-12-04](#shaders-ci-on-2026-12-04). |
-| CI can't approve or merge | 2026-12-05 | none | Fail | Steps 4 and 5 came after the 2026-12-04 read. That read found no ruleset that requires an approval, so nothing stops a job that a `flight-deck/` branch adds from merging its pull request. Fix: add the ruleset, and read the secrets. |
+| CI can't approve or merge | 2026-12-05 | none | Fail | Steps 4 to 6 came after the 2026-12-04 read. That read found no ruleset that requires an approval, so nothing stops a job that a `flight-deck/` branch adds from merging its pull request. Fix: add the ruleset, and read the secrets. |
 | 1. The task runs the flow | 2026-12-04 | build | Fail | The plugin at `476f283` set `disable-model-invocation: true` on build, so the Skill tool refused the run. Fix: unset it on build and check. |
 | 1. The task runs the flow | 2026-12-04 | build | Pass | With the plugin at `af3e97b`, build reproduced SHA-164 with a failing a11y test, fixed it, and opened shaders#323. |
 | 1. The task runs the flow | 2026-12-04 | check | Pass | The task's Hourly schedule started it. Check posted a pass verdict on `6a77a3b6` and marked shaders#323 ready. |
