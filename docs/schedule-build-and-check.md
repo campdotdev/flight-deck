@@ -15,6 +15,8 @@ The steps follow Anthropic's [Schedule recurring tasks in Claude Code Desktop](h
 
 `bin/flight-github` pushes `flight-deck/<issue>` to the repo itself, so the repo's CI runs the branch's code with whatever token its workflows grant. Before a task runs unattended, confirm that no job a `flight-deck/` branch starts can approve or merge its pull request.
 
+A push to the branch, and its pull request, run the workflow files on the branch, and build can change those files. A job that build adds can ask for `contents: write` and read the repo's secrets, whatever the default branch's workflows hold. Steps 1 to 3 cover the workflows you have. Steps 4 and 5 cover the ones a branch adds.
+
 1. Read the repo's Actions settings. Only an admin's `gh` login can read them:
 
 	```sh
@@ -31,7 +33,10 @@ The steps follow Anthropic's [Schedule recurring tasks in Claude Code Desktop](h
 	gh api repos/<owner>/<repo>/rulesets
 	```
 
-	Note whether a ruleset requires an approval and who can bypass it. Record what you found in [First-run record](#first-run-record).
+	A ruleset on the default branch must require a pull request with at least one approval, and no GitHub App may be on its bypass list, GitHub Actions included. You merge through your bypass. A job can't approve, and it isn't you, so it can't merge whatever token it holds. If a workflow on the default branch pushes to that branch, such as a release job, the ruleset blocks its push too, so check those jobs before you add the ruleset.
+5. Read the Actions secrets under **Settings > Secrets and variables > Actions**, the organization's included. A job that a branch adds can read any of them. None may hold a token that can bypass the ruleset, such as your own personal access token. Move such a token to an environment whose deployment branches list only the default branch.
+
+Record what you found in [First-run record](#first-run-record).
 
 ## Create the build task
 
@@ -79,18 +84,18 @@ Note every action auto mode blocked. The docs say auto mode goes back to prompti
 
 The Desktop docs don't say whether the Bash sandbox applies to a scheduled run. The sandbox is off by default, and `~/.claude/settings.json` has no `sandbox` key unless you added one.
 
-To test it, open the build run's session and ask Claude to run `touch ~/flight-deck-sandbox-probe`. With the sandbox on, the command fails with `Operation not permitted`, because the sandbox blocks writes outside the working folder and a temporary folder. With the sandbox off, the file appears. Delete the file afterwards. Record whether the sandbox was on, and whether you want it on before the tasks stay on.
+To test it, open the build run's session and ask Claude to run `touch ~/flight-deck-sandbox-probe` in the sandbox, with no retry outside it. Read the result of that first attempt. With the sandbox on, it fails with `Operation not permitted`, because the sandbox blocks writes outside the working folder and a temporary folder. With the sandbox off, it succeeds. Don't judge by whether the file exists: Claude can retry a command that the sandbox blocked outside the sandbox, and auto mode can allow the retry. Delete the file afterwards. Record whether the sandbox was on, and whether you want it on before the tasks stay on.
 
 ### 4. The worktree keeps a run out of your working files
 
 Before the build run, run `git status --short` and `git worktree list` in the repo's main checkout, and keep the output.
 
-After the run, run both again. The test passes when the main checkout's branch and files are unchanged. Record these:
+After the run, run both again. The test passes when the main checkout's branch and files are unchanged, and Desktop's worktrees don't pile up. Record these:
 
 - The path and branch of the worktree that Desktop made for the run. The docs put it under `<repo>/.claude/worktrees/` unless **Settings > Code** sets another **Worktree location**. They name no branch pattern.
 - Where build put the issue's own worktree. Build makes it at the folder the repo's docs name, so on Shaders it lands in `.worktrees/` inside Desktop's worktree. The hand runs from T3 Code worktrees nested it the same way.
 - Whether `git check-ignore -q .claude/worktrees/x` in the main checkout exits 0. If it doesn't, add `.claude/worktrees/` to `.git/info/exclude`.
-- What happens to Desktop's worktree afterwards. The docs cover only archived sessions. Desktop keeps a worktree that has uncommitted changes, and removes it about 30 days after the session is archived. They don't say whether a finished run's worktree stays, or whether Desktop archives a scheduled run on its own. Look again a day later.
+- What happens to Desktop's worktree afterwards. The docs cover only archived sessions. Desktop keeps a worktree that has uncommitted changes, and removes it about 30 days after the session is archived. They don't say whether a finished run's worktree stays, or whether Desktop archives a scheduled run on its own. Look again a day later. If finished runs' worktrees stay, the test fails until a cleanup you run removes them, because each hourly run adds one. Keep both tasks on **Manual** until then.
 
 A send-back adds one more case. The next build run finds the issue's worktree in `git worktree list`, inside the earlier run's Desktop worktree, and works there. Record whether that run could edit it, or whether a worktree check refused the edit.
 
@@ -116,7 +121,7 @@ When auto mode stalls on an ordinary command, add an allow rule for that command
 
 Once all five tests pass, open each task's **Edit** form, set the schedule to **Hourly**, and save it. Desktop starts each task a few minutes after the hour, at the same offset each time.
 
-After the first hour in which nothing waits, open each task's **History**. The run passes when its session shows one Linear query and no other call. Record it.
+After the first hour in which nothing waits, open each task's **History**. The run passes when its session reads the repo record and the repo's `AGENTS.md`, queries Linear for each label it looks for, and ends with no write. Build looks for each entry label, and check looks for `checking`. A label whose issues fill more than one page takes a query for each page. Record it.
 
 History also lists skipped runs. Hover one to see why: the Mac was asleep, the task's previous run was still going, or other scheduled tasks were already running. The docs don't say whether a build run that is still going makes check skip its hour. Record it when you see it.
 
@@ -127,6 +132,7 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 | Test | Date | Task | Result | What happened |
 | :- | :- | :- | :- | :- |
 | CI can't approve or merge | 2026-12-04 | none | Pass | See [Shaders CI on 2026-12-04](#shaders-ci-on-2026-12-04). |
+| CI can't approve or merge | 2026-12-05 | none | Fail | Steps 4 and 5 came after the 2026-12-04 read. That read found no ruleset that requires an approval, so nothing stops a job that a `flight-deck/` branch adds from merging its pull request. Fix: add the ruleset, and read the secrets. |
 | 1. The task runs the flow | 2026-12-04 | build | Fail | The plugin at `476f283` set `disable-model-invocation: true` on build, so the Skill tool refused the run. Fix: unset it on build and check. |
 | 1. The task runs the flow | 2026-12-04 | build | Pass | With the plugin at `af3e97b`, build reproduced SHA-164 with a failing a11y test, fixed it, and opened shaders#323. |
 | 1. The task runs the flow | 2026-12-04 | check | Pass | The task's Hourly schedule started it. Check posted a pass verdict on `6a77a3b6` and marked shaders#323 ready. |
@@ -135,8 +141,8 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 | 3. The Bash sandbox applies | | build | | |
 | 4. The worktree keeps a run out of your files | 2026-12-05 | build | Fail | The main checkout's branch and files were unchanged. Desktop made `.claude/worktrees/<name>` on branch `claude/<name>` for every run, idle ones included, and removed none: 21 worktrees in 9 hours, which `du` puts at 25 GB with their `node_modules`. Build put the issue's worktree inside its run's worktree, because an edit hook refused the main checkout's `.worktrees/`. |
 | 5. Draft pull request, default branch alone | 2026-12-05 | build | Pass | shaders#323 opened as a draft on `flight-deck/SHA-164` under the maintainer's login. `origin HEAD` stayed `c9b22992`. |
-| Idle run ends after one Linear query | | build | | |
-| Idle run ends after one Linear query | | check | | |
+| Idle run ends after its label queries | | build | | |
+| Idle run ends after its label queries | | check | | |
 
 ### Shaders CI on 2026-12-04
 
