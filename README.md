@@ -52,6 +52,10 @@ When a flow can't go on without you, it pauses the issue. It posts a comment tha
 
 Build ends by labelling the issue `checking`. Run `/flight-deck:check SHA-12` to judge its pull request, or run `/flight-deck:check` with no issue to take the oldest `checking` issue of the highest priority. Check ends without a write while the pull request's CI still runs, so run it again once CI finishes. Its verdict, a comment on the issue, names the commit it judged. A commit pushed after the verdict has no verdict.
 
+## Run the flows on a schedule
+
+Once the hand runs go the way you expect, two Claude Desktop scheduled tasks can run the flows every hour. [How to schedule build and check](docs/schedule-build-and-check.md) walks through creating them and the first-run tests.
+
 ## Test the GitHub script
 
 `bin/flight-github` makes every GitHub write the flows make. Its tests run it against a local bare repo and a stub `gh`:
