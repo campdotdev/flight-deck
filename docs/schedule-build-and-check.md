@@ -25,7 +25,7 @@ A push to the branch, and its pull request, run the workflow files on the branch
 
 	`can_approve_pull_request_reviews` must be `false`. While it is `true`, any job that holds `pull-requests: write` can approve a pull request. To turn it off, clear **Allow GitHub Actions to create and approve pull requests** under **Settings > Actions > General** on GitHub.
 2. Note `default_workflow_permissions` from the same output. A job with no `permissions` block, in neither the job nor its workflow, gets this default.
-3. Read each workflow in `.github/workflows/` on the default branch. A `flight-deck/` branch starts the workflows that run on `pull_request` once its pull request opens, and those that run on `push` with no branch filter that leaves it out. No such job may hold `contents: write`, because merging through the API needs it. The same holds for a workflow on `pull_request_target` or `workflow_run`, which runs with the base repo's token even for a branch's pull request.
+3. In `.github/workflows/`, read every workflow's `on` triggers and filters. Follow each event that can run a job for a factory branch or its pull request, including reviews (`pull_request_review`) and comments (`issue_comment`). Include jobs started by other workflows and jobs in reusable workflows they call. For each job, check the token permissions it receives after workflow and job overrides. Check `contents: write` for merge access and `pull-requests: write` for approval and queue access. Remove permissions that let the job take any of those actions.
 4. Read the repo's merge settings and rulesets:
 
 	```sh
@@ -33,9 +33,9 @@ A push to the branch, and its pull request, run the workflow files on the branch
 	gh api repos/<owner>/<repo>/rulesets
 	```
 
-	A ruleset on the default branch must require a pull request with at least one approval, and no GitHub App may be on its bypass list, GitHub Actions included. You merge through your bypass. A job can't approve, and it isn't you, so it can't merge whatever token it holds. If a workflow on the default branch pushes to that branch, such as a release job, the ruleset blocks its push too, so check those jobs before you add the ruleset.
-5. Read the Actions secrets under **Settings > Secrets and variables > Actions**, the organization's included. A job that a branch adds can read any of them. None may hold a credential that can bypass the ruleset or approve a pull request, such as a personal access token or a GitHub App's private key. Move any such credential to an environment restricted to the default branch. Under **Settings > Environments**, check the secrets and deployment rules for each existing environment. If it holds a credential that can approve a pull request or bypass the ruleset, verify that its rules allow only the default branch. A factory branch or its pull request must not be able to deploy there.
-6. Read the self-hosted runners under **Settings > Actions > Runners**, the organization's included. A job that a branch adds can pick any runner the repo may use, and run code on its host. The repo may use none whose host holds a credential that step 5 rules out.
+	In **Settings > Rules > Rulesets**, open the active rulesets that target the default branch, including inherited rulesets. Require a pull request with at least one approval and check that CI cannot bypass that rule. An approval allows the merge to proceed, so also check who can update the branch after approval. For example, use a separate **Restrict updates** ruleset with only the maintainer on its bypass list. Set that entry to **For pull requests only**. Check existing release jobs before restricting updates. If the repo uses a merge queue, verify who can add an approved pull request to it. Keep both tasks on **Manual** until you verify that even a job added by the factory branch cannot merge or queue its pull request after approval.
+5. Check repository and organization secrets available to this repo under **Settings > Secrets and variables > Actions**. Remove the job's access to any credential that can approve, merge, or queue its pull request or bypass the ruleset. Include personal access tokens and GitHub App private keys. Under **Settings > Environments**, check each environment that holds such a credential. Restrict deployment to the default branch. Check that workflows on that branch also keep the credential out of jobs that run factory-controlled code.
+6. Under **Settings > Actions > Runners**, check every self-hosted runner a factory job can use, including organization runners. Verify that none of those hosts gives the job access to a credential listed in step 5.
 
 Record what you found in [First-run record](#first-run-record).
 
@@ -120,7 +120,7 @@ When auto mode stalls on an ordinary command, add an allow rule for that command
 
 ## Turn the schedule on
 
-Once all five tests pass, open each task's **Edit** form, set the schedule to **Hourly**, and save it. Desktop starts each task a few minutes after the hour, at the same offset each time.
+Once the CI audit and all five tests pass, open each task's **Edit** form, set the schedule to **Hourly**, and save it. Desktop starts each task a few minutes after the hour, at the same offset each time.
 
 After the first hour in which nothing waits, open each task's **History**. The run passes when its session reads the repo record and the repo's `AGENTS.md`, queries Linear for each label it looks for, and ends with no write. Build looks for each entry label, and check looks for `checking`. A label whose issues fill more than one page takes a query for each page. Record it.
 
@@ -132,8 +132,8 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 
 | Test | Date | Task | Result | What happened |
 | :- | :- | :- | :- | :- |
-| CI can't approve or merge | 2026-12-04 | none | Pass | See [Shaders CI on 2026-12-04](#shaders-ci-on-2026-12-04). |
-| CI can't approve or merge | 2026-12-05 | none | Fail | Steps 4 to 6 came after the 2026-12-04 read. That read found no ruleset that requires an approval, so nothing stops a job that a `flight-deck/` branch adds from merging its pull request. Fix: add the ruleset, and read the secrets. |
+| CI can't approve or merge | 2026-12-04 | none | Incomplete | The [Shaders CI audit](#shaders-ci-on-2026-12-04) recorded the current workflows and settings. It did not establish who could merge or queue an approved pull request. |
+| CI can't approve or merge | 2026-12-05 | none | Fail | The December 4 audit found no required approval and did not cover jobs a factory branch could add. Keep both tasks on Manual until steps 1 to 6 pass. |
 | 1. The task runs the flow | 2026-12-04 | build | Fail | The plugin at `476f283` set `disable-model-invocation: true` on build, so the Skill tool refused the run. Fix: unset it on build and check. |
 | 1. The task runs the flow | 2026-12-04 | build | Pass | With the plugin at `af3e97b`, build reproduced SHA-164 with a failing a11y test, fixed it, and opened shaders#323. |
 | 1. The task runs the flow | 2026-12-04 | check | Pass | The task's Hourly schedule started it. Check posted a pass verdict on `6a77a3b6` and marked shaders#323 ready. |
@@ -150,8 +150,8 @@ Fill in a row for each test. For a failure, add the smallest change that fixes i
 An agent read `campdotdev/shaders` at `origin/main` commit `e6478779`, with the maintainer's `gh` login.
 
 - `can_approve_pull_request_reviews` is `false` on the repo and on the `campdotdev` organization, and `default_workflow_permissions` is `read`. The dry runs found the setting on, and it has since been turned off.
-- A `flight-deck/` branch starts only `ci.yml` and `react-doctor.yml`, on `pull_request`. Every `push` trigger is limited to `main`, and no workflow runs on `pull_request_target` or `workflow_run`.
+- The audit identified `ci.yml` and `react-doctor.yml` on `pull_request`. Every `push` trigger was limited to `main`, and no workflow ran on `pull_request_target` or `workflow_run`.
 - `ci.yml` has no `permissions` block, so its jobs get the `read` default.
-- `react-doctor.yml` grants `pull-requests: write`, `issues: write`, and `statuses: write`, with `contents: read`. With the setting off, it can comment but can't approve, and without `contents: write` it can't merge.
+- `react-doctor.yml` grants `pull-requests: write`, `issues: write`, and `statuses: write`, with `contents: read`. The approval setting prevents its token from approving a pull request. The audit did not verify whether the job could add it to the merge queue.
 - `release.yml` holds `contents: write` and runs only on a push to `main`.
 - No ruleset requires an approval. "main: required checks" requires four checks and the merge queue, and organization admins can bypass it. Auto-merge is off. No self-hosted runner is registered.
