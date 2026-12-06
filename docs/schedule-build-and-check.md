@@ -73,7 +73,7 @@ Run the build task. The run passes when its session shows build's steps and the 
 
 A scheduled task's instructions don't run as a typed slash command. Claude reads `/flight-deck:build` as text and starts the skill with its Skill tool, so build and check leave `disable-model-invocation` unset. A skill that sets it refuses a scheduled run. The Desktop docs don't say whether a scheduled run gets the Linear MCP server, or only the servers in config files. Record it if the run can't reach Linear.
 
-Once build has set `checking` and the pull request's CI has finished, run the check task the same way. It passes when check posts a verdict.
+Once build has labelled the test issue `checking` and its pull request's CI has finished, note the PR's URL and head commit. Run the check task with **Run now**. If check picks another issue first, let that run finish and run check again. Record a pass when the run posts a verdict on the test issue in Linear that links to the recorded PR and names its head commit.
 
 ### 2. Auto mode runs the repo's commands without a stall
 
