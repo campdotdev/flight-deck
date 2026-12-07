@@ -153,7 +153,8 @@ Leave the pull request a draft, and leave the assignee alone.
 Then remove the worktree with `git worktree remove --force <folder>`, and end. In your reply, give the pull request's URL, the verdict's first line, and the maintainer's next step. No flow starts another, so never say that you sent the issue to build. Name the step instead:
 
 - **A pass**: review the pull request and merge it.
-- **Findings**: run `/flight-deck:build <issue>`, which answers them on the same pull request.
+- **Findings**: run `/flight-deck:build <issue>`, which answers them on the same pull request. When a `<scheduled-task>` tag wraps the prompt that started this run, the schedule takes that step. Say instead that the next scheduled build answers them on the same pull request. Then give the command as optional: to go sooner, run `/flight-deck:build <issue>`.
+- **A pause**, including one at the loop cap: do what the pause comment asks, and resume the issue the way it says.
 
 ### The verdict comment
 
