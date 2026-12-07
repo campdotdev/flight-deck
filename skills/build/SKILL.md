@@ -99,6 +99,8 @@ The script refuses to push anything but `flight-deck/<issue>`, refuses to push o
 
 Then end. In your reply, give the pull request's URL and the maintainer's next step: run `/flight-deck:check <issue>` once the pull request's CI finishes. No flow starts another, so never say that you sent the issue to check.
 
+When a `<scheduled-task>` tag wraps the prompt that started this run, the schedule takes that step. Say instead that the next scheduled check judges the pull request once its CI finishes. Then give the command as optional: to go sooner, run `/flight-deck:check <issue>`.
+
 ## Build a bug
 
 Follow the `reproduce` slot, then `implement`, then `finish`.
