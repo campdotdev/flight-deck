@@ -120,6 +120,11 @@ clean_worktree() {
 	git cat-file -e "$head^{commit}" 2>/dev/null ||
 		{ echo "left $path: can't fetch the head of pull request #$number"; return 0; }
 
+	# git cherry omits merges, which can contain unpublished conflict resolutions.
+	extra=$(git rev-list --merges "$head..refs/heads/$branch") ||
+		{ echo "left $path: can't compare merges on $branch"; return 0; }
+	[ -z "$extra" ] || { echo "left $path: it has merge commits absent from pull request #$number"; return 0; }
+
 	# git cherry marks with + each commit whose change the merged head lacks, so a
 	# commit rebased into the pull request doesn't count.
 	extra=$(git cherry "$head" "refs/heads/$branch") || { echo "left $path: can't compare $branch"; return 0; }

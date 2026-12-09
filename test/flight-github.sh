@@ -281,6 +281,24 @@ test_clean_removes_a_branch_whose_commits_merged_as_rebased_copies() {
 	removed flight-deck/SHA-12 || fail "the worktree or branch is left" || return 1
 }
 
+test_clean_preserves_unpublished_merge_changes() {
+	worktree_with_a_commit SHA-12
+	local tip tree merge
+	tip=$(git rev-parse flight-deck/SHA-12)
+	pull_request SHA-12 7 MERGED "$tip"
+	# Both parents are in the PR, but the merge records an extra file.
+	echo unpublished >"$WT/unpublished.txt"
+	git -C "$WT" add unpublished.txt
+	tree=$(git -C "$WT" write-tree)
+	merge=$(printf 'local merge\n' | git commit-tree "$tree" -p "$tip" -p "$tip^")
+	git -C "$WT" reset -q --hard "$merge"
+	[ -z "$(git cherry "$tip" flight-deck/SHA-12)" ] || fail "fixture has non-merge changes" || return 1
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	[ -f "$WT/unpublished.txt" ] || fail "the unpublished file is gone" || return 1
+}
+
 test_clean_leaves_a_worktree_with_uncommitted_changes() {
 	worktree_with_a_commit SHA-12
 	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
