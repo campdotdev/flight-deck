@@ -6,10 +6,14 @@
 #   flight-github push  <issue>
 #   flight-github open  <issue> --title <title> --body-file <file>
 #   flight-github ready <issue>
+#   flight-github clean
 #
 # <issue> is a Linear identifier such as SHA-12, and the issue's branch is
 # flight-deck/<issue>. The script pushes only that branch, never forces a push,
 # never pushes the remote's default branch, and never merges.
+#
+# clean removes the local worktree and branch of each issue whose pull request
+# merged. It writes nothing to GitHub.
 
 set -euo pipefail
 
@@ -23,19 +27,14 @@ usage() {
 		usage: flight-github push  <issue>
 		       flight-github open  <issue> --title <title> --body-file <file>
 		       flight-github ready <issue>
+		       flight-github clean
 	USAGE
 	exit 2
 }
 
-[ $# -ge 2 ] || usage
-action=$1
-issue=$2
-shift 2
-
-if ! printf '%s' "$issue" | grep -Eq '^[A-Z][A-Z0-9]*-[0-9]+$'; then
-	refuse "'$issue' is not an issue identifier such as SHA-12"
-fi
-branch="flight-deck/$issue"
+is_issue() {
+	printf '%s' "$1" | grep -Eq '^[A-Z][A-Z0-9]*-[0-9]+$'
+}
 
 # Sets $repo to origin's URL. gh targets its own default repository unless told
 # otherwise, and that can be a remote other than origin.
@@ -92,9 +91,80 @@ ready() {
 	gh pr ready --repo "$repo" "$branch"
 }
 
+# Prints "removed" or "left" for one worktree on flight-deck/<issue>, or nothing
+# when its pull request is open, closed without merging, or missing. Squash
+# merges leave a merged branch outside the default branch's history, so the
+# pull request's state on GitHub is what says it merged.
+clean_worktree() {
+	local path=$1 branch=$2 prs number="" head="" n s h changes extra count
+	is_issue "${branch#flight-deck/}" || return 0
+
+	prs=$(gh pr list --repo "$repo" --head "$branch" --state all --limit 100 \
+		--json number,state,headRefOid --jq '.[] | [.number, .state, .headRefOid] | @tsv') ||
+		{ echo "left $path: can't read the pull requests of $branch"; return 0; }
+	# gh lists the newest pull request first.
+	while IFS=$'\t' read -r n s h; do
+		case "$s" in
+			OPEN) return 0 ;;
+			MERGED) [ -n "$number" ] || { number=$n; head=$h; } ;;
+		esac
+	done <<<"$prs"
+	[ -n "$number" ] || return 0
+
+	changes=$(git -C "$path" status --porcelain) || { echo "left $path: can't read its status"; return 0; }
+	[ -z "$changes" ] || { echo "left $path: it has uncommitted changes"; return 0; }
+
+	# GitHub deletes the branch on merge, but keeps the pull request's head at
+	# refs/pull/<number>/head.
+	git cat-file -e "$head^{commit}" 2>/dev/null || git fetch --quiet origin "refs/pull/$number/head" || true
+	git cat-file -e "$head^{commit}" 2>/dev/null ||
+		{ echo "left $path: can't fetch the head of pull request #$number"; return 0; }
+
+	# git cherry marks with + each commit whose change the merged head lacks, so a
+	# commit rebased into the pull request doesn't count.
+	extra=$(git cherry "$head" "refs/heads/$branch") || { echo "left $path: can't compare $branch"; return 0; }
+	count=$(printf '%s\n' "$extra" | grep -c '^+' || true)
+	[ "$count" -eq 0 ] || { echo "left $path: merged pull request #$number lacks $count of its commits"; return 0; }
+
+	git worktree remove "$path" || { echo "left $path: git worktree remove failed"; return 0; }
+	git branch --quiet -D "$branch" ||
+		{ echo "removed $path, but left $branch: git branch -D failed"; return 0; }
+	echo "removed $path and $branch: pull request #$number merged"
+}
+
+clean() {
+	local here path ref
+	read_repo
+	here=$(git rev-parse --show-toplevel)
+	# Skip the first entry, the main worktree, which git can't remove.
+	git worktree list --porcelain |
+		awk 'sub(/^worktree /, "") { n++; path = $0 } n > 1 && sub(/^branch refs\/heads\//, "") { print path "\t" $0 }' |
+		while IFS=$'\t' read -r path ref; do
+			case "$ref" in flight-deck/*) ;; *) continue ;; esac
+			[ "$path" != "$here" ] || continue
+			clean_worktree "$path" "$ref" </dev/null
+		done
+}
+
+[ $# -ge 1 ] || usage
+action=$1
+shift
+
+if [ "$action" = clean ]; then
+	[ $# -eq 0 ] || usage
+	clean
+	exit
+fi
+
+[ $# -ge 1 ] || usage
+issue=$1
+shift
+is_issue "$issue" || refuse "'$issue' is not an issue identifier such as SHA-12"
+branch="flight-deck/$issue"
+
 case "$action" in
 	push) [ $# -eq 0 ] || usage; push ;;
 	open) open "$@" ;;
 	ready) ready "$@" ;;
-	*) refuse "'$action' is not an action; use push, open, or ready" ;;
+	*) refuse "'$action' is not an action; use push, open, ready, or clean" ;;
 esac
