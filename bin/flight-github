@@ -96,7 +96,7 @@ ready() {
 # merges leave a merged branch outside the default branch's history, so the
 # pull request's state on GitHub is what says it merged.
 clean_worktree() {
-	local path=$1 branch=$2 prs number="" head="" n s h changes extra count
+	local path=$1 branch=$2 prs number="" head="" n s h changes extra count worktrees entry child
 	is_issue "${branch#flight-deck/}" || return 0
 
 	prs=$(gh pr list --repo "$repo" --head "$branch" --state all --limit 100 \
@@ -106,6 +106,7 @@ clean_worktree() {
 	while IFS=$'\t' read -r n s h; do
 		case "$s" in
 			OPEN) return 0 ;;
+			CLOSED) [ -n "$number" ] || return 0 ;;
 			MERGED) [ -n "$number" ] || { number=$n; head=$h; } ;;
 		esac
 	done <<<"$prs"
@@ -130,6 +131,21 @@ clean_worktree() {
 	extra=$(git cherry "$head" "refs/heads/$branch") || { echo "left $path: can't compare $branch"; return 0; }
 	count=$(printf '%s\n' "$extra" | grep -c '^+' || true)
 	[ "$count" -eq 0 ] || { echo "left $path: merged pull request #$number lacks $count of its commits"; return 0; }
+
+	# Ignored directories can contain worktrees whose files status does not show.
+	# Include detached and unrelated worktrees, and the session's own checkout.
+	worktrees=$(git worktree list --porcelain) ||
+		{ echo "left $path: can't list worktrees"; return 0; }
+	while IFS= read -r entry; do
+		case "$entry" in
+			"worktree "*)
+				child=${entry#worktree }
+				case "$child" in
+					\"*) echo "left $path: can't compare a quoted worktree path"; return 0 ;;
+					"$path/"*) echo "left $path: it contains another worktree"; return 0 ;;
+				esac ;;
+		esac
+	done <<<"$worktrees"
 
 	git worktree remove "$path" || { echo "left $path: git worktree remove failed"; return 0; }
 	git branch --quiet -D "$branch" ||

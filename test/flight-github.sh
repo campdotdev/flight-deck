@@ -299,6 +299,58 @@ test_clean_preserves_unpublished_merge_changes() {
 	[ -f "$WT/unpublished.txt" ] || fail "the unpublished file is gone" || return 1
 }
 
+# Exercise ignored children on issue branches, unrelated branches, and detached HEAD.
+check_nested_worktree() {
+	local mode=$1 child
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	printf '.worktrees/\n' >>"$TMP/work/.git/info/exclude"
+	child="$WT/.worktrees/child"
+	case "$mode" in
+		detached) git worktree add -q --detach "$child" main ;;
+		*) git worktree add -q -b "$mode" "$child" main ;;
+	esac
+	echo draft >"$child/draft.txt"
+	[ -z "$(git -C "$WT" status --porcelain)" ] || fail "parent is dirty" || return 1
+	if [ "$mode" = detached ]; then cd "$child" || return 1; fi
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "parent was removed" || return 1
+	[ "$(cat "$child/draft.txt")" = draft ] || fail "child's draft was lost" || return 1
+	case "$OUT" in *"contains another worktree"*) ;; *) fail "no reason reported" || return 1 ;; esac
+}
+
+test_clean_preserves_nested_issue_worktrees() {
+	check_nested_worktree flight-deck/SHA-13
+}
+
+test_clean_preserves_nested_unrelated_worktrees() {
+	check_nested_worktree feature
+}
+
+test_clean_preserves_the_parent_of_the_current_detached_worktree() {
+	check_nested_worktree detached
+}
+
+test_clean_preserves_worktrees_when_a_path_is_quoted() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	printf '.worktrees/\n' >>"$TMP/work/.git/info/exclude"
+	git worktree add -q --detach "$WT/.worktrees/child with \"quotes\"" main
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "parent was removed" || return 1
+}
+
+test_clean_preserves_a_newer_closed_pull_request() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	pull_request SHA-12 9 CLOSED
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "newer closed PR's worktree was removed" || return 1
+}
+
 test_clean_leaves_a_worktree_with_uncommitted_changes() {
 	worktree_with_a_commit SHA-12
 	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
