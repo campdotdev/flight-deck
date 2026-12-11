@@ -6,6 +6,7 @@
 #   flight-github push  <issue>
 #   flight-github open  <issue> --title <title> --body-file <file>
 #   flight-github ready <issue>
+#   flight-github draft <issue>
 #   flight-github clean
 #
 # <issue> is a Linear identifier such as SHA-12, and the issue's branch is
@@ -27,6 +28,7 @@ usage() {
 		usage: flight-github push  <issue>
 		       flight-github open  <issue> --title <title> --body-file <file>
 		       flight-github ready <issue>
+		       flight-github draft <issue>
 		       flight-github clean
 	USAGE
 	exit 2
@@ -89,6 +91,13 @@ ready() {
 	[ $# -eq 0 ] || usage
 	read_repo
 	gh pr ready --repo "$repo" "$branch"
+}
+
+# Returns the pull request to draft. gh exits 0 when it already is one.
+draft() {
+	[ $# -eq 0 ] || usage
+	read_repo
+	gh pr ready --undo --repo "$repo" "$branch"
 }
 
 # Prints "removed" or "left" for one worktree on flight-deck/<issue>, or nothing
@@ -187,5 +196,6 @@ case "$action" in
 	push) [ $# -eq 0 ] || usage; push ;;
 	open) open "$@" ;;
 	ready) ready "$@" ;;
-	*) refuse "'$action' is not an action; use push, open, ready, or clean" ;;
+	draft) draft "$@" ;;
+	*) refuse "'$action' is not an action; use push, open, ready, draft, or clean" ;;
 esac

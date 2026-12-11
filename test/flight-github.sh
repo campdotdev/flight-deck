@@ -206,6 +206,12 @@ test_ready_marks_the_issue_branchs_pull_request_ready() {
 	[ "$(cat "$GH_LOG")" = "pr ready --repo $TMP/origin.git flight-deck/SHA-12" ] || fail "gh got: $(cat "$GH_LOG")" || return 1
 }
 
+test_draft_returns_the_issue_branchs_pull_request_to_draft() {
+	run draft SHA-12
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	[ "$(cat "$GH_LOG")" = "pr ready --undo --repo $TMP/origin.git flight-deck/SHA-12" ] || fail "gh got: $(cat "$GH_LOG")" || return 1
+}
+
 test_an_unknown_action_is_refused() {
 	run merge SHA-12
 	refused || fail "accepted 'merge'" || return 1
