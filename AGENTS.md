@@ -30,4 +30,4 @@ The repo root is the Claude Code plugin. `.claude-plugin/` holds its manifest an
 
 `skills/` holds the flows, such as `skills/build/`, beside the files that the flows read: the forks, and `skills/pause/`, the pause step both flows share. `CREDITS.md` names each fork's upstream and commit. Flight Deck bundles no unchanged copy of another skill. A slot that names one, such as `tdd`, reads it from `~/.claude/skills/`.
 
-`bin/flight-github` makes every GitHub write the flows make. Test it with `bash test/flight-github.sh`.
+`bin/flight-github` makes every GitHub write the flows make, and removes build's worktree for an issue once its pull request merges. Test it with `bash test/flight-github.sh`.

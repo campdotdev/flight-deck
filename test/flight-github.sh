@@ -28,10 +28,22 @@ setup() {
 		if [ "$1 $2" = "pr create" ]; then
 			echo "https://github.com/example/repo/pull/7"
 		fi
+		# pr list prints the lines in $GH_PRS/<head branch, / as _>, the way
+		# flight-github's --jq shapes them.
+		if [ "$1 $2" = "pr list" ]; then
+			while [ $# -gt 0 ]; do
+				[ "$1" = --head ] && head=$2
+				shift
+			done
+			file="$GH_PRS/$(printf '%s' "$head" | tr / _)"
+			[ ! -f "$file" ] || cat "$file"
+		fi
 	STUB
 	chmod +x "$TMP/stub/gh"
 	export GH_LOG="$TMP/gh.log"
 	: >"$GH_LOG"
+	export GH_PRS="$TMP/prs"
+	mkdir "$GH_PRS"
 	export PATH="$TMP/stub:$PATH"
 }
 
@@ -197,6 +209,201 @@ test_ready_marks_the_issue_branchs_pull_request_ready() {
 test_an_unknown_action_is_refused() {
 	run merge SHA-12
 	refused || fail "accepted 'merge'" || return 1
+	[ ! -s "$GH_LOG" ] || fail "gh was called: $(cat "$GH_LOG")" || return 1
+}
+
+# worktree_with_a_commit <issue>: adds the issue's worktree where build puts it,
+# on a new branch with one commit.
+worktree_with_a_commit() {
+	WT="$TMP/work/.worktrees/flight-deck-$1"
+	git worktree add -q -b "flight-deck/$1" "$WT" main
+	echo fix >"$WT/fix.txt"
+	git -C "$WT" add fix.txt
+	git -C "$WT" commit -q -m fix
+}
+
+# pull_request <issue> <number> <state> [head]: gh lists this pull request for
+# the issue's branch, newest first. A merged one keeps its head on origin at
+# refs/pull/<number>/head, as GitHub does.
+pull_request() {
+	local file="$GH_PRS/flight-deck_$1" head=${4-}
+	printf '%s\t%s\t%s\n' "$2" "$3" "$head" | cat - "$file" 2>/dev/null >"$file.new"
+	mv "$file.new" "$file"
+	[ -z "$head" ] || git push -q origin "$head:refs/pull/$2/head"
+}
+
+# removed: the worktree and its branch are gone.
+removed() {
+	[ ! -e "$WT" ] || return 1
+	! git rev-parse --verify --quiet "refs/heads/$1" >/dev/null
+}
+
+# kept: the worktree and its branch are still there.
+kept() {
+	[ -f "$WT/fix.txt" ] || return 1
+	git rev-parse --verify --quiet "refs/heads/$1" >/dev/null
+}
+
+test_clean_removes_the_worktree_and_branch_of_a_merged_pull_request() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	removed flight-deck/SHA-12 || fail "the worktree or branch is left" || return 1
+	case "$OUT" in *"removed "*"flight-deck-SHA-12 and flight-deck/SHA-12: pull request #7 merged"*) ;; *) fail "no removal reported" || return 1 ;; esac
+	[ "$(cat "$GH_LOG")" = "pr list --repo $TMP/origin.git --head flight-deck/SHA-12 --state all --limit 100 --json number,state,headRefOid --jq .[] | [.number, .state, .headRefOid] | @tsv" ] || fail "gh got: $(cat "$GH_LOG")" || return 1
+}
+
+test_clean_removes_a_branch_whose_commits_merged_as_rebased_copies() {
+	worktree_with_a_commit SHA-12
+	git push -q origin flight-deck/SHA-12
+	# Another clone moves main, then rebases the branch onto it. This checkout
+	# never sees the rebased commit until clean fetches it.
+	git clone -q "$TMP/origin.git" "$TMP/other" 2>/dev/null
+	(
+		cd "$TMP/other" || exit 1
+		git config user.email test@example.com
+		git config user.name Test
+		echo other >other.txt
+		git add other.txt
+		git commit -q -m other
+		git push -q origin main
+		git switch -q --detach main
+		git cherry-pick origin/flight-deck/SHA-12 >/dev/null
+		git push -q origin HEAD:refs/pull/8/head
+		git push -q origin --delete flight-deck/SHA-12
+	)
+	rebased=$(git --git-dir="$TMP/origin.git" rev-parse refs/pull/8/head)
+	! git cat-file -e "$rebased" 2>/dev/null || fail "this checkout already has the rebased commit" || return 1
+	printf '8\tMERGED\t%s\n' "$rebased" >"$GH_PRS/flight-deck_SHA-12"
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	removed flight-deck/SHA-12 || fail "the worktree or branch is left" || return 1
+}
+
+test_clean_preserves_unpublished_merge_changes() {
+	worktree_with_a_commit SHA-12
+	local tip tree merge
+	tip=$(git rev-parse flight-deck/SHA-12)
+	pull_request SHA-12 7 MERGED "$tip"
+	# Both parents are in the PR, but the merge records an extra file.
+	echo unpublished >"$WT/unpublished.txt"
+	git -C "$WT" add unpublished.txt
+	tree=$(git -C "$WT" write-tree)
+	merge=$(printf 'local merge\n' | git commit-tree "$tree" -p "$tip" -p "$tip^")
+	git -C "$WT" reset -q --hard "$merge"
+	[ -z "$(git cherry "$tip" flight-deck/SHA-12)" ] || fail "fixture has non-merge changes" || return 1
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	[ -f "$WT/unpublished.txt" ] || fail "the unpublished file is gone" || return 1
+}
+
+# Exercise ignored children on issue branches, unrelated branches, and detached HEAD.
+check_nested_worktree() {
+	local mode=$1 child
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	printf '.worktrees/\n' >>"$TMP/work/.git/info/exclude"
+	child="$WT/.worktrees/child"
+	case "$mode" in
+		detached) git worktree add -q --detach "$child" main ;;
+		*) git worktree add -q -b "$mode" "$child" main ;;
+	esac
+	echo draft >"$child/draft.txt"
+	[ -z "$(git -C "$WT" status --porcelain)" ] || fail "parent is dirty" || return 1
+	if [ "$mode" = detached ]; then cd "$child" || return 1; fi
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "parent was removed" || return 1
+	[ "$(cat "$child/draft.txt")" = draft ] || fail "child's draft was lost" || return 1
+	case "$OUT" in *"contains another worktree"*) ;; *) fail "no reason reported" || return 1 ;; esac
+}
+
+test_clean_preserves_nested_issue_worktrees() {
+	check_nested_worktree flight-deck/SHA-13
+}
+
+test_clean_preserves_nested_unrelated_worktrees() {
+	check_nested_worktree feature
+}
+
+test_clean_preserves_the_parent_of_the_current_detached_worktree() {
+	check_nested_worktree detached
+}
+
+test_clean_preserves_worktrees_when_a_path_is_quoted() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	printf '.worktrees/\n' >>"$TMP/work/.git/info/exclude"
+	git worktree add -q --detach "$WT/.worktrees/child with \"quotes\"" main
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "parent was removed" || return 1
+}
+
+test_clean_preserves_a_newer_closed_pull_request() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	pull_request SHA-12 9 CLOSED
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "newer closed PR's worktree was removed" || return 1
+}
+
+test_clean_leaves_a_worktree_with_uncommitted_changes() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	echo draft >"$WT/draft.txt"
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	[ -f "$WT/draft.txt" ] || fail "the uncommitted file is gone" || return 1
+	case "$OUT" in *"left "*"flight-deck-SHA-12: it has uncommitted changes"*) ;; *) fail "the reason isn't given" || return 1 ;; esac
+}
+
+test_clean_leaves_a_branch_with_commits_the_merged_head_lacks() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	git -C "$WT" commit -q --allow-empty -m later
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	case "$OUT" in *"left "*"flight-deck-SHA-12: merged pull request #7 lacks 1 of its commits"*) ;; *) fail "the reason isn't given" || return 1 ;; esac
+}
+
+test_clean_leaves_the_worktree_of_an_open_pull_request() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 MERGED "$(git rev-parse flight-deck/SHA-12)"
+	pull_request SHA-12 9 OPEN
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	[ -z "$OUT" ] || fail "reported an open pull request" || return 1
+}
+
+test_clean_leaves_a_worktree_with_no_pull_request() {
+	worktree_with_a_commit SHA-12
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	[ -z "$OUT" ] || fail "reported a branch with no pull request" || return 1
+}
+
+test_clean_leaves_a_pull_request_closed_without_merging() {
+	worktree_with_a_commit SHA-12
+	pull_request SHA-12 7 CLOSED
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	kept flight-deck/SHA-12 || fail "the worktree or branch is gone" || return 1
+	[ -z "$OUT" ] || fail "reported a closed pull request" || return 1
+}
+
+test_clean_skips_worktrees_on_other_branches() {
+	git worktree add -q -b feature "$TMP/work/.worktrees/feature" main
+	run clean
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	[ -d "$TMP/work/.worktrees/feature" ] || fail "removed a worktree on another branch" || return 1
 	[ ! -s "$GH_LOG" ] || fail "gh was called: $(cat "$GH_LOG")" || return 1
 }
 
