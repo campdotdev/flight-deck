@@ -52,6 +52,8 @@ When a flow can't go on without you, it pauses the issue. It posts a comment tha
 
 Build ends by labelling the issue `checking`. Run `/flight-deck:check SHA-12` to judge its pull request, or run `/flight-deck:check` with no issue to take the oldest `checking` issue of the highest priority. Check ends without a write while the pull request's CI still runs, so run it again once CI finishes. Its verdict, a comment on the issue, names the commit it judged. A commit pushed after the verdict has no verdict.
 
+When another pull request merges first, one that check passed can conflict with the default branch. Run `/flight-deck:build SHA-12` on its issue, which carries `review`. Build merges the default branch into the pull request's branch, resolves the conflict, and runs the tests. It then returns the pull request to draft and pushes. Build labels the issue `checking` only once GitHub confirms the draft can merge. If GitHub reports a conflict or can't tell after six retries, build pauses. Remove `needs-you` once GitHub knows whether the draft can merge. The next build resolves any remaining conflict or hands the same mergeable draft to check. When the two sides change the same behavior in different ways, build pauses and asks you which to keep. A build run with no issue named, such as a scheduled one, doesn't look for conflicts in `review` issues.
+
 ## Run the flows on a schedule
 
 Once the hand runs go the way you expect, two Claude Desktop scheduled tasks can run the flows every hour. [How to schedule build and check](docs/schedule-build-and-check.md) walks through creating them and the first-run tests.
