@@ -96,7 +96,9 @@ Before you push, run the repo's test, typecheck, and lint commands, and every ot
 ## 5. Open the draft pull request
 
 1. For a conflicted issue, first run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github draft <issue>`. It returns the pull request to draft, so that the pull request is ready only while check's pass covers its head.
-2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github push <issue>`. For a sent-back or conflicted issue, the pull request already exists, so skip the rest of this step, and leave its title and body as they are.
+2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github push <issue>`. For a conflicted issue, read `mergeable` again as **1. Find the issue** says. If it still reads `CONFLICTING`, leave the pull request in draft and pause as **Pause** says. Link the pull request in the pause comment and name the commit you pushed. Ask the maintainer to remove `needs-you` when the default branch settles so build can retry.
+
+	For a sent-back or conflicted issue, the pull request already exists, so skip the rest of this step, and leave its title and body as they are.
 3. Write the title and body the way the repo's pull request rules say. Write a body file outside the worktree, such as one from `mktemp`. The body holds what the issue's path asks for, in your own words. Never quote the report. Put no Linear identifier or URL in it, and no local path. The branch name already links the pull request to its issue.
 4. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github open <issue> --title "<title>" --body-file <file>`. It prints the pull request's URL.
 
@@ -176,8 +178,6 @@ Merge origin's default branch into the issue's branch. Never rebase, amend, or s
 	When the two sides change the same behavior in different ways, so that keeping one drops the other, the call is the maintainer's. Run `git merge --abort`, and pause as **Pause** says. The comment names the file, what each side does there with its commit, and asks which to keep.
 4. **Prove the merge commit.** Install dependencies again, because the merge can change them. Run every test that the pull request adds or changes, then every command that **4. Build the change** requires before a push. A failure that neither side has alone is a conflict that git didn't see. Resolve it the same way, in a commit on top of the merge. When you can't, or keeping one side drops the other, pause as **Pause** says.
 
-After the push, read the pull request's `mergeable` again, as **1. Find the issue** says. When it reads `CONFLICTING`, the default branch moved during this run. Say so in the comment, and hand the issue to check all the same.
-
 - **The pull request** keeps its title and body.
 - **The comment** opens with one line that says in bold that you resolved a conflict, names the default branch's commit that you merged, links the pull request, and names the branch's new head. Name both commits by their full hash there. It then lists each file that conflicted, with what each side changed and how you resolved it. When the resolution renames or replaces the bug's test, name the new one. It ends with the proof: the commands you ran, and that they passed.
 
@@ -191,7 +191,7 @@ After the push, read the pull request's `mergeable` again, as **1. Find the issu
 
 ## Pause
 
-When a step above says to pause, push nothing, and open no pull request. Then follow the pause step in `${CLAUDE_PLUGIN_ROOT}/skills/pause/SKILL.md`:
+When a step above says to pause, make no further pushes, and open no pull request. Then follow the pause step in `${CLAUDE_PLUGIN_ROOT}/skills/pause/SKILL.md`:
 
 - The flight status to remove is `building`.
 - The maintainer resumes the issue by removing `needs-you`. The next build run then takes it again, and reads the comments posted after this one.
