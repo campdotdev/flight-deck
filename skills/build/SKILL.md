@@ -55,7 +55,7 @@ The bug label makes it a bug, and the feature label makes it a feature.
 
 Order what is left by priority, where 1 is the highest and 0, no priority, ranks below 4. Break a tie with the oldest `createdAt`.
 
-**A branch already on origin.** Run `git ls-remote --heads origin flight-deck/<issue>`. When it prints nothing, go on to step 2, but for an issue in `review`, end without a write and say that its branch is gone. When it prints a branch, an earlier run pushed this issue. Read origin's URL with `git remote get-url origin`, and pass it as `--repo`, because `gh` can default to a remote other than origin. Run `gh pr view flight-deck/<issue> --repo <url> --json url,state,isDraft,mergeable`. Then read the issue's comments with `list_comments`, and sort them oldest first.
+**A branch already on origin.** Run `git ls-remote --heads origin flight-deck/<issue>`. When it prints nothing, go on to step 2, but for an issue in `review`, end without a write and say that its branch is gone. When it prints a branch, an earlier run pushed this issue. Read origin's URL with `git remote get-url origin`, and pass it as `--repo`, because `gh` can default to a remote other than origin. Run `gh pr view flight-deck/<issue> --repo <url> --json url,state,isDraft,mergeable,headRefOid`. Then read the issue's comments with `list_comments`, and sort them oldest first.
 
 The issue is sent back when it carries no flight status and all of these hold. Go on to step 2 with it.
 
@@ -69,6 +69,12 @@ The issue is conflicted when all of these hold. Go on to step 2 with it. An issu
 - Its `mergeable` is `CONFLICTING`. GitHub works this out only after someone asks, so while it reads `UNKNOWN`, wait 5 seconds and read it again, up to 6 times.
 - Check's latest verdict is a pass.
 
+**Resume after a push.** When `mergeable` reads `MERGEABLE` or remains `UNKNOWN` after the retries, go to step 2 only if all of these hold.
+
+- The issue has no flight status, and check's latest verdict is a pass.
+- The pull request is an open draft.
+- The latest pause follows that verdict and contains the line `Pushed merge head: <head>` from step 5. The full hash matches `headRefOid`.
+
 Otherwise write nothing to the issue. For a named issue, end. Otherwise skip to the next issue in the order, and end as above when none is left. In your reply, name each issue that you left for this reason, and say which condition failed. When the branch has no pull request, the earlier run stopped before it opened one. Say that the maintainer can delete the branch on origin, and the next run then builds the issue.
 
 ## 2. Take the issue
@@ -76,6 +82,10 @@ Otherwise write nothing to the issue. For a named issue, end. Otherwise skip to 
 Add `building` with `save_issue` and `addLabels`. For an issue in `review`, set `removeLabels` to `["review"]` in the same call. Do this before any other work. Then read the issue whole with `get_issue` and its comments with `list_comments`, and sort them oldest first.
 
 **A paused issue.** Find the latest comment that opens with `**Paused.**` or holds a line that starts with `**Verdict:`. When that comment opens with `**Paused.**`, an earlier run paused this issue, and the maintainer has since removed `needs-you`. A pause that a later verdict follows has already been answered. Read that comment, then every comment posted after it. Those later comments are the maintainer's answer. Read them before any other work, and use them on the issue's path: a detail for a bug's report, a correction to a feature's brief, a call on one of check's findings, or which side of a conflict to keep. The maintainer may have edited the issue's description instead, so read the description again too. Your comment at the end of this run says what you took from the answer, in a paragraph of its own. In an answer to a send-back or a comment on a conflict, put that paragraph below the opening line. In any other comment, put it first. When no comment follows the pause, say there that you found no answer in the comments.
+
+If step 1 selected **Resume after a push**, continue here. Otherwise go to step 3.
+
+The earlier run already tested and pushed this head. Skip steps 3 and 4 and the draft and push commands in step 5. Repeat **Confirm the merge** in step 5 with the same head. For the comment, link the earlier pause for the conflict details and proof.
 
 ## 3. Make the worktree
 
@@ -96,13 +106,19 @@ Before you push, run the repo's test, typecheck, and lint commands, and every ot
 ## 5. Open the draft pull request
 
 1. For a conflicted issue, first run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github draft <issue>`. It returns the pull request to draft, so that the pull request is ready only while check's pass covers its head.
-2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github push <issue>`. For a conflicted issue, read `mergeable` again as **1. Find the issue** says. If it still reads `CONFLICTING`, leave the pull request in draft and pause as **Pause** says. Link the pull request in the pause comment and name the commit you pushed. Ask the maintainer to remove `needs-you` when the default branch settles so build can retry.
-
-	For a sent-back or conflicted issue, the pull request already exists, so skip the rest of this step, and leave its title and body as they are.
+2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github push <issue>`. For a conflicted issue, go to **Confirm the merge** below. For a sent-back issue, go to step 6. In both cases, keep the pull request's title and body.
 3. Write the title and body the way the repo's pull request rules say. Write a body file outside the worktree, such as one from `mktemp`. The body holds what the issue's path asks for, in your own words. Never quote the report. Put no Linear identifier or URL in it, and no local path. The branch name already links the pull request to its issue.
-4. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github open <issue> --title "<title>" --body-file <file>`. It prints the pull request's URL.
+4. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github open <issue> --title "<title>" --body-file <file>`. It prints the pull request's URL. Go to step 6.
 
 The script refuses to push anything but `flight-deck/<issue>`, refuses to push origin's default branch, and never forces a push. When it refuses, a `gh` call in it fails, or git rejects the push, pause as **Pause** says, and quote its message.
+
+**Confirm the merge.** Read the pull request again as in step 1, including the retries for `UNKNOWN`. Go to step 6 only if the pull request is an open draft, `headRefOid` matches the commit you pushed, and `mergeable` reads `MERGEABLE`.
+
+Otherwise pause as **Pause** says. Report what GitHub returned. For `CONFLICTING` or `UNKNOWN`, ask the maintainer to remove `needs-you` when the default branch settles and GitHub knows whether the draft can merge. Include the conflict details and proof in the pause comment. Give the full hash of the commit you pushed on its own line in this format.
+
+```text
+Pushed merge head: <head>
+```
 
 ## 6. Hand the issue to check
 
