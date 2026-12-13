@@ -33,7 +33,7 @@ A slot lists skills to follow in order. A bare name is Flight Deck's own skill a
 
 Confirm now that each skill in the `review` slot has a `SKILL.md`. When one has none, end without a write, and name the skill and the path you looked for.
 
-The flight status is one label from the `flight-status` group: `building`, `checking`, `review`, or `needs-you`. An issue carries at most one. Check works only issues that carry `checking`.
+The flight status is one label from the `flight-status` group: `building`, `checking`, `review`, `watching`, or `needs-you`. An issue carries at most one. Check works only issues that carry `checking`.
 
 ## 1. Find the issue
 

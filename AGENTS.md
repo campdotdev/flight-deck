@@ -1,6 +1,6 @@
 # Flight Deck
 
-Flight Deck is a software factory a solo developer adds to a repo. Two skills, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. The maintainer runs them by hand or from Claude Desktop scheduled tasks, and approves every merge.
+Flight Deck is a software factory a solo developer adds to a repo. Two skills, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer runs them by hand or from Claude Desktop scheduled tasks, and approves every merge.
 
 `/flight-deck:build` builds bugs and features, and `/flight-deck:check` judges what build opens. Build them one small issue at a time, and add a feature only after real use shows the need for it.
 
@@ -28,6 +28,6 @@ Single-context: `GLOSSARY.md` at the root. See `docs/agents/domain.md`.
 
 The repo root is the Claude Code plugin. `.claude-plugin/` holds its manifest and a marketplace entry, so the plugin installs from a local checkout.
 
-`skills/` holds the flows, such as `skills/build/`, beside the files that the flows read: the forks, and `skills/pause/`, the pause step both flows share. `CREDITS.md` names each fork's upstream and commit. Flight Deck bundles no unchanged copy of another skill. A slot that names one, such as `tdd`, reads it from `~/.claude/skills/`.
+`skills/` holds the flows, such as `skills/build/`, beside the files that the flows read: the forks, and `skills/pause/`, the pause step the flows share. `CREDITS.md` names each fork's upstream and commit. Flight Deck bundles no unchanged copy of another skill. A slot that names one, such as `tdd`, reads it from `~/.claude/skills/`.
 
 `bin/flight-github` makes every GitHub write the flows make, and removes build's worktree for an issue once its pull request merges. Test it with `bash test/flight-github.sh`.

@@ -63,6 +63,15 @@ Repeat the steps for the build task, with two changes:
 - In **Name**, enter the repo's name and `check`, such as `shaders check`.
 - In the instructions box, enter only `/flight-deck:check`.
 
+## Add a watch task later
+
+`/flight-deck:watch` answers the review bots once check passes a pull request. Run it by hand on a few real pull requests first, as the README's "Answer the review bots" section says. Once those runs go the way you expect, create a third task the same way, with two changes:
+
+- In **Name**, enter the repo's name and `watch`, such as `shaders watch`.
+- In the instructions box, enter only `/flight-deck:watch`.
+
+Set its schedule to **Hourly** once its first **Run now** passes. A watch run with nothing waiting queries Linear for `review` and reads each pull request it finds there, so its idle hour costs more than build's or check's.
+
 ## Run the first-run tests
 
 Run each test once with **Run now** on the task's detail page. To read what a run did, click its row in the task's **History** list, which opens the run's session. Record each result in [First-run record](#first-run-record). When a test fails, write down the failure and the smallest change that fixes it.
