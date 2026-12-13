@@ -132,7 +132,7 @@ Write each reply body to a file outside the worktree, such as one from `mktemp`.
 
 Post nothing on a held finding's thread. A summary-only finding has no thread, so your comment is its only answer.
 
-When the script refuses, a `gh` call in it fails, or git rejects the push, pause as **Pause** says, and quote its message. When the push succeeded first, say so in the pause comment, and name the pushed head.
+When the script refuses, a `gh` call in it fails, or git rejects the push, pause as **Pause** says, and quote its message. Say how far this step got: whether the pull request is a draft, whether the push landed, and which threads have their reply. When the push landed, name the pushed head.
 
 Then end. In your reply, give the pull request's URL and the maintainer's next step. No flow starts another, so never say that you sent the issue to check. Name the step instead:
 
@@ -168,7 +168,10 @@ When a step above says to pause, make no further pushes, and post no reply on a 
 
 - The flight status to remove is `watching`.
 - The maintainer resumes the issue by replacing `needs-you` with `review`. The next watch run then takes it again, and reads the comments posted after this one.
+- Once step 6's `draft` has run, the pull request is a draft, and watch stops on a draft. The maintainer then resumes the issue by replacing `needs-you` with `checking` instead, and check judges the pull request's head. When the push didn't land, the maintainer pushes the branch from the worktree first. Once check passes the head, the next watch run reads this comment and the comments posted after it.
 
 At the round cap, the comment's opening sentences say that this would be round 4 since the maintainer last answered, and ask the maintainer to answer each finding below. Below them, list the findings as **The watch comment** says, from its bot line on.
+
+A pause in step 6 lists the findings the same way, so that a later run knows which threads still need a reply.
 
 Leave the worktree and its branch in place, and say where they are in your reply.

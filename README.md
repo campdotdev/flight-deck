@@ -66,7 +66,7 @@ Once check marks a pull request ready, the review bots review it. Run `/flight-d
 
 Watch labels the issue `watching` while it works. When it fixes a finding, it returns the pull request to draft, pushes the fix, replies on the finding's thread with the commit, and resolves the thread. It labels the issue `checking`, and check judges the new head. On findings, build answers them as it answers any send-back. A finding that doesn't hold gets a reply with the reason, and its thread stays open for you. A finding below its bot's top two severities gets no reply, and watch's comment on the issue lists it. When watch pushes nothing, the issue goes back to `review`.
 
-After three rounds of fixes since you last answered, watch pauses the issue in place of a fourth. To resume a paused watch, answer in a comment, and replace `needs-you` with `review`.
+After three rounds of fixes since you last answered, watch pauses the issue in place of a fourth. To resume a paused watch, answer in a comment, and replace `needs-you` with `review`. If watch had already returned the pull request to draft, replace `needs-you` with `checking` instead, as the pause comment says.
 
 ## Run the flows on a schedule
 
