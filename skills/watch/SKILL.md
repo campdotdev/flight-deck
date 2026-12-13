@@ -60,9 +60,14 @@ Read origin's URL with `git remote get-url origin`. Pass it as `--repo` to every
 1. Run `gh pr view flight-deck/<issue> --repo <url> --json number,url,title,state,isDraft,headRefOid,mergeable`. Keep `headRefOid` as the head. While `mergeable` reads `UNKNOWN`, wait 5 seconds and read it again, up to 6 times.
 2. Read the issue's comments with `list_comments`, and sort them oldest first.
 3. Follow the `bots` slot's skills to tell whether each bot has finished with the head. Read the marks once. Don't wait for them.
-4. Follow the `bots` slot's skills to collect the findings that the bots left on the pull request: the unresolved review threads that a bot started, and each finding that appears only in a bot's summary. Keep each thread's id and every comment in it.
+4. Follow the `bots` slot's skills to collect the findings that the bots left on the pull request: the unresolved review threads that a bot started, and each finding that appears only in a bot's summary. Keep each thread's id and every comment in it, including each comment's id and URL.
 
-A thread is **answered** when its latest comment isn't the bot's, such as a reply from an earlier watch run. Leave it out. A summary-only finding has no thread, so it is answered when any of your comments that open with `**Watch:` lists it with the same file and claim. A pause comment answers nothing.
+Check for **pending resolutions** before you skip answered findings. For each open thread, find the last time a pause or watch comment recorded a resolution as pending or complete. If it was pending and the latest GitHub comment is still the fix reply at the recorded URL, set the thread aside for step 6. Otherwise, apply the rules below.
+
+Skip **answered** findings. Compare each finding with all earlier issue comments that open with `**Watch:`. A pause answers nothing.
+
+- **Thread.** Skip it if the latest comment is a reply from someone other than the bot that started it. Also skip it if watch held that thread with the same latest bot comment id. A new bot reply puts the finding back in scope, even on the same head.
+- **Summary only.** Match the bot, the summary's review or comment id, the commit the bot reviewed, the file, and the claim. For a summary that names no commit, use its update time. Check the claim again if the bot reports it in a new review or on a later commit.
 
 Stop on this issue without a write in these cases:
 
@@ -71,8 +76,7 @@ Stop on this issue without a write in these cases:
 - Check's latest verdict isn't a pass, or the head isn't the commit it judged. A commit pushed after the pass has no verdict, and someone else is working the pull request.
 - `mergeable` reads `CONFLICTING`. A hand run of `/flight-deck:build <issue>` resolves a conflict first.
 - A bot that the slot's skills say to expect hasn't finished with the head, and those skills say to read again later. A later run reads the marks again.
-- No unanswered finding is left.
-- The `Read head` in your latest comment is this head. An earlier run read it, and the next head gets the next run.
+- No unanswered finding or pending resolution remains. A run can resume or answer new findings on the same head.
 
 For a named issue, end and say which case held. Otherwise go back to the order from step 1, take the next issue, and run step 2 on it. When none is left, end and say which case held for each issue you passed over.
 
@@ -81,6 +85,8 @@ For a named issue, end and say which case held. Otherwise go back to the order f
 Swap `review` for `watching` in one `save_issue` call, with `removeLabels` `["review"]` and `addLabels` `["watching"]`. Do this before any other work. Then read the issue whole with `get_issue`.
 
 **A paused issue.** When the latest comment that opens with `**Paused.**` or `**Watch:` opens with `**Paused.**`, an earlier run paused this issue, and the maintainer has since resumed it. Read that comment, then every comment posted after it. Those later comments are the maintainer's answer. Where the answer settles a finding, do what it says. Your comment at the end of this run says what you took from the answer, in a paragraph below its opening line.
+
+If only pending resolutions remain, go straight to step 6. Otherwise, take only the unanswered findings through steps 4 and 5.
 
 ## 4. Make the worktree
 
@@ -118,6 +124,8 @@ Write each reply body to a file outside the worktree, such as one from `mktemp`.
 
 Before any write in this step, run step 2's `gh pr view` again. When `headRefOid` isn't the head, someone pushed while you worked. Put `review` back as this step says for a run with nothing to push, post no reply and no comment, and end.
 
+**Pending resolutions.** Recheck each thread you set aside. If it is still open and the same fix reply is last, retry `${CLAUDE_PLUGIN_ROOT}/bin/flight-github resolve <issue> --thread <thread id>` before any draft or push. Post no second reply. In the issue comment, list each thread id you resolved as complete. If you have no new fixes, follow **When nothing is fixed** below.
+
 **When a finding is fixed:**
 
 1. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github draft <issue>`. It returns the pull request to draft, so that the pull request is ready only while check's pass covers its head.
@@ -135,7 +143,9 @@ Before any write in this step, run step 2's `gh pr view` again. When `headRefOid
 
 Post nothing on a held finding's thread. A summary-only finding has no thread, so your comment is its only answer.
 
-When the script refuses, a `gh` call in it fails, or git rejects the push, pause as **Pause** says, and quote its message. Say how far this step got: whether the pull request is a draft, whether the push landed, and which threads have their reply. When the push landed, name the pushed head.
+When the script refuses, a `gh` call in it fails, or git rejects the push, pause as **Pause** says, and quote its message. Say whether the pull request is a draft and which threads have a reply. If the push landed, name the pushed head.
+
+In the pause comment, mark each thread with a fix reply as complete if resolved or pending if still open. Include the threads from step 2. For each pending resolution, record the thread id and the reply URL from `flight-github reply`.
 
 Then end. In your reply, give the pull request's URL and the maintainer's next step. No flow starts another, so never say that you sent the issue to check. Name the step instead:
 
@@ -157,12 +167,14 @@ Open it with one line in bold that names the result, then name the head you read
 
 Then give one line for each bot: that it finished with the head, or that it was missing and why. List the findings below it, numbered, in the order of step 5. Each one names its bot, its severity, a short title, and its location, then its outcome. A fixed finding names the commit and says how you proved it. A declined finding gives the reason, with the output or the lines that show it. A held finding gives the reason it waits for the maintainer.
 
+For a held thread, include the thread id and the latest bot comment id. For a summary-only finding, include the review or comment id and the commit the bot reviewed, or the update time as in step 2.
+
 ```markdown
 Copilot and Codex finished with the head.
 
 1. **Copilot, high: the pulse never clears after a scripted stroke.** `src/ribbon/use-hover-pulses.ts:186`. Fixed in `<commit>`. `pnpm test use-hover-pulses` failed on the head with `expected 0 pulses, received 1`, and passes now.
 2. **Codex, P2: the cleanup runs twice under Strict Mode.** `src/ribbon/use-hover-pulses.ts:201`. Declined. The effect's cleanup clears a ref that the second mount sets again, and the Strict Mode test in `use-hover-pulses.test.tsx` passes on the head.
-3. **Copilot, low: rename `p` to `pulse`.** `src/ribbon/use-hover-pulses.ts:90`. Held: below Copilot's top two severities.
+3. **Copilot, low: rename `p` to `pulse`.** `src/ribbon/use-hover-pulses.ts:90`. Held: below Copilot's top two severities. Thread `<thread id>`, latest bot comment `<comment id>`.
 ```
 
 ## Pause
