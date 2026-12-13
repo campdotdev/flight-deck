@@ -62,7 +62,7 @@ Read origin's URL with `git remote get-url origin`. Pass it as `--repo` to every
 3. Follow the `bots` slot's skills to tell whether each bot has finished with the head. Read the marks once. Don't wait for them.
 4. Follow the `bots` slot's skills to collect the findings that the bots left on the pull request: the unresolved review threads that a bot started, and each finding that appears only in a bot's summary. Keep each thread's id and every comment in it.
 
-A thread is **answered** when its latest comment isn't the bot's, such as a reply from an earlier watch run. Leave it out. A summary-only finding has no thread, so it is answered when your latest comment lists it with the same file and claim.
+A thread is **answered** when its latest comment isn't the bot's, such as a reply from an earlier watch run. Leave it out. A summary-only finding has no thread, so it is answered when your latest comment that opens with `**Watch:` lists it with the same file and claim. A pause comment answers nothing.
 
 Stop on this issue without a write in these cases:
 
@@ -88,7 +88,8 @@ Swap `review` for `watching` in one `save_issue` call, with `removeLabels` `["re
 2. Build leaves the issue's worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's copy: `git worktree add <folder> -b flight-deck/<issue> origin/flight-deck/<issue>`. Use the folder the repo's docs name for worktrees, with the name `flight-deck-<issue>`. When they name none, use `.worktrees/flight-deck-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
 3. When the worktree has uncommitted changes, pause as **Pause** says, and name the files.
 4. Bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
-5. Install dependencies there the way the repo's docs say.
+5. When `git rev-list origin/flight-deck/<issue>..HEAD` prints commits, a paused run left them unpushed. When this run doesn't resume a pause, pause as **Pause** says, and name the commits. When it does, keep them. In step 5, each finding that the pause comment lists as fixed by one of them is fixed, unless the maintainer's answer says otherwise. When the answer rejects a fix, drop its commit, which origin doesn't have, with `git rebase --onto <commit>^ <commit>`. Step 6 pushes the rest.
+6. Install dependencies there the way the repo's docs say.
 
 Run every later command in that worktree.
 
