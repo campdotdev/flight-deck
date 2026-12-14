@@ -1,6 +1,6 @@
 ---
 name: pause
-description: The pause step that both flows share. It stops an issue's work until the maintainer acts.
+description: The pause step that the flows share. It stops an issue's work until the maintainer acts.
 disable-model-invocation: true
 ---
 

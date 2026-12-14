@@ -7,11 +7,16 @@
 #   flight-github open  <issue> --title <title> --body-file <file>
 #   flight-github ready <issue>
 #   flight-github draft <issue>
+#   flight-github reply   <issue> --thread <thread id> --body-file <file>
+#   flight-github resolve <issue> --thread <thread id>
 #   flight-github clean
 #
 # <issue> is a Linear identifier such as SHA-12, and the issue's branch is
 # flight-deck/<issue>. The script pushes only that branch, never forces a push,
 # never pushes the remote's default branch, and never merges.
+#
+# reply and resolve write only to a review thread on the issue's own pull
+# request. A thread id is a GraphQL node id such as PRRT_kwDOabc.
 #
 # clean removes the local worktree and branch of each issue whose pull request
 # merged. It writes nothing to GitHub.
@@ -29,6 +34,8 @@ usage() {
 		       flight-github open  <issue> --title <title> --body-file <file>
 		       flight-github ready <issue>
 		       flight-github draft <issue>
+		       flight-github reply   <issue> --thread <thread id> --body-file <file>
+		       flight-github resolve <issue> --thread <thread id>
 		       flight-github clean
 	USAGE
 	exit 2
@@ -98,6 +105,44 @@ draft() {
 	[ $# -eq 0 ] || usage
 	read_repo
 	gh pr ready --undo --repo "$repo" "$branch"
+}
+
+# Sets $thread from --thread, and $body_file from --body-file when the action
+# takes one. Refuses a thread that isn't on the issue's pull request, so that a
+# flow can't write to another pull request's review.
+read_thread() {
+	local want_body=$1 pr thread_pr
+	shift
+	thread="" body_file=""
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			--thread) thread=${2-}; shift 2 || usage ;;
+			--body-file) [ "$want_body" = yes ] || usage; body_file=${2-}; shift 2 || usage ;;
+			*) usage ;;
+		esac
+	done
+	printf '%s' "$thread" | grep -Eq '^PRRT_[A-Za-z0-9_-]+$' || refuse "--thread needs a review thread id such as PRRT_kwDOabc"
+	if [ "$want_body" = yes ]; then
+		[ -n "$body_file" ] && [ -f "$body_file" ] || refuse "reply needs --body-file with an existing file"
+	fi
+
+	read_repo
+	pr=$(gh pr view --repo "$repo" "$branch" --json id --jq .id) || refuse "can't read the pull request of $branch"
+	thread_pr=$(gh api graphql -f query='query($thread: ID!) { node(id: $thread) { ... on PullRequestReviewThread { pullRequest { id } } } }' \
+		-f thread="$thread" --jq '.data.node.pullRequest.id') || refuse "can't read review thread $thread"
+	[ -n "$pr" ] && [ "$thread_pr" = "$pr" ] || refuse "review thread $thread is not on the pull request of $branch"
+}
+
+reply() {
+	read_thread yes "$@"
+	gh api graphql -f query='mutation($thread: ID!, $body: String!) { addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $thread, body: $body}) { comment { url } } }' \
+		-f thread="$thread" -f body="$(cat "$body_file")" --jq '.data.addPullRequestReviewThreadReply.comment.url'
+}
+
+resolve() {
+	read_thread no "$@"
+	gh api graphql -f query='mutation($thread: ID!) { resolveReviewThread(input: {threadId: $thread}) { thread { isResolved } } }' \
+		-f thread="$thread" --jq '.data.resolveReviewThread.thread.isResolved' >/dev/null
 }
 
 # Prints "removed" or "left" for one worktree on flight-deck/<issue>, or nothing
@@ -197,5 +242,7 @@ case "$action" in
 	open) open "$@" ;;
 	ready) ready "$@" ;;
 	draft) draft "$@" ;;
-	*) refuse "'$action' is not an action; use push, open, ready, draft, or clean" ;;
+	reply) reply "$@" ;;
+	resolve) resolve "$@" ;;
+	*) refuse "'$action' is not an action; use push, open, ready, draft, reply, resolve, or clean" ;;
 esac

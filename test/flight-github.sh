@@ -38,12 +38,25 @@ setup() {
 			file="$GH_PRS/$(printf '%s' "$head" | tr / _)"
 			[ ! -f "$file" ] || cat "$file"
 		fi
+		# pr view prints the pull request's node id, and a graphql query for a
+		# node prints the id of the pull request that the review thread is on.
+		if [ "$1 $2" = "pr view" ]; then
+			echo "$GH_PR_ID"
+		fi
+		if [ "$1 $2" = "api graphql" ]; then
+			case "$*" in
+				*"node(id:"*) echo "$GH_THREAD_PR" ;;
+				*mutation*) echo "https://github.com/example/repo/pull/7#discussion_r1" ;;
+			esac
+		fi
 	STUB
 	chmod +x "$TMP/stub/gh"
 	export GH_LOG="$TMP/gh.log"
 	: >"$GH_LOG"
 	export GH_PRS="$TMP/prs"
 	mkdir "$GH_PRS"
+	export GH_PR_ID=PR_issue
+	export GH_THREAD_PR=PR_issue
 	export PATH="$TMP/stub:$PATH"
 }
 
@@ -210,6 +223,53 @@ test_draft_returns_the_issue_branchs_pull_request_to_draft() {
 	run draft SHA-12
 	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
 	[ "$(cat "$GH_LOG")" = "pr ready --undo --repo $TMP/origin.git flight-deck/SHA-12" ] || fail "gh got: $(cat "$GH_LOG")" || return 1
+}
+
+# mutated: the log holds a graphql mutation, which is a write to GitHub.
+mutated() {
+	grep -q mutation "$GH_LOG"
+}
+
+test_reply_posts_in_a_thread_on_the_issues_pull_request() {
+	printf 'Fixed in abc1234: the guard now covers both cases.\n' >"$TMP/reply.md"
+	run reply SHA-12 --thread PRRT_abc --body-file "$TMP/reply.md"
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	grep -q addPullRequestReviewThreadReply "$GH_LOG" || fail "no reply mutation: $(cat "$GH_LOG")" || return 1
+	grep -q "thread=PRRT_abc" "$GH_LOG" || fail "replied in another thread: $(cat "$GH_LOG")" || return 1
+	grep -q "body=Fixed in abc1234: the guard now covers both cases." "$GH_LOG" || fail "the body didn't come from the file: $(cat "$GH_LOG")" || return 1
+}
+
+test_reply_refuses_a_thread_on_another_pull_request() {
+	export GH_THREAD_PR=PR_other
+	echo "Not applying this." >"$TMP/reply.md"
+	run reply SHA-12 --thread PRRT_abc --body-file "$TMP/reply.md"
+	refused || fail "replied on another pull request" || return 1
+	! mutated || fail "gh got a mutation: $(cat "$GH_LOG")" || return 1
+}
+
+test_reply_needs_a_thread_and_a_body() {
+	echo "Not applying this." >"$TMP/reply.md"
+	run reply SHA-12 --body-file "$TMP/reply.md"
+	refused || fail "replied without a thread" || return 1
+	run reply SHA-12 --thread PRRT_abc
+	refused || fail "replied without a body" || return 1
+	run reply SHA-12 --thread 'PRRT_abc) { x }' --body-file "$TMP/reply.md"
+	refused || fail "accepted a malformed thread id" || return 1
+	[ ! -s "$GH_LOG" ] || fail "gh was called: $(cat "$GH_LOG")" || return 1
+}
+
+test_resolve_resolves_a_thread_on_the_issues_pull_request() {
+	run resolve SHA-12 --thread PRRT_abc
+	[ "$STATUS" -eq 0 ] || fail "exit $STATUS" || return 1
+	grep -q resolveReviewThread "$GH_LOG" || fail "no resolve mutation: $(cat "$GH_LOG")" || return 1
+	grep -q "thread=PRRT_abc" "$GH_LOG" || fail "resolved another thread: $(cat "$GH_LOG")" || return 1
+}
+
+test_resolve_refuses_a_thread_on_another_pull_request() {
+	export GH_THREAD_PR=PR_other
+	run resolve SHA-12 --thread PRRT_abc
+	refused || fail "resolved a thread on another pull request" || return 1
+	! mutated || fail "gh got a mutation: $(cat "$GH_LOG")" || return 1
 }
 
 test_an_unknown_action_is_refused() {

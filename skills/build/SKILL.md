@@ -34,7 +34,7 @@ The repo is the git repository the session started in. Read these before anythin
 
 A slot lists skills to follow in order. `reproduce` is for bugs only. `implement` and `finish` are for both kinds. A bare name, such as `reproducing-bugs`, is Flight Deck's own skill at `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`. When Flight Deck has no skill of that name, such as `tdd`, it is the skill installed on this machine at `~/.claude/skills/<name>/SKILL.md`. A name with a slash, such as `.claude/skills/repro/SKILL.md`, is a path from the repo root. Read each skill's `SKILL.md` and follow it. An empty slot means nothing to follow.
 
-The flight status is one label from the `flight-status` group: `building`, `checking`, `review`, or `needs-you`. An issue carries at most one.
+The flight status is one label from the `flight-status` group: `building`, `checking`, `review`, `watching`, or `needs-you`. An issue carries at most one.
 
 `list_comments` returns the newest comment first, even with `orderBy` set to `createdAt`. Sort the comments by their `createdAt`, oldest first, before you look for the latest one or for those posted after another.
 

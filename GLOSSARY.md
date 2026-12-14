@@ -25,11 +25,11 @@ The system where a repo's issues live. For now, it is Linear.
 _Avoid_: System of record, error tracker (Sentry and PostHog file issues into the tracker and are not trackers)
 
 **Flow**:
-A skill the factory runs: `/flight-deck:build` or `/flight-deck:check`. The maintainer can run a flow by hand too.
+A skill the factory runs: `/flight-deck:build`, `/flight-deck:check`, or `/flight-deck:watch`. The maintainer can run a flow by hand too.
 _Avoid_: Workflow, command
 
 **Stage**:
-A step an issue passes through on its way to a pull request: build, then check. Each stage is run by its own flow, in a fresh session.
+A step an issue passes through on its way to a pull request: build, then check, then watch once the review bots have reviewed it. Each stage is run by its own flow, in a fresh session.
 _Avoid_: Pipeline, phase
 
 **Factory session**:
@@ -40,7 +40,7 @@ _Avoid_: Agent run, job
 A flow the maintainer starts in their own session. It does the same work as a factory session.
 
 **Scheduled task**:
-A Claude Desktop scheduled task that starts a factory session. A factory has one for build and one for check, and each run works one issue.
+A Claude Desktop scheduled task that starts a factory session. A factory has one for each flow it runs on a schedule, and each run works one issue.
 _Avoid_: Runner (the archived design's program), cron job
 
 **Entry label**:
@@ -48,11 +48,11 @@ A label that lets the factory take an issue: `flight-bug` for a bug to reproduce
 _Avoid_: Trigger label, tag
 
 **Flight status**:
-The single-select label group `flight-status`, which says where a taken issue sits: `building`, `checking`, `review`, or `needs-you`. An issue with an entry label and no flight status is ready to take.
+The single-select label group `flight-status`, which says where a taken issue sits: `building`, `checking`, `review`, `watching`, or `needs-you`. An issue with an entry label and no flight status is ready to take.
 _Avoid_: Factory status (the archived design's eight Linear statuses), state
 
 **Take**:
-To add `building` to an issue before any other work, so that no other session starts it.
+To add the flow's own flight status to an issue before any other work, so that no other session starts it: `building` for build, or `watching` for watch.
 _Avoid_: Claim, pick up, lock
 
 **Pause**:
@@ -96,5 +96,9 @@ The limit of 2 send-backs for one issue. On the third verdict with findings, che
 _Avoid_: Retry limit
 
 **Review bot**:
-A reviewer outside the repo's own workflows that reviews a pull request only once it is marked ready, such as Copilot code review.
+A reviewer outside the repo's own workflows that reviews a pull request only once it is marked ready, such as Copilot code review. The skills in the repo record's `bots` slot name each one and say how to read it.
 _Avoid_: Bot (alone), AI reviewer
+
+**Round**:
+One watch run that pushes fixes for review bots' findings. Each push goes back through check. After 3 rounds since the maintainer last answered, watch pauses the issue in place of a fourth.
+_Avoid_: Bot round (the archived design's second verdict), iteration
