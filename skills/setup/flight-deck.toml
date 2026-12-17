@@ -1,0 +1,14 @@
+[labels]
+bug = "flight-bug"
+feature = "flight-feature"
+
+[build]
+reproduce = ["reproducing-bugs"]
+implement = []
+finish = []
+
+[check]
+review = []
+
+[watch]
+bots = []
