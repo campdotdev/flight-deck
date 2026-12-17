@@ -21,34 +21,26 @@ The flows need the Linear MCP server and a `gh` that is logged in as you.
 
 ## Set up a repo
 
-1. In the repo's Linear team, add the labels `flight-bug` and `flight-feature`. Then add a single-select label group named `flight-status` with the labels `building`, `checking`, `review`, `watching`, and `needs-you`.
-2. Commit a repo record named `flight-deck.toml` at the repo root:
+In a Claude Code session in the repo, run `/flight-deck:setup`. Confirm the Linear team and choose which labels and skills to use. Setup shows you the proposed changes before it creates labels or edits files. Run it again to check an existing setup.
 
-	```toml
-	[labels]
-	bug = "flight-bug"
-	feature = "flight-feature"
+Setup lists CI jobs that can approve, queue, or merge a factory pull request. It flags anything it couldn't verify and leaves GitHub and your scheduled tasks alone.
 
-	[build]
-	reproduce = ["reproducing-bugs"]
-	implement = []
-	finish = []
+Review the edits to `flight-deck.toml` and `AGENTS.md`. Commit them as your repo requires. Once they reach the default branch, [run a flow by hand](#run-a-flow-by-hand).
 
-	[check]
-	review = []
+### Set up by hand
 
-	[watch]
-	bots = []
-	```
+1. In the repo's Linear team, create `flight-bug` and `flight-feature` or choose two existing entry labels. Add a single-select group named `flight-status` with `building`, `checking`, `review`, `watching`, and `needs-you`.
+2. Copy the [sample repo record](skills/setup/flight-deck.toml) to `flight-deck.toml` at the repo root. Set `[labels]` to your entry labels. For example, with `feature = "ready-for-agent"`, build takes features labelled `ready-for-agent`.
+3. Name the Linear team and the install, test, typecheck, and lint commands in `AGENTS.md`. Include other required pre-push checks and the worktree folder if your repo specifies one.
+4. Commit both files as your repo requires. Before you schedule a flow, [check what CI can do on a factory branch](docs/schedule-build-and-check.md#confirm-ci-cant-merge-a-factory-pull-request).
 
-	`[labels]` names the entry labels. To use labels your team already has, rename them here. With `feature = "ready-for-agent"`, build takes issues labelled `ready-for-agent` and leaves `flight-feature` issues alone. Add the labels you name in step 1 instead of the defaults.
+### Choose skills for the repo record
 
-	Build follows `reproduce` for bugs only, and `implement` and `finish` for bugs and features. A bare name in a slot is one of Flight Deck's own skills in this repo's `skills/` folder, such as `reproducing-bugs`. Any other bare name, such as `tdd`, is a skill installed on your machine in `~/.claude/skills/`. A path, such as `.claude/skills/repro/SKILL.md`, is a skill in the repo itself.
+Each slot lists skills in the order the flow follows them. For a bare name, Flight Deck looks in the plugin's `skills/` folder first, then in `~/.claude/skills/`. A path such as `.claude/skills/repro/SKILL.md` starts at the repo root.
 
-	The record above fills only `reproduce`, with `reproducing-bugs`, Flight Deck's own fork for build. Fill the other slots with skills you have, such as `tdd` for `implement`, or `code-review` and `ponytail-review` for `review`. An empty slot means nothing to follow. With an empty `review` slot, check still proves the work, but no review skill reads the code, and the verdict says so.
-
-	Watch reads the review bots through the `bots` slot, and never runs with it empty. Each skill there says, for each bot it knows: its GitHub logins, how to tell that the bot has finished with the head commit, where its findings appear, and how it ranks them. Watch follows those skills only to read, and makes every write itself. Watch ignores every author that those skills don't name. `resolve-pr-feedback` in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) is one such skill, for Copilot, Codex, Greptile, and React Doctor.
-3. Name the repo's Linear team and its install, test, and typecheck commands in its `AGENTS.md`. If the repo keeps worktrees in a set folder, name that folder in `AGENTS.md` or in a doc it points at.
+- Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. For example, if you have `tdd` installed, set `implement = ["tdd"]`.
+- Check follows `review`. With `review = []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review = ["code-review", "ponytail-review"]`.
+- Watch needs at least one skill in `bots`. Each skill names the review bots' GitHub logins, how to tell when each has finished with the head commit, where to find its findings, and how to rank them. Watch ignores other authors. The `resolve-pr-feedback` skill in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) covers Copilot, Codex, Greptile, and React Doctor.
 
 ## Run a flow by hand
 
