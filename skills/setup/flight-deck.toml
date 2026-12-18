@@ -1,6 +1,11 @@
 [labels]
 bug = "flight-bug"
 feature = "flight-feature"
+improve = "flight-improve"
+
+[improve]
+scan = []
+cap = 3
 
 [build]
 reproduce = ["reproducing-bugs"]

@@ -42,6 +42,8 @@ Check's verdict is a comment on the issue. It opens with a line that starts with
 
 ## 1. Find the issue
 
+Only `bug` and `feature` in `[labels]` grant entry. If the suggestion label (`improve`, default `flight-improve`) matches either entry label, stop without writing and report the conflict. A suggestion with the feature label follows the same rules as any other feature.
+
 **Named.** Read it with `get_issue`. End without a write when any of these hold:
 
 - It carries a flight status other than `review`. Say which one. An issue in `review` goes on to **A branch already on origin**, which takes it only when its pull request conflicts.

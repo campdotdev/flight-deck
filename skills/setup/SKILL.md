@@ -31,6 +31,7 @@ Read **Confirm CI can't merge a factory pull request** in `${CLAUDE_PLUGIN_ROOT}
 Call `list_issue_labels` with `team` set to the confirmed UUID, `includeGroups: true`, and `includeArchived: true`. Follow every cursor. If the read fails, stop before any write. Compare names, group membership, and selection mode.
 
 - Use the repo record's two entry labels when present. Otherwise propose `flight-bug` and `flight-feature`. Offer to reuse existing labels such as `ready-for-agent`. Explain that build can take issues already carrying those labels. Use two distinct labels outside `flight-status`. Create only the names the maintainer chooses.
+- Use `improve` in `[labels]` for the suggestion label, or propose `flight-improve`. Keep it ungrouped so it can stay on the issue when the maintainer adds the feature label. Never use either entry label, `flight-bug`, `flight-feature`, `flight-status`, or a flight status for suggestions. Flag any overlap by name or ID. Never propose reusing a suggestion label for entry.
 - Find the single-select group `flight-status` and its children `building`, `checking`, `review`, `watching`, and `needs-you`. Propose only the missing group and children.
 - Leave existing labels alone. If a name is archived, ambiguous, or the wrong kind, report the conflict. Do the same for a child under the wrong group or a group with the wrong selection mode. Resolve the choice with the maintainer before proposing a dependent change. Never move, rename, restore, or delete a label.
 
@@ -42,6 +43,7 @@ Look in `~/.claude/skills/` and the repo for installed skills. Offer only candid
 
 | Slot | What to look for |
 | --- | --- |
+| `improve.scan` | Find improvements without writing files. Examples include `fallow` and `improve-codebase-architecture`. |
 | `build.reproduce` | Reproduce a bug before the fix. Flight Deck ships `reproducing-bugs`. |
 | `build.implement` | Build a bug fix or feature, for example with `tdd`. |
 | `build.finish` | Follow the repo's steps before a push. |
@@ -49,6 +51,8 @@ Look in `~/.claude/skills/` and the repo for installed skills. Offer only candid
 | `watch.bots` | Read review bot logins, completion marks on the head commit, findings, and severity. Check that a candidate such as `resolve-pr-feedback` covers all four. |
 
 Verify every proposed and existing entry. For a bare name, look for `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` first, then `~/.claude/skills/<name>/SKILL.md`. A path with a slash must point to a `SKILL.md` inside the repo. Report missing files and offer a replacement or an empty list. Never add an unverified skill. With an empty `review` slot, check still proves the work. With an empty `bots` slot, watch stops.
+
+With an empty or missing `scan` slot, improve stops before it reads Linear. Under `[improve]`, propose `cap = 3` when the cap is missing or invalid. The cap limits new suggestions per run across all scanners. Preserve any nonnegative integer, including 0, which turns off scanning.
 
 ### Fill gaps in AGENTS.md
 
@@ -63,7 +67,7 @@ If nothing needs to change, go to step 5. Otherwise, show the CI result, the tea
 If the maintainer declines everything, go to step 5 without writing. For a partial approval, omit the declined changes. If that changes another edit, confirm the revised proposal before writing. Leave the record alone if the maintainer declines a required entry label without choosing another.
 
 1. Recheck the team labels and files before applying the approved changes. Skip changes someone already made. If a conflict changes the proposal, show the revised edits and ask again.
-2. For each missing, approved label, call Linear's `save_issue_label` with the team's UUID as `teamId` and the label's `name`. Omit `id` to create. For the group, set `isGroup: true` and `groupType: "singleSelect"`. Create children only after confirming the group exists. Pass its ID as `parent` for each child. Leave `parent` unset for new entry labels.
+2. For each missing, approved label, call Linear's `save_issue_label` with the team's UUID as `teamId` and the label's `name`. Omit `id` to create. For the group, set `isGroup: true` and `groupType: "singleSelect"`. Create children only after confirming the group exists. Pass its ID as `parent` for each child. Leave `parent` unset for new entry and suggestion labels.
 3. Apply only approved file edits. Preserve unrelated work. Never write through a symlink outside the repo. If any write fails, stop, report what succeeded, and leave it in place for the next run.
 
 ## 5. Verify the result
@@ -72,4 +76,4 @@ Read the team labels and both files again. Check the names and group membership 
 
 Leave the diff for the maintainer to review and commit under the repo's rules. Once the changes reach the default branch, suggest a hand run of `/flight-deck:build`. With no ready issues, it should say that nothing waits. Otherwise it can take an issue.
 
-Point the maintainer to [How to schedule build and check](../../docs/schedule-build-and-check.md) in the plugin for the first-run tests and optional watch task.
+Point the maintainer to [How to schedule build and check](../../docs/schedule-build-and-check.md) in the plugin for the first-run tests and optional watch and improve tasks.

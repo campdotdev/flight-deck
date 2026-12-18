@@ -13,12 +13,15 @@ Start Claude Code in the test repo with `claude --plugin-dir /path/to/flight-dec
 ## Check a fresh setup
 
 1. Run setup again. Accept the defaults in the [sample record](../skills/setup/flight-deck.toml) and the proposed team and commands.
-2. In Linear, check for `flight-bug`, `flight-feature`, and one single-select group named `flight-status`. Its children must be `building`, `checking`, `review`, `watching`, and `needs-you`.
+2. In Linear, check for `flight-bug`, `flight-feature`, an ungrouped `flight-improve`, and one single-select group named `flight-status`. Its children must be `building`, `checking`, `review`, `watching`, and `needs-you`.
 3. Check that only `flight-deck.toml` and `AGENTS.md` appeared. Both should be unstaged. Compare the record with the sample and the team and commands with the choices you approved. Check that the current commit, GitHub settings, and workflows haven't changed.
 4. Confirm the test team still has no ready issues. In a fresh session in the same checkout, run `/flight-deck:build` without an issue. Expect `nothing waits` and no writes.
+5. Run `/flight-deck:improve` with the sample's empty `scan` slot. Expect `nothing to scan` and no Linear calls.
 
 ## Check a second run
 
 Record the label IDs and run `shasum AGENTS.md flight-deck.toml`. Run setup with the same team. Expect a CI report, no proposed changes, the same label IDs, and the same checksums.
 
 To test a missing skill, set `review = [".claude/skills/missing/SKILL.md"]` in the record. Run setup again and decline the repair. Expect setup to name the missing path and leave the record as you edited it.
+
+Set the suggestion label to the feature label. Expect setup to flag the conflict before writing. Choose a distinct name, a repo-local scanner, and a cap of 1. Approve the changes and repeat setup. Expect it to keep all three choices. [Test improve](improve.md) with the test team.
