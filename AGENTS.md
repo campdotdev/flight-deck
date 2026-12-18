@@ -1,6 +1,8 @@
 # Flight Deck
 
-Flight Deck is a software factory a solo developer adds to a repo. Two skills, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer runs them by hand or from Claude Desktop scheduled tasks, and approves every merge.
+Flight Deck is a software factory a solo developer adds to a repo. Two skills, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer runs the flows by hand or from Claude Desktop scheduled tasks, and approves every merge.
+
+`/flight-deck:improve` scans the repo and files suggestions for the maintainer to triage. [Test improve](test/improve.md) on a test team.
 
 `/flight-deck:build` builds bugs and features, and `/flight-deck:check` judges what build opens. Build them one small issue at a time, and add a feature only after real use shows the need for it.
 

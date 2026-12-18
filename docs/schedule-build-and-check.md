@@ -72,6 +72,12 @@ Repeat the steps for the build task, with two changes:
 
 Set its schedule to **Hourly** once its first **Run now** passes. A watch run with nothing waiting queries Linear for `review` and reads each pull request it finds there, so its idle hour costs more than build's or check's.
 
+## Schedule a scan
+
+First, [choose scanners and triage a hand run](../README.md#scan-the-repo-and-triage-suggestions). To run improve on a schedule, follow the build task steps. Use a name such as `shaders improve` and enter only `/flight-deck:improve` in the instructions.
+
+Use **Run now** once. Check that the run skipped suggestions from the hand run and filed at most the cap in new issues. Each new issue must carry only the suggestion label. Choose a schedule that gives you time to triage them, such as once a week. Let each run finish before starting another. Two overlapping runs can both read the same list before either files its suggestions.
+
 ## Run the first-run tests
 
 Run each test once with **Run now** on the task's detail page. To read what a run did, click its row in the task's **History** list, which opens the run's session. Record each result in [First-run record](#first-run-record). When a test fails, write down the failure and the smallest change that fixes it.

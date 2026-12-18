@@ -20,12 +20,18 @@ _Avoid_: Owner, admin
 A unit of work tracked in Linear. Its labels say whether the factory can take it and where it sits.
 _Avoid_: Ticket (as a separate concept), task, card
 
+**Suggestion**:
+An issue improve files for the maintainer to triage. Its brief includes the scanner's evidence. The maintainer accepts it by adding the feature label or rejects it by canceling the issue.
+
+**Suggestion label**:
+The label that lets improve find earlier suggestions, including canceled ones. It defaults to `flight-improve` and stays on an accepted suggestion alongside the feature label. On its own it never lets build take the issue.
+
 **Tracker**:
 The system where a repo's issues live. For now, it is Linear.
 _Avoid_: System of record, error tracker (Sentry and PostHog file issues into the tracker and are not trackers)
 
 **Flow**:
-A skill the factory runs: `/flight-deck:build`, `/flight-deck:check`, or `/flight-deck:watch`. The maintainer can run a flow by hand too.
+A skill the factory runs. Improve suggests work. Build, check, and watch take an issue through its stages. The maintainer can run any flow by hand.
 _Avoid_: Workflow, command
 
 **Stage**:
@@ -33,18 +39,18 @@ A step an issue passes through on its way to a pull request: build, then check, 
 _Avoid_: Pipeline, phase
 
 **Factory session**:
-A Claude Code session that a scheduled task starts to work one stage of one issue.
+A Claude Code session that a scheduled task starts to run one flow.
 _Avoid_: Agent run, job
 
 **Hand run**:
 A flow the maintainer starts in their own session. It does the same work as a factory session.
 
 **Scheduled task**:
-A Claude Desktop scheduled task that starts a factory session. A factory has one for each flow it runs on a schedule, and each run works one issue.
+A Claude Desktop scheduled task that starts a factory session. A factory has one for each flow it runs on a schedule.
 _Avoid_: Runner (the archived design's program), cron job
 
 **Entry label**:
-A label that lets the factory take an issue: `flight-bug` for a bug to reproduce and fix, or `flight-feature` for a brief the maintainer wrote. The repo record can rename both. An issue that the Sentry or PostHog integration created counts as a `flight-bug` without the label.
+A label that lets the factory take an issue: `flight-bug` for a bug to reproduce and fix, or `flight-feature` for a brief the maintainer accepts. The repo record can rename both. An issue that the Sentry or PostHog integration created counts as a `flight-bug` without the label.
 _Avoid_: Trigger label, tag
 
 **Flight status**:
@@ -60,7 +66,7 @@ To stop an issue's work until the maintainer acts. The session comments, sets `n
 _Avoid_: Block (blocking is a relation between issues), escalate
 
 **Repo record**:
-The TOML file a repo commits for its factory. It names the entry labels and the skills that fill each slot. The repo's build and test commands stay in its own `AGENTS.md`.
+The TOML file a repo commits for its factory. It names the entry labels, the suggestion label, and the skills that fill each slot. It can limit how many suggestions improve files per run. The repo's build and test commands stay in its own `AGENTS.md`.
 _Avoid_: Config, manifest, settings
 
 **Slot**:
@@ -72,7 +78,7 @@ What the filer wrote in a bug's issue. Build treats it as a claim to verify, not
 _Avoid_: Original description, request
 
 **Brief**:
-The agent-ready description of one feature issue, which the maintainer writes before adding `flight-feature`.
+The description build works from on a feature issue. The maintainer writes it or accepts one that improve wrote.
 _Avoid_: Agent-ready ticket
 
 **Acceptance criterion**:
