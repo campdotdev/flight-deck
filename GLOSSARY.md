@@ -50,7 +50,7 @@ A Claude Desktop scheduled task that starts a factory session. A factory has one
 _Avoid_: Runner (the archived design's program), cron job
 
 **Entry label**:
-A label that lets the factory take an issue: `flight-bug` for a bug to reproduce and fix, or `flight-feature` for a brief the maintainer accepts. The repo record can rename both. An issue that the Sentry or PostHog integration created counts as a `flight-bug` without the label.
+A label that lets build take an issue. By default, `flight-bug` marks a bug to reproduce and fix, and `flight-feature` marks a brief the maintainer accepts. The repo record can rename both.
 _Avoid_: Trigger label, tag
 
 **Flight status**:
