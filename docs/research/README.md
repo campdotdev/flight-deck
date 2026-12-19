@@ -6,7 +6,7 @@ The first plan for [Shaders homepage favorites](shaders.md) allowed only one car
 
 **I would start with rubber ducking and whiteboarding.** An agent can help a developer name what feels wrong, compare alternatives, and carry the chosen behavior through to a test. The factory can take over once the maintainer wants to delegate a specific change.
 
-The [draft conversations for `talk-through`](talk-through.md) explore when to listen, when to offer an opinion, and when to stop.
+The [draft conversations for `talk-through`](talk-through.md) explore when to listen, when to offer an opinion, and when to stop. The [whiteboard examples](whiteboard.md) explore what to build when a conversation can only get you so far.
 
 This study records the December 2026 discussion. The proposal leaves the plugin unchanged.
 
@@ -28,7 +28,7 @@ Each job has a different stopping point. A request can start anywhere in the tab
 | What the developer needs | Skill | Enough to move on |
 | --- | --- | --- |
 | "Help me work out what's bothering me." | Rubber duck | The developer recognizes the problem in their own words, or wants to leave it open. |
-| "I need to feel the difference." | Whiteboard | A disposable example makes the difference observable. The note keeps the feedback and unanswered questions. |
+| "What else could we try?" | Whiteboard | The developer has an answer through conversation, a prototype they asked for, or both. |
 | "I'm ready to build this." | Brief | One behavior has an example, a boundary, and a way to tell whether it works. The existing [factory brief](../../skills/brief/SKILL.md) supplies the format when an issue is needed. |
 | "Make the change." | Implement | A small change passes its checks, fits the existing design, and reads clearly. |
 | "Can you show me?" | Verify | Each claim has an observation or a specific gap. The maintainer knows what still needs judgment. |

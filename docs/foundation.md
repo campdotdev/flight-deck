@@ -9,7 +9,7 @@ The same observation can call for different kinds of help. Imagine returning to 
 | What you say | Skill | What the agent does |
 | --- | --- | --- |
 | "Something feels off when I come back to a card." | `talk-through` | Listens and helps you name the moment that feels wrong. The conversation can end there. |
-| "Let me try restarting it and resuming it." | `whiteboard` | Builds a disposable comparison. Keeps the feedback, reasons, and open questions together. |
+| "What could happen when I come back to a card?" | `whiteboard` | Suggests ideas, builds examples on request, and follows your feedback until you've learned enough. |
 | "I think we should keep every canvas mounted. What am I missing?" | `challenge` | Questions whether resuming requires a mounted canvas. Looks for a counterexample and a way to measure the cost. |
 | "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion. Reports what changed, what still holds, and what needs a decision. Leaves the work untouched. |
 
