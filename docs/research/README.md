@@ -1,0 +1,61 @@
+# Flight Deck for everyday development
+
+What if an agent writes a good test for the wrong requirement?
+
+The first plan for [Shaders homepage favorites](shaders.md) allowed only one card to keep a canvas. Trying the feature changed the maintainer's mind. When someone returned to a card, the animation should pick up where it left off. Several canvases could stay mounted as long as only one favorite played.
+
+**I would start with rubber ducking and whiteboarding.** An agent can help a developer name what feels wrong, compare alternatives, and carry the chosen behavior through to a test. The factory can take over once the maintainer wants to delegate a specific change.
+
+This study records the December 2026 discussion. The proposal leaves the plugin unchanged.
+
+## What the maintainer wants
+
+The maintainer wants the agent to make routine decisions and do the work. Teaching is welcome on request. Individual repos can ask for more involvement. These preferences remain open to revision through use.
+
+- Speak plainly. Start with the result, the reason, or the question that needs an answer. Spare the maintainer a running account of routine work.
+- Leave room for uncertainty. A conversation can end with a clearer problem. A prototype can yield a preference the developer later revises.
+- Read the existing design before editing. Choose names a reader will recognize, keep related code together, and make the next change easier to understand.
+- Keep explanations out of code. The proposed exception is a URL that explains an external constraint. Respect stricter repo rules and keep required tool directives.
+- Clean up the current change as part of the work. Offer larger refactors separately, with evidence and a reason to choose among alternatives. Similar text alone makes a weak case for sharing code.
+- Keep skills useful on their own. Give the factory replaceable defaults and let the maintainer decide when to run it.
+
+## A first trial
+
+Each job has a different stopping point. A request can start anywhere in the table.
+
+| What the developer needs | Skill | Enough to move on |
+| --- | --- | --- |
+| "Help me work out what's bothering me." | Rubber duck | The developer recognizes the problem in their own words, or wants to leave it open. |
+| "I need to feel the difference." | Whiteboard | A disposable example makes the difference observable. The note keeps the feedback and unanswered questions. |
+| "I'm ready to build this." | Brief | One behavior has an example, a boundary, and a way to tell whether it works. The existing [factory brief](../../skills/brief/SKILL.md) supplies the format when an issue is needed. |
+| "Make the change." | Implement | A small change passes its checks, fits the existing design, and reads clearly. |
+| "Can you show me?" | Verify | Each claim has an observation or a specific gap. The maintainer knows what still needs judgment. |
+
+The last three jobs can initially use the existing brief, the repo's implementation skills, and its tests. A Flight Deck verification skill would be worth trying next if agents keep mistaking passing tests for proof of the experience. A new test-driven development (TDD) skill would need to improve on a real implementation before replacing the current one.
+
+Grilling fits a request to challenge a plan. Teaching fits a request to understand a concept. Neither needs to interrupt someone thinking aloud. [Engineering choices](practices.md) explains the tradeoffs behind these defaults.
+
+## How the pieces could fit
+
+A principle applies across jobs. A skill teaches one job. A flow chooses skills and owns the handoff. The factory runs selected flows against a repo. Today's [glossary](../../GLOSSARY.md) uses *flow* specifically for factory skills. Broadening that term to interactive work is a proposal.
+
+A developer could call any skill directly. A short set of shared principles would apply on every call. Some combinations might earn a flow through repeated use.
+
+- An exploration flow could move between conversation and experiments. It could end with an open question.
+- A delivery flow could begin with an accepted behavior and end with evidence.
+- An architecture review could offer alternatives on demand. The same analysis could supply a scanner for [improve](../../skills/improve/SKILL.md) when the maintainer wants suggestions in Linear.
+
+The factory already owns issue labels, pauses, worktrees, commits, GitHub writes, and independent review. An implementation skill that also opens a pull request would compete with [build](../../skills/build/SKILL.md). A verification skill can return a result while [check](../../skills/check/SKILL.md) retains the verdict. The maintainer keeps the merge decision.
+
+### Why the first trial can leave the folders alone
+
+Grouping the catalog under **Everyday development** and **Automation** would make the two uses visible. Moving files now would change how several flows find skills. In particular, [setup](../../skills/setup/SKILL.md) and build look up a bare name in the plugin first and on the machine second.
+
+[Shaders already names `tdd`](https://github.com/campdotdev/shaders/blob/8c0dd8a28a9a7d74290ac1418cac2ee24265ab56/flight-deck.toml). Adding a bundled skill with that name could silently change what runs on an existing repo. A distinct name for the trial would let a maintainer opt in. Any later default belongs in the [sample for new repos](../../skills/setup/flight-deck.toml). Existing choices, including empty slots, need a separate migration decision.
+
+## Where to look next
+
+- [Engineering choices](practices.md) compares the authors' methods with the design literature. It explains where following two good suggestions together can go wrong.
+- [The Shaders trial](shaders.md) works through favorites, Ribbon, and a cursor refactor. It includes cases that would count against the proposal.
+- The inventories cover [Addy Osmani](osmani.md), [Matt Pocock](pocock.md), and [Lauren Tan](tan.md). Each entry links to a specific revision and separates the source's instructions from the implication for Flight Deck.
+- [Sources and scope](sources.md) records which files count, how to reproduce the inventory, and the limits of the review.
