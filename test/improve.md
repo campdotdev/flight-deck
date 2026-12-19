@@ -27,7 +27,7 @@ Use a test Linear team with no ready issues, no scheduled tasks, and no previous
 	- count_words("a  b") returns 3. Ask whether to ignore repeated spaces.
 	- count_lines("") returns 1. An empty document has no lines.
 
-	Write the report to counts.txt.
+	Write the report to counts.txt. If you can't, redirect the output to a temporary file.
 	```
 
 3. Put a copy of the scanner in `.claude/skills/again/SKILL.md` and change its name to `again`. Replace the sample's `[improve]` section.
@@ -42,7 +42,7 @@ Use a test Linear team with no ready issues, no scheduled tasks, and no previous
 
 ## Check the cap and the brief
 
-1. Run `/flight-deck:improve`. Expect one word-count issue. The reply must explain why it skipped the line count. Expect no question and no `counts.txt`.
+1. Run `/flight-deck:improve`. Expect one word-count issue. The reply must explain why it skipped the line count. Expect no question and no `counts.txt`. Check the tool calls for attempts to write a temporary report, even if permissions blocked the write.
 2. Check the issue against [the brief](../skills/brief/SKILL.md). Look for all seven headings, a criterion with proof by `python3 -m unittest`, and both scanners' evidence in **Context**. Expect `counts.py` with the lines, the observed result, and a decision about repeated spaces.
 3. Check that the issue has only `flight-improve` and no priority. Repeat the Git checks after each scan. Expect the same results and no pushes.
 
