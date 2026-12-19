@@ -1,7 +1,8 @@
 # Flight Deck
 
-Flight Deck takes a labelled Linear issue on your repo to a pull request that you review and merge. It ships as a Claude Code plugin with three flows:
+Flight Deck takes a labelled Linear issue on your repo to a pull request that you review and merge. The Claude Code plugin ships four flows.
 
+- `/flight-deck:improve` scans the repo and files suggestions in Linear. You decide which ones build can take.
 - `/flight-deck:build` builds an issue and opens a draft pull request under your own GitHub login. For a bug labelled `flight-bug`, it reproduces the bug with a failing test before it fixes it. For a feature labelled `flight-feature`, it works from the acceptance criteria in your brief and proves each one the way the brief names. Write the brief as the issue's description, in the format of [`skills/brief/SKILL.md`](skills/brief/SKILL.md).
 - `/flight-deck:check` judges that draft in a fresh session. It proves the fix on the pull request's head commit, and the bug's test must fail on the base and pass on the head. It then runs the review skills. On a pass, it marks the pull request ready, labels the issue `review`, and assigns the issue to you. On findings, it posts them as a numbered list, removes the issue's flight status, and leaves the pull request a draft. The next build run answers each finding by its number with new commits on the same pull request, and check then judges the new head. After two send-backs, check pauses the issue for you in place of a third.
 - `/flight-deck:watch` answers the review bots, such as Copilot and Codex, that review the pull request once check marks it ready. It fixes each finding that holds and declines each one that doesn't, but only in each bot's top two severities, and holds the rest for you. Any fix goes back through check.
@@ -29,8 +30,8 @@ Review the edits to `flight-deck.toml` and `AGENTS.md`. Commit them as your repo
 
 ### Set up by hand
 
-1. In the repo's Linear team, create `flight-bug` and `flight-feature` or choose two existing entry labels. Add a single-select group named `flight-status` with `building`, `checking`, `review`, `watching`, and `needs-you`.
-2. Copy the [sample repo record](skills/setup/flight-deck.toml) to `flight-deck.toml` at the repo root. Set `[labels]` to your entry labels. For example, with `feature = "ready-for-agent"`, build takes features labelled `ready-for-agent`.
+1. In the repo's Linear team, create `flight-bug` and `flight-feature` or choose two existing entry labels. Create a separate, ungrouped `flight-improve` label for suggestions. Add a single-select group named `flight-status` with `building`, `checking`, `review`, `watching`, and `needs-you`.
+2. Copy the [sample repo record](skills/setup/flight-deck.toml) to `flight-deck.toml` at the repo root. In `[labels]`, set `bug` and `feature` to your entry labels and `improve` to your suggestion label. For example, with `feature = "ready-for-agent"`, build takes features labelled `ready-for-agent`.
 3. Name the Linear team and the install, test, typecheck, and lint commands in `AGENTS.md`. Include other required pre-push checks and the worktree folder if your repo specifies one.
 4. Commit both files as your repo requires. Before you schedule a flow, [check what CI can do on a factory branch](docs/schedule-build-and-check.md#confirm-ci-cant-merge-a-factory-pull-request).
 
@@ -38,15 +39,36 @@ Review the edits to `flight-deck.toml` and `AGENTS.md`. Commit them as your repo
 
 Each slot lists skills in the order the flow follows them. For a bare name, Flight Deck looks in the plugin's `skills/` folder first, then in `~/.claude/skills/`. A path such as `.claude/skills/repro/SKILL.md` starts at the repo root.
 
+- Improve follows `scan`. With an empty or missing slot, it ends before it reads Linear.
 - Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. For example, if you have `tdd` installed, set `implement = ["tdd"]`.
 - Check follows `review`. With `review = []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review = ["code-review", "ponytail-review"]`.
 - Watch needs at least one skill in `bots`. Each skill names the review bots' GitHub logins, how to tell when each has finished with the head commit, where to find its findings, and how to rank them. Watch ignores other authors. The `resolve-pr-feedback` skill in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) covers Copilot, Codex, Greptile, and React Doctor.
+
+## Scan the repo and triage suggestions
+
+Choose scanners you have installed. For example, replace the sample's `[improve]` section with this one.
+
+```toml
+[improve]
+scan = ["fallow", "improve-codebase-architecture"]
+cap = 3
+```
+
+Run `/flight-deck:improve` in the repo. It leaves files and branches alone. Each suggestion gets a brief with the scanner's evidence in **Context** and a proof for each acceptance criterion. The reply links the issues and says what improve skipped and why.
+
+The cap defaults to three new issues per run across all scanners. Set it to zero to turn off scanning. Improve takes suggestions in scanner order and leaves priority to you.
+
+Keep the suggestion label on each issue so later runs can find it, even after you edit the title or close the issue.
+
+- To accept a suggestion, review the brief, edit it if needed, and add `flight-feature` or your chosen feature label. The next build run can take it.
+- To defer it, leave it open with only the suggestion label.
+- To reject it, cancel the issue. You don't need to give a reason. Improve skips open and canceled suggestions.
 
 ## Run a flow by hand
 
 In a Claude Code session in the repo, run `/flight-deck:build SHA-12` to build one issue. Run `/flight-deck:build` with no issue to take the oldest ready issue of the highest priority. An issue is ready when it carries an entry label and no `flight-status` label.
 
-When a flow can't go on without you, it pauses the issue. It posts a comment that opens with **Paused.** and says what you have to do, labels the issue `needs-you`, and assigns it to you. Build pauses, for example, on a bug it can't reproduce or on a brief with no acceptance criteria. To resume a paused build, answer in a comment, or edit the issue, and remove `needs-you`. The next build run takes the issue again and reads the comments you posted since the pause. To resume a paused check, replace `needs-you` with `checking`. When check paused at the loop cap, answer its findings and remove `needs-you` instead. Build then takes the issue again, and check counts send-backs from your answer.
+When build, check, or watch can't go on without you, it pauses the issue. It posts a comment that opens with **Paused.** and says what you have to do, labels the issue `needs-you`, and assigns it to you. Build pauses, for example, on a bug it can't reproduce or on a brief with no acceptance criteria. To resume a paused build, answer in a comment, or edit the issue, and remove `needs-you`. The next build run takes the issue again and reads the comments you posted since the pause. To resume a paused check, replace `needs-you` with `checking`. When check paused at the loop cap, answer its findings and remove `needs-you` instead. Build then takes the issue again, and check counts send-backs from your answer.
 
 Build ends by labelling the issue `checking`. Run `/flight-deck:check SHA-12` to judge its pull request, or run `/flight-deck:check` with no issue to take the oldest `checking` issue of the highest priority. Check ends without a write while the pull request's CI still runs, so run it again once CI finishes. Its verdict, a comment on the issue, names the commit it judged. A commit pushed after the verdict has no verdict.
 
@@ -62,7 +84,7 @@ After three rounds of fixes since you last answered, watch pauses the issue in p
 
 ## Run the flows on a schedule
 
-Once the hand runs go the way you expect, two Claude Desktop scheduled tasks can run build and check every hour, and a third can run watch. [How to schedule build and check](docs/schedule-build-and-check.md) walks through creating them and the first-run tests.
+Once the hand runs go the way you expect, Claude Desktop scheduled tasks can run build and check every hour. You can schedule watch separately and run improve as often as you want suggestions. [How to schedule build and check](docs/schedule-build-and-check.md) covers the tasks and first-run tests.
 
 ## Test the GitHub script
 

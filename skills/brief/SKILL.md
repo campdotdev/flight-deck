@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 # Writing the brief
 
-The brief is what build works from. The maintainer writes it as the issue's description, then adds `flight-feature`. Build works from its acceptance criteria, and check proves each one. The comment thread is context. The brief is the contract.
+The brief is the issue's description. The maintainer writes it or reviews a suggestion from improve, then adds the feature label. Build works from its acceptance criteria, and check proves each one. The comment thread is context. The brief is the contract.
 
 ## Principles
 
