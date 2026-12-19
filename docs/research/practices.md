@@ -2,7 +2,7 @@
 
 [Study](README.md) · [Shaders examples](shaders.md) · [Sources](sources.md)
 
-All three collections ask agents to limit the size of a change and check the result. They differ most in who decides what to build, when the code gets cleaned up, and what counts as evidence. Those differences matter when a developer can use the same skill alone or leave it running overnight.
+The collections ask agents to limit the size of a change and check the result. They differ in who decides what to build, when the code gets cleaned up, and what counts as evidence. Those differences matter when a developer can use the same skill alone or leave it running overnight.
 
 ## Which question is worth asking?
 
@@ -86,6 +86,12 @@ There are real exceptions. An exploratory demo may end with an observation. A re
 Flight Deck's [check](../../skills/check/SKILL.md#prove-a-feature) can pass a feature with an unproven criterion. The maintainer then checks it by hand. This means "no confirmed finding" and "every claim verified" are different results. A concise report can lead with the remaining gap, even on a pass. A stricter rule for moving the issue forward would require a separate decision.
 
 After review, [Osmani's release guidance](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/shipping-and-launch/SKILL.md) asks what would reveal a regression and how to undo it. [Tan's shipping playbook](https://github.com/cursor/plugins/blob/37a77f767cd0a409a746e00bff005f6a9166d218/pstack/skills/poteto-mode/playbooks/shipping.md) can land verified work. Flight Deck stops at human merge approval. The useful lesson for its current scope is to flag changes that are hard to undo before the maintainer merges.
+
+## When an old decision needs another look
+
+[tstack](tstack.md) brings two questions together. Does the change still solve the right problem? Which evidence still holds for this version? A newer commit can invalidate a review. Trying a prototype can invalidate the premise of an issue, even when the code still passes every test.
+
+A catch-up can check the premise against the latest feedback before resuming work. A council can challenge the proposed change before the maintainer publishes it. Once a pull request exists, the watcher can identify stale reviews and outstanding checks. Keeping these jobs separate lets the developer ask for an update without authorizing a push.
 
 ## What to change after a mistake
 

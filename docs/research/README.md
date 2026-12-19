@@ -35,6 +35,12 @@ The last three jobs can initially use the existing brief, the repo's implementat
 
 Grilling fits a request to challenge a plan. Teaching fits a request to understand a concept. Neither needs to interrupt someone thinking aloud. [Engineering choices](practices.md) explains the tradeoffs behind these defaults.
 
+### When work has already started
+
+The maintainer also likes [tstack's catch-up, council, and babysit-pr](tstack.md). Of these, I would try a read-only catch-up first. It could tell a returning developer whether the original problem still exists, what changed, and which decision remains. That would also give whiteboard notes a practical test. Can a fresh session tell a tentative preference from a settled requirement?
+
+An optional council could help with a disputed design or a risky change. The existing watch tools already cover review bots. The first thing worth borrowing there is a short account of which checks and reviews apply to the latest commit.
+
 ## How the pieces could fit
 
 A principle applies across jobs. A skill teaches one job. A flow chooses skills and owns the handoff. The factory runs selected flows against a repo. Today's [glossary](../../GLOSSARY.md) uses *flow* specifically for factory skills. Broadening that term to interactive work is a proposal.
@@ -57,5 +63,5 @@ Grouping the catalog under **Everyday development** and **Automation** would mak
 
 - [Engineering choices](practices.md) compares the authors' methods with the design literature. It explains where following two good suggestions together can go wrong.
 - [The Shaders trial](shaders.md) works through favorites, Ribbon, and a cursor refactor. It includes cases that would count against the proposal.
-- The inventories cover [Addy Osmani](osmani.md), [Matt Pocock](pocock.md), and [Lauren Tan](tan.md). Each entry links to a specific revision and separates the source's instructions from the implication for Flight Deck.
+- The inventories cover [Addy Osmani](osmani.md), [Matt Pocock](pocock.md), [Lauren Tan](tan.md), and [tstack](tstack.md#skill-inventory). Each entry links to a specific revision and separates the source's instructions from the implication for Flight Deck.
 - [Sources and scope](sources.md) records which files count, how to reproduce the inventory, and the limits of the review.
