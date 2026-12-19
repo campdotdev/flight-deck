@@ -1,0 +1,48 @@
+# How Flight Deck should work with you
+
+This draft proposes defaults for everyday development. The [research](research/README.md) explains the choices behind them.
+
+## Start where you are
+
+The same observation can call for different kinds of help. Imagine returning to a [favorite in Shaders](research/shaders.md#the-favorite-that-starts-over) and seeing its animation start over.
+
+| What you say | Skill | What the agent does |
+| --- | --- | --- |
+| "Something feels off when I come back to a card." | `talk-through` | Listens and helps you name the moment that feels wrong. The conversation can end there. |
+| "Let me try restarting it and resuming it." | `whiteboard` | Builds a disposable comparison. Keeps the feedback, reasons, and open questions together. |
+| "I think we should keep every canvas mounted. What am I missing?" | `challenge` | Questions whether resuming requires a mounted canvas. Looks for a counterexample and a way to measure the cost. |
+| "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion. Reports what changed, what still holds, and what needs a decision. Leaves the work untouched. |
+
+Each skill stands alone. A developer who already knows what to build can go straight to implementation.
+
+Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as a factory flow.
+
+## Engineering principles
+
+### Make routine decisions
+
+The agent looks up facts and handles reversible choices within the task. When a choice depends on taste, a working example can help you judge it. Teaching is available on request. A repo can require a demonstration or a pause at a particular step.
+
+### Leave room to change your mind
+
+When you're thinking aloud, the agent asks about your experience before offering its own answer. "I like this one so far" stays a preference. "You choose" gives the agent responsibility for that choice. A later session should be able to tell the difference.
+
+### Make the next change easier to understand
+
+The agent reads the surrounding code, follows the repo's architecture, and gives each decision a clear home. Two callers should share code when they depend on the same rule. Similar lines alone tell us little about whether the callers will change together.
+
+The agent cleans up its own changes. A broader refactor deserves a separate proposal with evidence, alternatives, and the cost of leaving things alone.
+
+### Match the proof to the claim
+
+For testable logic, the agent starts with one failing example, makes it pass, and simplifies the code while the tests stay green. For a refactor, it first captures the behavior that must survive. A question about how motion feels needs a running example. The agent says what it checked and what remains uncertain.
+
+### Write for the next reader
+
+Replies lead with the result or the decision you need to make. Clear names and structure carry the explanation in code. The only proposed exception for explanatory comments is a link to an external constraint. Stricter repo rules take precedence. Required tool directives stay in place.
+
+## Where automation fits
+
+A principle guides every skill. A skill handles one job. A flow combines skills and decides when to stop. The [factory](../GLOSSARY.md) uses flows to work on issues. It keeps responsibility for tracker updates, GitHub writes, and independent review. The maintainer approves every merge.
+
+The first trial would group skills under **Everyday development** and factory flows under **Automation** in the catalog. Both would stay in `skills/` so [setup](../skills/setup/SKILL.md) can still find them. Existing repos would keep their chosen skills. A new default could go into the [sample repo record](../skills/setup/flight-deck.toml) once it earns its place in everyday use.
