@@ -6,6 +6,8 @@ The first plan for [Shaders homepage favorites](shaders.md) allowed only one car
 
 **I would start with rubber ducking and whiteboarding.** An agent can help a developer name what feels wrong, compare alternatives, and carry the chosen behavior through to a test. The factory can take over once the maintainer wants to delegate a specific change.
 
+The [draft conversations for `talk-through`](talk-through.md) explore when to listen, when to offer an opinion, and when to stop.
+
 This study records the December 2026 discussion. The proposal leaves the plugin unchanged.
 
 ## What the maintainer wants
