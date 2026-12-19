@@ -1,6 +1,18 @@
 # Flight Deck
 
-Flight Deck takes a labelled Linear issue on your repo to a pull request that you review and merge. The Claude Code plugin ships four flows.
+Flight Deck includes a skill for thinking through an idea and four factory flows that take work from Linear to a pull request you review and merge.
+
+## Talk through an idea
+
+Use [`/flight-deck:talk-through`](skills/talk-through/SKILL.md) when something feels off or you want a second opinion. You can start with a half-formed thought.
+
+> /flight-deck:talk-through I added search to the docs yesterday, and I keep wanting to take it out. I can't put my finger on why.
+
+The agent helps you put the concern into words. It can check a hunch against the code if you ask. You can stop there without making a decision. This skill works without factory setup, Linear, or GitHub.
+
+The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. The skill creates no notes folder on its own.
+
+## Factory flows
 
 - `/flight-deck:improve` scans the repo and files suggestions in Linear. You decide which ones build can take.
 - `/flight-deck:build` builds an issue and opens a draft pull request under your own GitHub login. For a bug labelled `flight-bug`, it reproduces the bug with a failing test before it fixes it. For a feature labelled `flight-feature`, it works from the acceptance criteria in your brief and proves each one the way the brief names. Write the brief as the issue's description, in the format of [`skills/brief/SKILL.md`](skills/brief/SKILL.md).
