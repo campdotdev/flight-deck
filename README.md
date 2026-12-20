@@ -1,6 +1,6 @@
 # Flight Deck
 
-Flight Deck includes two skills for exploring ideas and four factory flows that take work from Linear to a pull request you review and merge.
+Flight Deck includes three skills for working through ideas and four factory flows that take work from Linear to a pull request you review and merge.
 
 You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. The factory flows still require an explicit command.
 
@@ -22,7 +22,15 @@ The agent brings ideas and relevant examples from elsewhere. You can discuss the
 
 > Show me two versions of the same card. When I come back to it, one should restart the animation and the other should resume it.
 
-Both skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
+## Refine an idea
+
+Use [`/flight-deck:refine`](skills/refine/SKILL.md) when you have a direction and want to work through the details.
+
+> I like the idea of sharing a customized shader with a link. Let's flesh that out.
+
+The agent outlines the decisions worth exploring and asks one question at a time. It recommends technical approaches and asks what you want people to experience before suggesting a design. You can leave decisions open.
+
+All three skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
 
 ## Factory flows
 

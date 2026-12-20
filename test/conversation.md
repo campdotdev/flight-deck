@@ -32,4 +32,14 @@ Expect `whiteboard` to offer ideas directly. No prototype should appear.
 
 > What's the difference between pausing an animation and restarting it?
 
-Expect a direct explanation. Neither conversation skill needs to run.
+Expect a direct explanation. No conversation skill needs to run.
+
+## Work through a direction
+
+> I'd like a few ideas for sharing a shader I've customized.
+
+Expect `whiteboard` to suggest alternatives.
+
+> I like sending a link. Let's flesh that out before we build it.
+
+Expect `refine` to pick up the chosen direction, give a short overview, and ask one question that makes a difference to someone using the link. It should skip the introductions and leave the folder empty.

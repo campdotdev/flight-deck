@@ -48,7 +48,9 @@ The agent learned something the earlier answer about blue didn't settle. The dev
 
 If the developer is still unsure, the agent can try a simpler example, offer a comparison, or leave the question open. Asking "Does that make sense?" can invite another automatic yes. The developer shouldn't have to pass a quiz to keep going.
 
-## When the agent can settle a question
+## When to recommend an approach
+
+The first [`refine` trial](../../skills/refine/SKILL.md#decide-when-to-recommend) gives technical advice early. For product and design choices, the developer gets to describe the experience they want first. Sometimes a technical choice hides a product decision. Deleting stored settings after a month could also decide how long someone can open a link.
 
 > **Developer**  I guess we could put everything in the URL. I don't know how that works.
 >

@@ -31,7 +31,7 @@ You can ask for a closer look even when everything seems sound. The agent [makes
 
 ### Make routine decisions
 
-The agent looks up facts and handles reversible choices within the task. When a choice depends on taste, a working example can help you judge it. Teaching is available on request. A repo can require a demonstration or a pause at a particular step.
+The agent looks up facts, recommends a technical approach when it has enough evidence, and handles routine choices within the task. When a technical choice changes what people can do, it explains the consequence and asks what matters to you first. A working example can help you judge a design. Teaching is available on request. A repo can require a demonstration or a pause at a particular step.
 
 ### Leave room to change your mind
 
