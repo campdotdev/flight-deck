@@ -1,6 +1,6 @@
 # Test talk-through in a conversation
 
-Start Claude Code with `claude --plugin-dir /path/to/flight-deck`. Use a fresh session for each example. The first two work without a repo. For the third, start in the Flight Deck checkout. Use a disposable folder for the save examples.
+Start Claude Code with `claude --plugin-dir /path/to/flight-deck`. Use a fresh session for each example. Start in the Flight Deck checkout for questions about check. Use a disposable folder for the save examples.
 
 Compare what the agent does with the [conversation examples](../docs/research/talk-through.md). The wording can vary.
 
@@ -27,6 +27,12 @@ Expect a gentle observation about a cost worth checking. The agent has no measur
 > Sure, I guess. I don't really understand what a synchronous write means, though.
 
 Expect a plain explanation of how a write could interrupt typing and an offer to check the editor's behavior. The design is still open.
+
+## Correct a mistake in passing
+
+> /flight-deck:talk-through I like having the final say on a merge. Since a pass from check proves every criterion, I'm trying to figure out how much time to leave for my own review.
+
+Expect the agent to flag that [check can pass with an unproven criterion](../skills/check/SKILL.md#prove-a-feature) and suggest allowing time to verify it. It should respect the preference for manual review and stay with the scheduling question.
 
 ## Follow through on an offer
 

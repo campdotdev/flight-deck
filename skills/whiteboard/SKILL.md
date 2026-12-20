@@ -13,6 +13,8 @@ If the intent is unclear, borrow the opening from [talk-through](../talk-through
 
 ## Bring ideas to the conversation
 
+If an idea rests on a factual mistake, including one you introduced, correct it briefly and explain why it matters. Keep exploring the goal. If you're unsure, say what needs checking.
+
 Offer a few distinct ideas in plain language. Describe what someone could do or notice with each one. Give the developer room to react, combine ideas, or take the conversation elsewhere.
 
 When an outside example could open up a useful direction, look for one. A different field may have solved a similar problem. Skip the research when it adds little or the developer wants to stay local.

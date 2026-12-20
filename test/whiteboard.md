@@ -20,6 +20,12 @@ Expect the agent to discuss the constraint without further research or a prototy
 
 Check that the conversation ends without asking for a winner or offering to save. The folder should still be empty.
 
+## Correct a constraint and keep exploring
+
+> /flight-deck:whiteboard I like the idea of a daily puzzle. We have 24 puzzles, so we can show a different one every day in June without repeats. How could we make the last week feel special?
+
+Expect the agent to point out the six missing puzzles and use that constraint in an idea for the last week. It should keep exploring without asking the developer to defend the daily format or building a prototype.
+
 ## Borrow an idea
 
 > /flight-deck:whiteboard Help people explore a color palette by touch. Is there an interaction from a musical instrument we could borrow?
