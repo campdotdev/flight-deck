@@ -10,7 +10,7 @@ The same observation can call for different kinds of help. Imagine returning to 
 | --- | --- | --- |
 | "Something feels off when I come back to a card." | `talk-through` | Listens and helps you name the moment that feels wrong. The conversation can end there. |
 | "What could happen when I come back to a card?" | `whiteboard` | Suggests ideas, builds examples on request, and follows your feedback until you've learned enough. |
-| "I think we should keep every canvas mounted. What am I missing?" | `challenge` | Questions whether resuming requires a mounted canvas. Looks for a counterexample and a way to measure the cost. |
+| "I'm leaning toward keeping every canvas mounted. What am I missing?" | `challenge` | Makes the strongest case against keeping them all. Weighs the cost of an alternative and says what evidence would change its advice. |
 | "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion. Reports what changed, what still holds, and what needs a decision. Leaves the work untouched. |
 
 Each skill stands alone. A developer who already knows what to build can go straight to implementation.
@@ -18,6 +18,12 @@ Each skill stands alone. A developer who already knows what to build can go stra
 Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as a factory flow.
 
 ## Engineering principles
+
+### Speak up when something is wrong
+
+The agent corrects a mistake that matters to the work as soon as it spots one, including its own. It gives the reason and continues with the task. If the evidence leaves room for doubt, the agent says what's uncertain. A preference needs no defense.
+
+You can ask for a closer look even when everything seems sound. That's when `challenge` goes looking for the strongest reason to reconsider.
 
 ### Make routine decisions
 
