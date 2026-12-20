@@ -1,6 +1,6 @@
 # Flight Deck
 
-Flight Deck includes a skill for thinking through an idea and four factory flows that take work from Linear to a pull request you review and merge.
+Flight Deck includes two skills for exploring ideas and four factory flows that take work from Linear to a pull request you review and merge.
 
 ## Talk through an idea
 
@@ -8,9 +8,19 @@ Use [`/flight-deck:talk-through`](skills/talk-through/SKILL.md) when something f
 
 > /flight-deck:talk-through I added search to the docs yesterday, and I keep wanting to take it out. I can't put my finger on why.
 
-The agent helps you put the concern into words. It can check a hunch against the code if you ask. You can stop there without making a decision. This skill works without factory setup, Linear, or GitHub.
+The agent helps you put the concern into words. It can check a hunch against the code if you ask. You can stop there without making a decision.
 
-The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. The skill creates no notes folder on its own.
+## Whiteboard an idea
+
+Use [`/flight-deck:whiteboard`](skills/whiteboard/SKILL.md) when you want to explore different ways to solve a problem.
+
+> /flight-deck:whiteboard The gallery feels like a catalog. How could we let people play with the shaders as they browse?
+
+The agent brings ideas and relevant examples from elsewhere. You can discuss them, combine them, or ask for a disposable prototype. If you already know what to try, ask directly.
+
+> /flight-deck:whiteboard Show me two versions of the same card. When I come back to it, one should restart the animation and the other should resume it.
+
+Both skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
 
 ## Factory flows
 

@@ -26,6 +26,14 @@ The agent borrows the opening from [talk-through](talk-through.md#when-the-devel
 
 Once the goal is clear, the agent can propose ideas and explain what each would let someone do. The developer can question an idea, combine it with another, or take the conversation elsewhere. Liking an idea is a reason to explore it further. The agent waits for a request before building a prototype.
 
+## When another field suggests a different approach
+
+The maintainer welcomes outside examples when they bring a useful idea into the discussion. An instrument offers a different way to think about the gallery.
+
+> **Agent**  In [Ableton's Learning Synths](https://learningsynths.ableton.com/en/recipes/setting-up-your-own-controls), dragging in a box can change several qualities of a sound at once. What if the shader card itself were the control? Drag across it to spread the waves apart and up to make them taller.
+
+The reference gives the developer a specific interaction to react to. The agent can also point out where the comparison breaks down. A vertical drag on a gallery card competes with scrolling on a phone.
+
 ## When the developer asks to try something
 
 > **Developer**  Show me how it feels to come back to a favorite. Let me try restarting and resuming side by side.
