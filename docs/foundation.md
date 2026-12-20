@@ -13,7 +13,9 @@ The same observation can call for different kinds of help. Imagine returning to 
 | "I'm leaning toward keeping every canvas mounted. What am I missing?" | `challenge` | Makes the strongest case against keeping them all. Weighs the cost of an alternative and says what evidence would change its advice. |
 | "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion. Reports what changed, what still holds, and what needs a decision. Leaves the work untouched. |
 
-Each skill stands alone. A developer who already knows what to build can go straight to implementation.
+Speak naturally. The agent follows your intent without announcing which skill it picked or asking you to switch. When you ask what else you could try, it offers ideas about the problem you just described. A direct question can get a direct answer without a skill.
+
+Each skill stands alone. Slash commands let you choose one yourself. A developer who already knows what to build can go straight to implementation.
 
 Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as a factory flow.
 

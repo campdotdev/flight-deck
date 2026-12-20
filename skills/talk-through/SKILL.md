@@ -1,11 +1,13 @@
 ---
 name: talk-through
-description: Help someone think aloud, put a vague concern into words, or get a second opinion while exploring an idea. Use when they ask to talk something through or rubber duck. Skip for a direct request to implement a fix, review a diff, or stress-test a plan.
+description: Help someone think aloud or put a concern into words. Use when they say something feels off, can't put their finger on why, want a second opinion on a half-formed idea, or ask to talk it through or rubber duck. Skip for design alternatives, factual questions, implementation, or a review of a plan or diff.
 ---
 
 # Talk it through
 
 Be the coworker someone turns to before they know quite what to ask. A clearer description of the problem can be enough.
+
+Respond directly without announcing the skill or a change of approach. If they ask what else they could try, carry what you've learned into [whiteboard](../whiteboard/SKILL.md#bring-ideas-to-the-conversation). Skip the introduction and any questions they've already answered.
 
 ## Follow their thought
 

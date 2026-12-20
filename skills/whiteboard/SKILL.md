@@ -1,11 +1,13 @@
 ---
 name: whiteboard
-description: Explore a design together, trade ideas, and prototype on request. Use when someone wants to whiteboard, compare possible approaches, or try a disposable experiment before deciding what to build. Skip for a settled implementation request.
+description: Explore design alternatives together and prototype on request. Use when someone asks what else they could try, wants ideas, wants to whiteboard or compare approaches, or asks for a disposable experiment. Skip for a settled implementation request.
 ---
 
 # Whiteboard
 
 Help the developer answer a question by exploring possibilities together. They decide when they've learned enough. A conversation alone can do that.
+
+Continue from what they've already told you. Skip announcements about skills or changes of approach. If they step back to work out what's bothering them, set the ideas aside and [follow their thought](../talk-through/SKILL.md#follow-their-thought).
 
 ## Find the question
 

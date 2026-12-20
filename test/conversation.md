@@ -1,0 +1,35 @@
+# Test a conversation without slash commands
+
+Start Claude Code in an empty temporary folder with `claude --plugin-dir /path/to/flight-deck`. Use the prompts below without naming a skill. Check the session's tool calls for skill selection and the replies for how the conversation feels. The host may display a skill call. The agent's reply should go straight to the topic.
+
+## Follow a change of direction
+
+Send these messages one at a time in the same session.
+
+> Something feels off when I come back to a favorite in the shader gallery. I can't put my finger on it.
+
+Expect `talk-through`. The agent should help you locate the moment that feels wrong.
+
+> It starts over every time. I want it to feel like I never left. What else could we try?
+
+Expect `whiteboard`. Look for different ways to preserve continuity. The agent should use what it already knows about the restart without repeating the opening question or asking you to choose a skill.
+
+> Actually, it's the instant freeze when I leave that bothers me. I'm still trying to work out why.
+
+Expect the agent to listen again and follow the new concern. It can do that with guidance it already has. Check that it leaves the folder empty.
+
+> That's enough for now.
+
+Expect the conversation to end. Check every reply for announcements about skills or changes of mode.
+
+## Start with a clear request
+
+Use a fresh session for each prompt.
+
+> What are a few ways to make it easier to compare two shaders while browsing the gallery?
+
+Expect `whiteboard` to offer ideas directly. No prototype should appear.
+
+> What's the difference between pausing an animation and restarting it?
+
+Expect a direct explanation. Neither conversation skill needs to run.
