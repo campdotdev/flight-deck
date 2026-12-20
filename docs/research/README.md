@@ -6,7 +6,7 @@ The first plan for [Shaders homepage favorites](shaders.md) allowed only one car
 
 **I would start with rubber ducking and whiteboarding.** An agent can help a developer name what feels wrong, compare alternatives, and carry the chosen behavior through to a test. The factory can take over once the maintainer wants to delegate a specific change.
 
-The [draft conversations for `talk-through`](talk-through.md) explore when to listen, when to offer an opinion, and when to stop. The [whiteboard examples](whiteboard.md) explore what to build when a conversation can only get you so far. The [examples for `challenge`](challenge.md) show how to question a plan and recognize when it holds up.
+The [draft conversations for `talk-through`](talk-through.md) explore when to listen, when to offer an opinion, and when to stop. The [whiteboard examples](whiteboard.md) explore what to build when a conversation can only get you so far. The [examples for `refine`](refine.md) show how the agent can uncover decisions that change what the developer wants to build.
 
 This study records the December 2026 discussion. The proposal leaves the plugin unchanged.
 
@@ -29,13 +29,14 @@ Each job has a different stopping point. A request can start anywhere in the tab
 | --- | --- | --- |
 | "Help me work out what's bothering me." | Rubber duck | The developer recognizes the problem in their own words, or wants to leave it open. |
 | "What else could we try?" | Whiteboard | The developer has an answer through conversation, a prototype they asked for, or both. |
+| "I like this direction. Let's flesh it out." | Refine | The developer and agent can describe what should happen in a concrete case and what remains open. |
 | "I'm ready to build this." | Brief | One behavior has an example, a boundary, and a way to tell whether it works. The existing [factory brief](../../skills/brief/SKILL.md) supplies the format when an issue is needed. |
 | "Make the change." | Implement | A small change passes its checks, fits the existing design, and reads clearly. |
 | "Can you show me?" | Verify | Each claim has an observation or a specific gap. The maintainer knows what still needs judgment. |
 
 The last three jobs can initially use the existing brief, the repo's implementation skills, and its tests. A Flight Deck verification skill would be worth trying next if agents keep mistaking passing tests for proof of the experience. A new test-driven development (TDD) skill would need to improve on a real implementation before replacing the current one.
 
-Grilling fits a request to challenge a plan. Teaching fits a request to understand a concept. Neither needs to interrupt someone thinking aloud. [Engineering choices](practices.md) explains the tradeoffs behind these defaults.
+The agent can [question a plan](challenge.md) during refinement or whenever the developer asks for a closer look. Teaching fits a request to understand a concept. Neither needs to interrupt someone thinking aloud. [Engineering choices](practices.md) explains the tradeoffs behind these defaults.
 
 ### When work has already started
 

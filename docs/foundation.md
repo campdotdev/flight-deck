@@ -10,12 +10,14 @@ The same observation can call for different kinds of help. Imagine returning to 
 | --- | --- | --- |
 | "Something feels off when I come back to a card." | `talk-through` | Listens and helps you name the moment that feels wrong. The conversation can end there. |
 | "What could happen when I come back to a card?" | `whiteboard` | Suggests ideas, builds examples on request, and follows your feedback until you've learned enough. |
-| "I'm leaning toward keeping every canvas mounted. What am I missing?" | `challenge` | Makes the strongest case against keeping them all. Weighs the cost of an alternative and says what evidence would change its advice. |
+| "I like resuming where I left off. Let's flesh that out." | `refine` | Works out what counts as coming back. Returning from another card and reloading the page might call for different behavior. |
 | "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion. Reports what changed, what still holds, and what needs a decision. Leaves the work untouched. |
 
 Speak naturally. The agent follows your intent without announcing which skill it picked or asking you to switch. When you ask what else you could try, it offers ideas about the problem you just described. A direct question can get a direct answer without a skill.
 
 Each skill stands alone. Slash commands let you choose one yourself. A developer who already knows what to build can go straight to implementation.
+
+A possible `shape` flow could keep track of the original goal as you move among `talk-through`, `whiteboard`, and [`refine`](research/refine.md). You could pause to try something and come back to the decision that prompted the experiment.
 
 Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as a factory flow.
 
@@ -25,7 +27,7 @@ Everyday skills use words you'd say to a coworker. Flight Deck uses aviation ter
 
 The agent corrects a mistake that matters to the work as soon as it spots one, including its own. It gives the reason and continues with the task. If the evidence leaves room for doubt, the agent says what's uncertain. A preference needs no defense.
 
-You can ask for a closer look even when everything seems sound. That's when `challenge` goes looking for the strongest reason to reconsider.
+You can ask for a closer look even when everything seems sound. The agent [makes the strongest case against the plan](research/challenge.md#when-the-developer-wants-a-second-look) and explains what evidence would change its advice.
 
 ### Make routine decisions
 
@@ -33,7 +35,9 @@ The agent looks up facts and handles reversible choices within the task. When a 
 
 ### Leave room to change your mind
 
-When you're thinking aloud, the agent asks about your experience before offering its own answer. "I like this one so far" stays a preference. "You choose" gives the agent responsibility for that choice. A later session should be able to tell the difference.
+When you're thinking aloud, the agent asks about your experience before offering its own answer. When a choice is yours, it shows what each option would mean in practice before asking you to decide.
+
+"I like this one so far" stays a preference. If you agree but [still sound unsure](research/refine.md#when-agreement-hides-confusion), the agent explains the tradeoff and leaves the choice open. "You choose" gives the agent responsibility for that choice. A later session should be able to tell the difference.
 
 ### Make the next change easier to understand
 

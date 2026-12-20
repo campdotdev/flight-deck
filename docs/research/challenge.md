@@ -2,7 +2,7 @@
 
 [Flight Deck principles](../foundation.md) · [Shaders examples](shaders.md)
 
-Every skill should [speak up about a mistake](../foundation.md#speak-up-when-something-is-wrong). What makes `challenge` useful is the work it does even when the plan sounds right. It looks for the strongest case against the plan and gives its own alternative the same scrutiny.
+Every skill should [speak up about a mistake](../foundation.md#speak-up-when-something-is-wrong). Sometimes [refining an idea](refine.md) calls for a closer look even when the plan sounds right. The agent can make the strongest case against the plan and give its own alternative the same scrutiny.
 
 These draft conversations draw on the [Shaders favorites tests](shaders.md#what-each-check-can-tell-us). The examples describe possible failures. We haven't observed a jump or measured memory use.
 
