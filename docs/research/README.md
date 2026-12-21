@@ -64,6 +64,7 @@ Grouping the catalog under **Everyday development** and **Automation** would mak
 
 ## Where to look next
 
+- [Everyday setup](setup.md) explores which preferences the agent can discover and when a repo needs a settings file.
 - [Engineering choices](practices.md) compares the authors' methods with the design literature. It explains where following two good suggestions together can go wrong.
 - [The Shaders trial](shaders.md) works through favorites, Ribbon, and a cursor refactor. It includes cases that would count against the proposal.
 - The inventories cover [Addy Osmani](osmani.md), [Matt Pocock](pocock.md), [Lauren Tan](tan.md), and [tstack](tstack.md#skill-inventory). Each entry links to a specific revision and separates the source's instructions from the implication for Flight Deck.
