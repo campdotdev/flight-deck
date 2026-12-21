@@ -1,6 +1,6 @@
 # Flight Deck
 
-Flight Deck includes four skills for everyday development and four factory flows that take work from Linear to a pull request you review and merge.
+Flight Deck includes five skills for everyday development and four factory flows that take work from Linear to a pull request you review and merge.
 
 You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. The factory flows still require an explicit command.
 
@@ -30,6 +30,14 @@ Use [`/flight-deck:refine`](skills/refine/SKILL.md) when you have a direction an
 
 The agent outlines the decisions worth exploring and asks one question at a time. It recommends technical approaches and asks what you want people to experience before suggesting a design. You can leave decisions open.
 
+## Shape a feature
+
+Use [`/flight-deck:shape`](skills/shape/SKILL.md) to take an idea from the first conversation to a shared understanding. You can also come back to an earlier idea.
+
+> Let's pick up the shader sharing idea and work out a light spec.
+
+The agent checks the context it can access, follows the latest decisions, and picks up at the next open question. It writes a short spec in chat with the same five sections each time. You can correct it, leave it there, ask for a full spec, or ask the agent to file issues.
+
 ## Catch up on a project
 
 Use [`/flight-deck:catch-up`](skills/catch-up/SKILL.md) when you're coming back to work. You can start even if you've forgotten which feature you were working on.
@@ -40,7 +48,9 @@ The agent checks the current workspace, summarizes what has landed and what's st
 
 ## Keep an outcome
 
-All four skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
+All five skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
+
+For `shape` and `catch-up`, you can set [project preferences](skills/shape/preferences.md) in an optional `flight-deck.yaml` at the repo root. It names the tracker and where specs belong. The factory still reads its [repo record](skills/setup/flight-deck.toml) from `flight-deck.toml`.
 
 ## Factory flows
 

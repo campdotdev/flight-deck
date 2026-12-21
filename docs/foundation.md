@@ -19,7 +19,7 @@ Speak naturally. The agent follows your intent without announcing which skill it
 
 Each skill stands alone. Slash commands let you choose one yourself. A developer who already knows what to build can go straight to implementation.
 
-The proposed [`shape` flow](research/shape.md) keeps track of the goal as you move among `talk-through`, `whiteboard`, and [`refine`](research/refine.md). You can pause to try something and come back to the decision that prompted the experiment. Once the direction is clear, the agent writes a light spec in the conversation so you can correct it. You choose whether to take it further.
+The [`shape` flow](../skills/shape/SKILL.md) keeps track of the goal as you move among `talk-through`, `whiteboard`, and [`refine`](research/refine.md). You can pause to try something and come back to the decision that prompted the experiment. Once the direction is clear, the agent writes a [light spec](research/shape.md#check-the-understanding-in-chat) in the conversation so you can correct it. You choose whether to take it further.
 
 Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as a factory flow.
 
