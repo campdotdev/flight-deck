@@ -50,7 +50,7 @@ A principle applies across jobs. A skill teaches one job. A flow chooses skills 
 
 A developer could call any skill directly. A short set of shared principles would apply on every call. Some combinations might earn a flow through repeated use.
 
-- An exploration flow could move between conversation and experiments. It could end with an open question.
+- [Shape](shape.md) could move between conversation and experiments, then check for shared understanding with a light spec in chat.
 - A delivery flow could begin with an accepted behavior and end with evidence.
 - An architecture review could offer alternatives on demand. The same analysis could supply a scanner for [improve](../../skills/improve/SKILL.md) when the maintainer wants suggestions in Linear.
 
