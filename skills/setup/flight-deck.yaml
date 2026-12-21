@@ -1,0 +1,31 @@
+tracker:
+  provider: linear
+  team: null
+  key: null
+specs:
+  destination: issue
+factory:
+  labels:
+    bug: flight-bug
+    feature: flight-feature
+    improve: flight-improve
+  commands:
+    install: []
+    test: []
+    ciOnly: []
+    typecheck: []
+    lint: []
+    prePush: []
+    start: []
+  worktrees: .worktrees
+  improve:
+    scan: []
+    cap: 3
+  build:
+    reproduce: [reproducing-bugs]
+    implement: []
+    finish: []
+  check:
+    review: []
+  watch:
+    bots: []

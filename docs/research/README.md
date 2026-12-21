@@ -60,11 +60,11 @@ The factory already owns issue labels, pauses, worktrees, commits, GitHub writes
 
 Grouping the catalog under **Everyday development** and **Automation** would make the two uses visible. Moving files now would change how several flows find skills. In particular, [setup](../../skills/setup/SKILL.md) and build look up a bare name in the plugin first and on the machine second.
 
-[Shaders already names `tdd`](https://github.com/campdotdev/shaders/blob/8c0dd8a28a9a7d74290ac1418cac2ee24265ab56/flight-deck.toml). Adding a bundled skill with that name could silently change what runs on an existing repo. A distinct name for the trial would let a maintainer opt in. Any later default belongs in the [sample for new repos](../../skills/setup/flight-deck.toml). Existing choices, including empty slots, need a separate migration decision.
+[Shaders already names `tdd`](https://github.com/campdotdev/shaders/blob/8c0dd8a28a9a7d74290ac1418cac2ee24265ab56/flight-deck.toml). Adding a bundled skill with that name could silently change what runs on an existing repo. A distinct name for the trial would let a maintainer opt in. Any later default belongs in the [sample for new repos](../../skills/setup/flight-deck.yaml). Existing choices, including empty slots, need a separate migration decision.
 
 ## Where to look next
 
-- [Everyday setup](setup.md) explores which preferences the agent can discover and when a repo needs a settings file.
+- [Everyday setup](setup.md) explains how setup collects preferences in one YAML file.
 - [Engineering choices](practices.md) compares the authors' methods with the design literature. It explains where following two good suggestions together can go wrong.
 - [The Shaders trial](shaders.md) works through favorites, Ribbon, and a cursor refactor. It includes cases that would count against the proposal.
 - The inventories cover [Addy Osmani](osmani.md), [Matt Pocock](pocock.md), [Lauren Tan](tan.md), and [tstack](tstack.md#skill-inventory). Each entry links to a specific revision and separates the source's instructions from the implication for Flight Deck.

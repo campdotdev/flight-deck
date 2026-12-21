@@ -23,10 +23,9 @@ You fix each finding that holds and decline each one that doesn't, but only in e
 
 ## Read the repo
 
-The repo is the git repository the session started in. Read these before anything else:
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the factory configuration rules](../setup/configuration.md#factory) before doing anything else. Stop without writing if the factory is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `factory.labels` for entry labels, and `factory.commands` for commands. Use `factory.build.implement` and `factory.build.finish` for fixes. If `factory.watch.bots` is empty or missing, end and say the repo record names no review bots to watch.
 
-1. **The repo record**, `flight-deck.toml` at the repo root. `[labels]` names the entry labels: `bug` and `feature`. `[build]` names the skills for the `implement` and `finish` slots, which you follow for a fix. `[watch]` names the skills for the `bots` slot. Without the file, end and say that this repo has no repo record. When the `bots` slot is empty or missing, end and say that the repo record names no review bots to watch.
-2. **The repo's `AGENTS.md`** and the docs it points at for the task. Find the Linear team, the install, test, typecheck, and lint commands, where worktrees go, and the rules for commits. Also find every other command the docs say must pass before a push, such as a format check. Without a Linear team named there, end and say so.
+Follow the repo's contributor rules, including any required approvals. Keep the original configuration throughout the run.
 
 A slot lists skills to follow in order. A bare name is Flight Deck's own skill at `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`. When Flight Deck has no skill of that name, such as `resolve-pr-feedback`, it is the skill installed on this machine at `~/.claude/skills/<name>/SKILL.md`. A name with a slash, such as `.claude/skills/bots/SKILL.md`, is a path from the repo root. Read each skill's `SKILL.md`. Confirm now that each skill in the `bots` slot has one. When one has none, end without a write, and name the skill and the path you looked for.
 
@@ -96,11 +95,11 @@ If only pending replies or resolutions remain, go straight to step 6. Otherwise,
 ## 4. Make the worktree
 
 1. Run `git fetch origin`. Confirm that `git rev-parse origin/flight-deck/<issue>` prints the head. When it prints another commit, a push landed between the two reads. Put `review` back as step 6 says for a run with nothing to push, post no comment, and end.
-2. Build leaves the issue's worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's copy: `git worktree add <folder> -b flight-deck/<issue> origin/flight-deck/<issue>`. Use the folder the repo's docs name for worktrees, with the name `flight-deck-<issue>`. When they name none, use `.worktrees/flight-deck-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
+2. Build leaves the issue's worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's copy: `git worktree add <folder> -b flight-deck/<issue> origin/flight-deck/<issue>`. Use `flight-deck-<issue>` under `factory.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
 3. When the worktree has uncommitted changes, pause as **Pause** says, and name the files.
 4. Bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
 5. When `git rev-list origin/flight-deck/<issue>..HEAD` prints commits, a paused run left them unpushed. When this run doesn't resume a pause, pause as **Pause** says, and name the commits. When it does, keep them. In step 5, each finding that the pause comment lists as fixed by one of them is fixed, unless the maintainer's answer says otherwise. When the answer rejects a fix, drop its commit, which origin doesn't have, with `git rebase --onto <commit>^ <commit>`. When that commit also fixed a finding the answer keeps, that finding goes through step 5 again. Step 6 pushes the rest.
-6. Install dependencies there the way the repo's docs say.
+6. Run the configured `install` commands there.
 
 Run every later command in that worktree.
 
@@ -121,7 +120,7 @@ Sort the findings by bot, then by the bot's severity, as the `bots` slot's skill
 
 **The round cap.** When at least one finding is fixed and the round count is 3 or more, this push would be a fourth round since the maintainer last answered. Pause as **Pause** says, in place of the push. The comment lists each finding with its outcome. Leave your commits unpushed in the worktree.
 
-Before a push, run the repo's test, typecheck, and lint commands, and every other command its docs say must pass before a push. Confirm that they all pass. When one fails and you can't fix it, pause as **Pause** says, and quote the failure.
+Before a push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass. When one fails and you can't fix it, pause as **Pause** says, and quote the failure.
 
 ## 6. Push, reply, and hand the issue on
 

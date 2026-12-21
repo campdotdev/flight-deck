@@ -82,7 +82,7 @@ Use **Run now** once. Check that the run skipped suggestions from the hand run a
 
 Run each test once with **Run now** on the task's detail page. To read what a run did, click its row in the task's **History** list, which opens the run's session. Record each result in [First-run record](#first-run-record). When a test fails, write down the failure and the smallest change that fixes it.
 
-All five tests can share one build run. Before it, give one small bug the bug label that `[labels]` in `flight-deck.toml` names, `flight-bug` by default, and check that no other issue is ready, so that the run takes that bug.
+All five tests can share one build run. Before it, give one small bug the bug label that `factory.labels` in `flight-deck.yaml` names, `flight-bug` by default, and check that no other issue is ready, so that the run takes that bug.
 
 ### 1. The task runs the flow
 
@@ -94,7 +94,7 @@ Once build has labelled the test issue `checking` and its pull request's CI has 
 
 ### 2. Auto mode runs the repo's commands without a stall
 
-In the build session, and again in the check session, find the commands that the repo's `AGENTS.md` names: install, test, typecheck, lint, and every other command that must pass before a push. The test passes when each one ran in both sessions, and no permission prompt waits in either.
+In the build session, and again in the check session, find the install, test, typecheck, lint, and prePush commands under `factory.commands` in `flight-deck.yaml`. The test passes when each one ran in both sessions, and no permission prompt waits in either.
 
 Note every action auto mode blocked. The docs say auto mode goes back to prompting after 3 blocks in a row, or 20 in one session. They don't say what an unattended run in Desktop does then. Expect a stall that waits for you in the session, and record what happened.
 
@@ -112,7 +112,7 @@ Before the build run, check that `git status --short` in the main checkout print
 
 After the run, run all four again. The test passes when the status still prints nothing, the branch and commit match, and the only new worktree is the issue's own. Record these:
 
-- Where build put the issue's worktree. Build makes it at the folder the repo's docs name, so on Shaders it lands in `.worktrees/` in the main checkout.
+- Where build put the issue's worktree. Build makes it at the location in `factory.worktrees`, so on Shaders it lands in `.worktrees/` in the main checkout.
 - Whether `.claude/worktrees/` gained a folder. With **Worktree** off, it must not.
 
 A send-back adds one more case. The next build run finds the issue's worktree in `git worktree list` and works there. Record whether that run could edit it.
@@ -139,7 +139,7 @@ When auto mode stalls on an ordinary command, add an allow rule for that command
 
 Once the CI audit and all five tests pass, open each task's **Edit** form, set the schedule to **Hourly**, and save it. Desktop starts each task a few minutes after the hour, at the same offset each time.
 
-After the first hour in which nothing waits, open each task's **History**. The run passes when its session reads the repo record and the repo's `AGENTS.md`, queries Linear for each label it looks for, and ends with no write. Build looks for each entry label, and check looks for `checking`. A label whose issues fill more than one page takes a query for each page. Record it.
+After the first hour in which nothing waits, open each task's **History**. The run passes when its session reads the repo's `flight-deck.yaml`, queries Linear for each label it looks for, and ends with no write. Build looks for each entry label, and check looks for `checking`. A label whose issues fill more than one page takes a query for each page. Record it.
 
 History also lists skipped runs. Hover one to see why: the Mac was asleep, the task's previous run was still going, or other scheduled tasks were already running. The docs don't say whether a build run that is still going makes check skip its hour. Record it when you see it.
 

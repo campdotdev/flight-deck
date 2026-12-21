@@ -27,7 +27,7 @@ An issue improve files for the maintainer to triage. Its brief includes the scan
 The label that lets improve find earlier suggestions, including canceled ones. It defaults to `flight-improve` and stays on an accepted suggestion alongside the feature label. On its own it never lets build take the issue.
 
 **Tracker**:
-The system where a repo's issues live. For now, it is Linear.
+The system where a repo's issues live. Everyday skills can use the configured tracker. Factory flows require Linear.
 _Avoid_: System of record, error tracker (Sentry and PostHog file issues into the tracker and are not trackers)
 
 **Flow**:
@@ -66,7 +66,7 @@ To stop an issue's work until the maintainer acts. The session comments, sets `n
 _Avoid_: Block (blocking is a relation between issues), escalate
 
 **Repo record**:
-The TOML file a repo commits for its factory. It names the entry labels, the suggestion label, and the skills that fill each slot. It can limit how many suggestions improve files per run. The repo's build and test commands stay in its own `AGENTS.md`.
+The repo's `flight-deck.yaml` file. It names the tracker and spec destination. The optional `factory` section holds the labels, commands, worktree location, skill slots, and suggestion cap.
 _Avoid_: Config, manifest, settings
 
 **Slot**:

@@ -17,15 +17,15 @@ Follow the repo's scanners in order. File one issue per suggestion, up to the re
 
 ## 1. Read the repo
 
-Read `flight-deck.toml` at the root of the repo the session started in. Without it, end and say that this repo has no repo record.
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the factory configuration rules](../setup/configuration.md#factory). Stop without writing if the factory is missing or invalid.
 
-- In `[improve]`, `scan` lists the scanner skills in order. When the slot is missing or empty, end with `nothing to scan` before any Linear call.
+- In `factory.improve`, `scan` lists the scanner skills in order. When the slot is missing or empty, end with `nothing to scan` before any Linear call.
 - In the same section, `cap` limits new issues across all scanners together. Use 3 when omitted. Require a nonnegative integer. At 0, end without scanning or writing. On invalid settings, explain the error and stop.
-- In `[labels]`, `improve` names the suggestion label. It defaults to `flight-improve`. Read the entry labels from `bug` and `feature`.
+- In `factory.labels`, `improve` names the suggestion label. It defaults to `flight-improve`. Read the entry labels from `bug` and `feature`.
 
-Read `AGENTS.md` and the docs it points to. Find the Linear team and the commands for tests, type checks, and starting the app. If the team is missing or ambiguous, stop without writing.
+Use `tracker.team` and `tracker.key` for Linear. Use `factory.commands` for proof. Only `test` and `ciOnly` supply test commands. Mark a `ciOnly` proof as CI only. Use `start` for the running app and `typecheck` for type checks.
 
-Confirm the team with `get_team`. Call `list_issue_labels` for that team with `includeGroups: true` and `includeArchived: true`. Follow every cursor. Require one active, ungrouped suggestion label. Check that its name and ID differ from both entry labels, `flight-bug`, `flight-feature`, `flight-status`, `building`, `checking`, `review`, `watching`, and `needs-you`. If you can't verify the labels, stop and point the maintainer to `/flight-deck:setup`.
+Confirm the team with `get_team`. Call `list_issue_labels` for that team with `includeGroups: true` and `includeArchived: true`. Follow every cursor. Require one active, ungrouped suggestion label. Check that its name and ID differ from both entry labels, `flight-bug`, `flight-feature`, `flight-status`, `building`, `checking`, `review`, `watching`, and `needs-you`. If you can't verify the labels, stop and point the maintainer to `/flight-deck:setup factory`.
 
 ## 2. Scan
 

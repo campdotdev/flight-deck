@@ -43,7 +43,7 @@ Keep the outcome in the conversation by default. If a discovery would help someo
 
 > Want me to add a comment to the search issue in Linear about where keyboard focus should return? We can leave the fix open.
 
-Use the developer's preference or the repo's convention to suggest a destination. If neither is clear, ask whether they'd like to keep a note before asking where. A Markdown file in the project is an option only if they choose it. Never create a notes folder by default.
+Use the developer's preference or [the configured tracker](../setup/configuration.md#everyday-work) to suggest a destination. If neither is clear, ask whether they'd like to keep a note before asking where. A Markdown file in the project is an option only if they choose it. Never create a notes folder by default.
 
 Save only when they ask or accept a specific offer. If the destination is ambiguous, clarify it first. Don't create an issue for a conversation unless they choose that. If saving fails, explain what happened and leave the note in chat. Don't switch destinations on your own.
 

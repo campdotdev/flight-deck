@@ -59,4 +59,4 @@ Replies lead with the result or the decision you need to make. Clear names and s
 
 A principle guides every skill. A skill handles one job. A flow combines skills and decides when to stop. The [factory](../GLOSSARY.md) uses flows to work on issues. It keeps responsibility for tracker updates, GitHub writes, and independent review. The maintainer approves every merge.
 
-The first trial would group skills under **Everyday development** and factory flows under **Automation** in the catalog. Both would stay in `skills/` so [setup](../skills/setup/SKILL.md) can still find them. Existing repos would keep their chosen skills. A new default could go into the [sample repo record](../skills/setup/flight-deck.toml) once it earns its place in everyday use.
+The first trial would group skills under **Everyday development** and factory flows under **Automation** in the catalog. Both would stay in `skills/` so [setup](../skills/setup/SKILL.md) can still find them. Existing repos would keep their chosen skills. A new default could go into the [sample repo record](../skills/setup/flight-deck.yaml) once it earns its place in everyday use.

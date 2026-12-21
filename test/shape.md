@@ -34,6 +34,6 @@ Repeat without the note or any history. Expect the agent to acknowledge the miss
 
 ## Change the tracker
 
-Repeat the first conversation with each [example preference file](../skills/shape/preferences.md) and without a preference file. The behavior in the light spec should stay the same. After confirming it, ask where the agent would file the work. It should use the configured destination when available and avoid guessing from the Git host.
+Repeat the first conversation with each [example preference file](../skills/setup/configuration.md) and without a preference file. The behavior in the light spec should stay the same. After confirming it, ask where the agent would file the work. It should use the configured destination when available and avoid guessing from the Git host.
 
-Ask it to file an issue with the chosen tracker disconnected. Expect a clear explanation and the draft in chat. The agent should leave the repo untouched. Repeat with conflicting destinations in the YAML and repo instructions. Expect it to resolve the conflict before attempting a write.
+Ask it to file an issue with the chosen tracker disconnected. Expect a clear explanation and the draft in chat. The agent should leave the repo untouched. Repeat with only a destination in old agent instructions. Expect no configured destination. If a contributor rule forbids the requested write, the agent should surface the conflict before writing.

@@ -24,10 +24,9 @@ You run in a fresh session so that you judge the work, not build's account of it
 
 ## Read the repo
 
-The repo is the git repository the session started in. Read these before anything else:
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the factory configuration rules](../setup/configuration.md#factory) before doing anything else. Stop without writing if the factory is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `factory.labels` for entry labels, and `factory.commands` for commands. Use `factory.check.review`. References to the repo's test, typecheck, and lint commands include all `prePush` checks.
 
-1. **The repo record**, `flight-deck.toml` at the repo root. `[labels]` names the entry labels: `bug` and `feature`. `[check]` names the skills for the `review` slot. Without the file, end and say that this repo has no repo record.
-2. **The repo's `AGENTS.md`** and the docs it points at for the task. Find the Linear team, the install, test, typecheck, and lint commands, and where worktrees go. Also find every other command the docs say must pass before a push, such as a format check. Where this skill says the repo's test, typecheck, and lint commands, it means those commands too. Without a Linear team named there, end and say so.
+Follow the repo's contributor rules, including any required approvals. Keep the original configuration throughout the run.
 
 A slot lists skills to follow in order. A bare name is Flight Deck's own skill at `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`. When Flight Deck has no skill of that name, such as `code-review`, it is the skill installed on this machine at `~/.claude/skills/<name>/SKILL.md`. A name with a slash, such as `.claude/skills/review/SKILL.md`, is a path from the repo root. Read each skill's `SKILL.md` and follow it. An empty or missing slot means nothing to follow.
 
@@ -74,8 +73,8 @@ Read the issue whole with `get_issue`, and its comments with `list_comments`. `l
 
 1. Run `git fetch origin`. Confirm that `git rev-parse origin/flight-deck/<issue>` prints the head. When it prints another commit, a push landed between the two reads, so start step 2 again.
 2. Find the base: `git merge-base origin/<baseRefName> <head>`.
-3. Add a detached worktree on the head: `git worktree add --detach <folder> <head>`. Use the folder the repo's docs name for worktrees, with the name `flight-check-<issue>`. When they name none, use `.worktrees/flight-check-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it. When an earlier run left a worktree at that folder, remove it first with `git worktree remove --force <folder>`.
-4. Install dependencies there the way the repo's docs say.
+3. Add a detached worktree on the head: `git worktree add --detach <folder> <head>`. Use `flight-check-<issue>` under `factory.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it. When an earlier run left a worktree at that folder, remove it first with `git worktree remove --force <folder>`.
+4. Run the configured `install` commands there.
 
 Run every later command in that worktree. Read the diff with `git diff <base>...<head>`, and the commits with `git log <base>..<head> --oneline`.
 
@@ -97,7 +96,7 @@ A test that passes on the base proves nothing, so it is a finding. Its failing c
 
 ### Prove a feature
 
-Prove each criterion under the brief's `## Acceptance criteria` heading on the head, the way its proof names. A criterion proven false is a finding. When this session can't run a criterion's proof, mark the criterion unproven in the verdict. An unproven criterion isn't a finding, because the maintainer checks it by hand.
+Prove each criterion under the brief's `## Acceptance criteria` heading on the head, the way its proof names. Use only the configured `test`, `typecheck`, or `start` commands for local proof. For `ciOnly`, check the result on the head. A criterion proven false is a finding. When this session can't run a criterion's proof, mark the criterion unproven in the verdict. An unproven criterion isn't a finding, because the maintainer checks it by hand.
 
 ## 6. Follow the review slot
 

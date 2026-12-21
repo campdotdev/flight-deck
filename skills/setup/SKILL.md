@@ -1,22 +1,44 @@
 ---
 name: setup
-description: Set up Flight Deck in this repo or check an existing setup. Ask the maintainer before creating Linear labels or editing files.
+description: Set up or check Flight Deck preferences in flight-deck.yaml. Use setup factory to configure automation explicitly. Show proposed edits and Linear labels before writing.
 disable-model-invocation: true
 ---
 
-# /flight-deck:setup
+# Set up Flight Deck
 
-Work with the maintainer in the repo where they started the session. On a second run, compare what the flows need with what's there. Keep choices that still work.
+Use the developer's repo root. A plain `/flight-deck:setup` configures everyday work. Only an explicit factory request such as `/flight-deck:setup factory` adds automation, checks CI, or touches Linear labels. Everyday setup works offline without a Git remote, tracker, or existing files.
 
-Limit writes to approved labels in Linear and approved edits to `flight-deck.toml` and `AGENTS.md` at the repo root. Leave the edits unstaged. Never switch branches, commit, push, change GitHub, start a flow, or create a scheduled task. Inspect the repo's commands and skills without running them.
+Limit writes to approved changes to `flight-deck.yaml` and, for factory setup, approved Linear labels. Never create or edit agent instructions or a legacy file. Leave edits unstaged. Never switch branches, commit, push, change GitHub, start a flow, or create a scheduled task. Inspect commands and skills without running them.
 
-## 1. Check access and confirm the team
+## 1. Check the repo
 
-1. Find the Git root and read `git remote get-url origin`. Use origin's host, owner, and repo for every GitHub read, even when `gh` defaults to another repo. Omit credentials from output.
-2. Check `gh auth status --hostname <host>`. Call `list_teams` on the Linear MCP server. If the checkout, GitHub origin, login, or Linear connection is missing, say what's missing and stop before any write.
-3. Read the root `AGENTS.md`, the docs it points to, and `flight-deck.toml` if they exist. Ask which Linear team to use. Suggest the team the repo names. Confirm the team's name, key, and UUID with `get_team`. Never guess between matches.
+Read [the configuration guide](configuration.md) and the root `flight-deck.yaml` if present. Inspect existing repo instructions, linked guides, and project files for evidence of conventions. A Git host alone doesn't identify a tracker. Never read credentials into a proposal.
 
-## 2. Check CI without changing it
+Preserve existing settings, comments, custom names, skill order, empty lists, and unrelated keys. Never replace malformed YAML or duplicate keys with defaults. Show the problem and agree on a repair first. Treat old settings as migration evidence only. If an applicable contributor rule conflicts with a setting, explain the conflict before changing it.
+
+### Migrate earlier settings
+
+When a repo has `flight-deck.toml`, offer to migrate its factory with `/flight-deck:setup factory`. For that request, map the old `labels`, `improve`, `build`, `check`, and `watch` tables under `factory`. Propose the team, key, commands, and worktree parent from the old instructions. Show any unmapped options or conflicting values before writing. Once the YAML has a factory, ignore leftover TOML on subsequent runs.
+
+Factory flows read only YAML. Warn that old installs may still read TOML. Have the maintainer review obsolete files and duplicated instructions separately. Never remove shared contributor rules.
+
+## 2. Set everyday preferences
+
+Identify the tracker and the team, project, or repo it uses. Ask about missing choices one at a time. Ask where full specs belong, on an issue or in a repo directory, if still unknown. The maintainer can leave a choice open. Keep light specs in chat.
+
+Include all chosen destinations in the YAML proposal even when a guide already mentions them. Show inferred values for review without repeating settled questions. If the developer wants no defaults, leave the repo alone. Never change an existing factory's tracker or team in everyday setup. Direct those changes to factory setup so it can verify the team and labels. Skip step 3 for everyday setup and preserve any existing `factory` section.
+
+## 3. Configure the factory only on request
+
+### Confirm access and the team
+
+The factory requires Linear and GitHub. If the configured tracker differs, explain the constraint and preserve it. Never switch trackers to enable automation without an explicit decision.
+
+1. Check the Git root and `git remote get-url origin`. Use origin's host, owner, and repo for every GitHub read. Omit credentials from output.
+2. Check `gh auth status --hostname <host>` and call `list_teams` on the Linear MCP server. If the checkout, GitHub origin, login, or Linear connection is missing, stop before any factory write.
+3. Confirm the chosen team with `get_team`. Verify its UUID and record its name and key in `tracker.team` and `tracker.key`. Never guess between matches.
+
+### Check CI without changing it
 
 Read **Confirm CI can't merge a factory pull request** in `${CLAUDE_PLUGIN_ROOT}/docs/schedule-build-and-check.md`. Work through all six steps using only reads. Treat each change the guide describes as a recommendation for the maintainer. Check the current default branch on origin, since the checkout can be behind. Flag local workflow changes separately.
 
@@ -24,20 +46,18 @@ Read **Confirm CI can't merge a factory pull request** in `${CLAUDE_PLUGIN_ROOT}
 - Check the default branch's rules, bypasses, and who can update or queue after approval. Include jobs a branch could add. Check access to secrets, environments, and self-hosted runners. Never request or print secret values.
 - Report each failure and each check you couldn't verify, including missing admin access. A missing workflow or a denied read doesn't prove CI is safe. If anything fails or remains unknown, tell the maintainer to keep the tasks manual. Continue with the local setup.
 
-## 3. Prepare the changes
-
 ### Match the Linear labels
 
 Call `list_issue_labels` with `team` set to the confirmed UUID, `includeGroups: true`, and `includeArchived: true`. Follow every cursor. If the read fails, stop before any write. Compare names, group membership, and selection mode.
 
 - Use the repo record's two entry labels when present. Otherwise propose `flight-bug` and `flight-feature`. Offer to reuse existing labels such as `ready-for-agent`. Explain that build can take issues already carrying those labels. Use two distinct labels outside `flight-status`. Create only the names the maintainer chooses.
-- Use `improve` in `[labels]` for the suggestion label, or propose `flight-improve`. Keep it ungrouped so it can stay on the issue when the maintainer adds the feature label. Never use either entry label, `flight-bug`, `flight-feature`, `flight-status`, or a flight status for suggestions. Flag any overlap by name or ID. Never propose reusing a suggestion label for entry.
+- Use `improve` in `factory.labels` for the suggestion label, or propose `flight-improve`. Keep it ungrouped so it can stay on the issue when the maintainer adds the feature label. Never use either entry label, `flight-bug`, `flight-feature`, `flight-status`, or a flight status for suggestions. Flag any overlap by name or ID. Never propose reusing a suggestion label for entry.
 - Find the single-select group `flight-status` and its children `building`, `checking`, `review`, `watching`, and `needs-you`. Propose only the missing group and children.
 - Leave existing labels alone. If a name is archived, ambiguous, or the wrong kind, report the conflict. Do the same for a child under the wrong group or a group with the wrong selection mode. Resolve the choice with the maintainer before proposing a dependent change. Never move, rename, restore, or delete a label.
 
 ### Choose the skills
 
-Read [the sample](flight-deck.toml) at `${CLAUDE_PLUGIN_ROOT}/skills/setup/flight-deck.toml`. Use it for a new record and set `[labels]` to the chosen names. For an existing record, propose only missing or broken entries. Preserve comments, custom names, skill order, and empty lists. If the TOML won't parse, ask how to repair it before editing.
+Use the [sample](flight-deck.yaml) under `skills/setup/` in the plugin for new factory settings. Keep the developer's choices for existing settings. The slot names below are relative to `factory`.
 
 Look in `~/.claude/skills/` and the repo for installed skills. Offer only candidates that fit the slot. Show the maintainer what each would do.
 
@@ -52,28 +72,20 @@ Look in `~/.claude/skills/` and the repo for installed skills. Offer only candid
 
 Verify every proposed and existing entry. For a bare name, look for `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` first, then `~/.claude/skills/<name>/SKILL.md`. A path with a slash must point to a `SKILL.md` inside the repo. Report missing files and offer a replacement or an empty list. Never add an unverified skill. With an empty `review` slot, check still proves the work. With an empty `bots` slot, watch stops.
 
-With an empty or missing `scan` slot, improve stops before it reads Linear. Under `[improve]`, propose `cap = 3` when the cap is missing or invalid. The cap limits new suggestions per run across all scanners. Preserve any nonnegative integer, including 0, which turns off scanning.
+With an empty or missing `scan` slot, improve stops before it reads Linear. Under `factory.improve`, propose `cap: 3` when the cap is missing or invalid. The cap limits new suggestions per run across all scanners. Preserve any nonnegative integer, including 0, which turns off scanning.
 
-### Fill gaps in AGENTS.md
+### Configure commands and worktrees
 
-Find the install, test, typecheck, and lint commands in the repo's docs, package scripts, build files, and CI. Include any other required pre-push checks. Ask about missing or conflicting commands. If a check doesn't apply, record that decision.
+Check package scripts, project docs, build files, and CI. Fill `factory.commands` with the repo's actual install, test, typecheck, lint, prePush, and start commands. Ask about missing or conflicting commands. Include every required pre-push check. List tests that run only in CI under `ciOnly`. Confirm which steps don't apply before leaving lists empty. Set `factory.worktrees` to the repo's worktree parent, using `.worktrees` by default.
 
-Propose the smallest edit that names the Linear team and key and gives the commands. Keep existing instructions and links that already cover them. Include the repo's worktree folder if it specifies one. Create `AGENTS.md` if it doesn't exist.
+## 4. Show the proposal
 
-## 4. Ask before writing
+Show the exact YAML diff or the full new file. For factory setup include the CI findings, labels to reuse or create, and any entry labels that could make existing issues eligible. If nothing needs changing, report that and stop. Ask which changes the maintainer accepts. A destination or team choice alone approves no writes. Wait for approval of the proposed edits. If they decline, leave the affected settings alone. If partial approval changes the proposal, show the revised edits and confirm them before writing. Never write a partial factory missing required settings.
 
-If nothing needs to change, go to step 5. Otherwise, show the CI result, the team and labels to reuse or create, and the exact edits to both files. For new files, show their contents. Ask which changes the maintainer accepts, including the skills in each slot. Wait for an answer. A team choice alone approves no writes.
+1. Recheck the files and, for factory setup, team labels before applying the approved changes. Skip changes someone already made. If a conflict changes the proposal, show the revised edits and ask again.
+2. In factory setup only, call Linear's `save_issue_label` for each approved missing label. Supply the team's UUID as `teamId` and the label's `name`. Omit `id` to create. For the group, set `isGroup: true` and `groupType: "singleSelect"`. Create children only after confirming the group exists. Pass its ID as `parent` for each child. Leave `parent` unset for new entry and suggestion labels.
+3. Apply only approved edits to the root YAML. Never follow a symlink outside the repo. If any write fails, stop and report what succeeded and what remains.
 
-If the maintainer declines everything, go to step 5 without writing. For a partial approval, omit the declined changes. If that changes another edit, confirm the revised proposal before writing. Leave the record alone if the maintainer declines a required entry label without choosing another.
+## 5. Verify
 
-1. Recheck the team labels and files before applying the approved changes. Skip changes someone already made. If a conflict changes the proposal, show the revised edits and ask again.
-2. For each missing, approved label, call Linear's `save_issue_label` with the team's UUID as `teamId` and the label's `name`. Omit `id` to create. For the group, set `isGroup: true` and `groupType: "singleSelect"`. Create children only after confirming the group exists. Pass its ID as `parent` for each child. Leave `parent` unset for new entry and suggestion labels.
-3. Apply only approved file edits. Preserve unrelated work. Never write through a symlink outside the repo. If any write fails, stop, report what succeeded, and leave it in place for the next run.
-
-## 5. Verify the result
-
-Read the team labels and both files again. Check the names and group membership against the record, verify each skill path, and confirm the team and commands. Report what changed and what still needs attention. Include the CI result even if the maintainer declined every change. If a required label, file, skill, or command is missing, explain how to finish setup and stop.
-
-Leave the diff for the maintainer to review and commit under the repo's rules. Once the changes reach the default branch, suggest a hand run of `/flight-deck:build`. With no ready issues, it should say that nothing waits. Otherwise it can take an issue.
-
-Point the maintainer to [How to schedule build and check](../../docs/schedule-build-and-check.md) in the plugin for the first-run tests and optional watch and improve tasks.
+Read the YAML back. Compare the approved values and check that unrelated settings survived. For factory setup also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling factory runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).

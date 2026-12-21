@@ -13,7 +13,7 @@ Help someone return to work even if they've forgotten what to ask about. Answer 
 
 **A specific topic.** Follow the named feature, issue, branch, or decision. For "Where did we leave off?" use the work already in view. For "What changed since then?" start at the point the developer named. Respect any limit on which sources to use.
 
-If the project is clear, start there without asking for a feature name. If several projects fit and the context doesn't distinguish them, ask one short question. Stay within the project and use only relevant, available history. Use [project preferences](../shape/preferences.md) to locate the project's tracker or saved specs.
+If the project is clear, start there without asking for a feature name. If several projects fit and the context doesn't distinguish them, ask one short question. Stay within the project and use only relevant, available history. Use [project preferences](../setup/configuration.md) to locate the project's tracker or saved specs.
 
 ## Check what still holds
 

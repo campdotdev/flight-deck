@@ -52,7 +52,7 @@ Agreement applies to the description. Saving a file, publishing a spec, creating
 
 [Pocock's setup](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/setup-matt-pocock-skills/SKILL.md) discovers the repo's conventions and records how it tracks work. His [spec](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md) and [ticket](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets/SKILL.md) skills use those instructions. Flight Deck already has an example in its [Linear instructions](../agents/issue-tracker.md).
 
-The optional [`flight-deck.yaml`](../../skills/shape/preferences.md) holds reusable defaults for where specs and issues go. The repo's `AGENTS.md` can describe how the team works. A setup conversation could offer to record missing preferences if the developer wants them saved. A GitHub remote alone says little about whether the team files issues in GitHub or Linear.
+The optional [`flight-deck.yaml`](../../skills/setup/configuration.md) holds reusable defaults for where specs and issues go. The repo's `AGENTS.md` can describe how the team works. [Setup](../../skills/setup/SKILL.md) offers to record the choices in YAML, including any it found in older instructions. A GitHub remote alone says little about whether the team files issues in GitHub or Linear.
 
 The same light spec should work with Linear, GitHub Issues, another tracker, or no tracker. Ask about a missing destination when it matters. If the chosen tool is unavailable, leave the draft in chat and explain what couldn't be filed. Avoid creating a local folder as a fallback.
 

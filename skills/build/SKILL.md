@@ -27,10 +27,9 @@ When you can't go on without the maintainer, you pause the issue as **Pause** sa
 
 ## Read the repo
 
-The repo is the git repository the session started in. Read these before anything else:
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the factory configuration rules](../setup/configuration.md#factory) before doing anything else. Stop without writing if the factory is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `factory.labels` for entry labels, and `factory.commands` for commands. Use the slots in `factory.build`. Only the configured entry labels count. For example, `feature: ready-for-agent` replaces `flight-feature`.
 
-1. **The repo record**, `flight-deck.toml` at the repo root. `[labels]` names the entry labels: `bug` and `feature`. Where this skill says the bug label or the feature label, it means the name `[labels]` gives. A record with `feature = "ready-for-agent"` makes `ready-for-agent` the feature label, and an issue that carries only `flight-feature` is then not an entry issue. `[build]` names the skills for each slot. Without the file, end and say that this repo has no repo record.
-2. **The repo's `AGENTS.md`** and the docs it points at for the task. Find the Linear team, the install, test, typecheck, and lint commands, how to start the app, where worktrees go, and the rules for commits, branches, and pull request titles and bodies. Also find every other command the docs say must pass before a push, such as a format check. Without a Linear team named there, end and say so.
+Follow the repo's contributor rules, including any required approvals. Keep the original configuration throughout the run.
 
 A slot lists skills to follow in order. `reproduce` is for bugs only. `implement` and `finish` are for both kinds. A bare name, such as `reproducing-bugs`, is Flight Deck's own skill at `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`. When Flight Deck has no skill of that name, such as `tdd`, it is the skill installed on this machine at `~/.claude/skills/<name>/SKILL.md`. A name with a slash, such as `.claude/skills/repro/SKILL.md`, is a path from the repo root. Read each skill's `SKILL.md` and follow it. An empty slot means nothing to follow.
 
@@ -42,13 +41,13 @@ Check's verdict is a comment on the issue. It opens with a line that starts with
 
 ## 1. Find the issue
 
-Only `bug` and `feature` in `[labels]` grant entry. If the suggestion label (`improve`, default `flight-improve`) matches either entry label, stop without writing and report the conflict. A suggestion with the feature label follows the same rules as any other feature.
+Only `bug` and `feature` in `factory.labels` grant entry. If the suggestion label (`improve`, default `flight-improve`) matches either entry label, stop without writing and report the conflict. A suggestion with the feature label follows the same rules as any other feature.
 
 **Named.** Read it with `get_issue`. End without a write when any of these hold:
 
 - It carries a flight status other than `review`. Say which one. An issue in `review` goes on to **A branch already on origin**, which takes it only when its pull request conflicts.
 - Its status type is `completed`, `canceled`, or `duplicate`.
-- It carries neither entry label from `[labels]`.
+- It carries neither entry label from `factory.labels`.
 - It carries both entry labels. Say that the maintainer has to remove one.
 
 The bug label makes it a bug, and the feature label makes it a feature.
@@ -93,9 +92,9 @@ The earlier run already tested and pushed this head. Skip steps 3 and 4 and the 
 
 1. Run `git fetch origin`. Read origin's default branch with `git ls-remote --symref origin HEAD`.
 2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github clean` in the checkout the session started in. It removes the worktree and local branch of each issue whose pull request merged. It leaves a worktree that has uncommitted changes, or whose branch has commits the merged pull request lacks, and prints a line that starts with `left` for each one. Name each of those worktrees in your reply, with the reason. When the script fails, quote its message in your reply, and go on.
-3. An earlier run leaves its worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's default branch: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back or conflicted issue, start the new branch from `origin/flight-deck/<issue>` instead. Use the folder the repo's docs name for worktrees. When they name none, use `.worktrees/flight-deck-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
+3. An earlier run leaves its worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's default branch: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back or conflicted issue, start the new branch from `origin/flight-deck/<issue>` instead. Use `flight-deck-<issue>` under `factory.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
 4. For a sent-back or conflicted issue, bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy of it each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
-5. Install dependencies there the way the repo's docs say.
+5. Run the configured `install` commands there.
 
 Run every later command in that worktree.
 
@@ -103,7 +102,7 @@ Run every later command in that worktree.
 
 Follow **Answer a send-back** for a sent-back issue, or **Resolve a conflict** for a conflicted one. Otherwise follow **Build a bug** for a bug, or **Build a feature** for a feature. Commit as the repo's commit rules say.
 
-Before you push, run the repo's test, typecheck, and lint commands, and every other command its docs say must pass before a push. Confirm that they all pass.
+Before you push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass.
 
 ## 5. Open the draft pull request
 
@@ -148,14 +147,15 @@ When the `reproduce` slot hands back no failing test, pause as **Pause** says. T
 
 The issue's description is the brief, and `${CLAUDE_PLUGIN_ROOT}/skills/brief/SKILL.md` is the format it follows. The brief is the contract, and the comments are context. Do nothing that its `## Out of scope` names. Make no break of a contract that its `## Key interfaces` doesn't list.
 
-1. **Read the criteria.** Find the brief's `## Acceptance criteria` heading. Each list item under it is one criterion, and each one names its proof: a test command that the repo's docs name, `running app`, or `type check only`. A criterion may also say "CI only" or "Regression guard". Pause as **Pause** says in these cases, and name the part that is missing:
+1. **Read the criteria.** Find the brief's `## Acceptance criteria` heading. Each list item under it is one criterion, and each one names its proof: a test command in `factory.commands.test` or `factory.commands.ciOnly`, `running app`, or `type check only`. A criterion may also say "CI only" or "Regression guard". Pause as **Pause** says in these cases, and name the part that is missing:
 	- The brief has no `## Acceptance criteria` heading.
 	- The heading has no criterion under it.
-	- A criterion names no proof, or names a test command that the repo's docs don't name. Quote the criterion.
+	- A criterion has no proof or needs a command missing from the configuration. This includes `running app` with no `start` steps and `type check only` with no `typecheck` command. Quote the criterion.
+	- A test command appears in `ciOnly` but lacks the CI-only mark.
 2. **Build.** Follow the `implement` slot, then the `finish` slot. Prove each criterion the way it names:
 	- **A test command.** Write the criterion's test where that command runs it, before the code that makes it pass, and watch it fail. A regression guard's test may pass before your change. Run the test with that command, and confirm that it passes after your change.
 	- **A test command marked CI only.** Write the test where that command runs it. The command doesn't run in this session, so mark the criterion unproven, and say that CI runs its test.
-	- **running app.** Start the app the way the repo's docs say, and do what the criterion describes. Note what you ran and what you saw. When this session can't drive the app, mark the criterion unproven, and say what blocked you.
+	- **running app.** Run the configured `start` steps and do what the criterion describes. Note what you ran and what you saw. When this session can't drive the app, mark the criterion unproven, and say what blocked you.
 	- **type check only.** Run the repo's typecheck command, and confirm that it passes.
 
 When you can't make a criterion hold, pause as **Pause** says. The comment names the criterion, lists each attempt and why it failed, and says what detail from the maintainer would help.

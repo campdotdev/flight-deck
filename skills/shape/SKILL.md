@@ -9,7 +9,7 @@ Keep track of the problem the developer wants to solve and the decisions that ch
 
 ## Pick up the thread
 
-If the developer is returning to earlier work, use [catch-up](../catch-up/SKILL.md#check-what-still-holds) to recover the direction from relevant history, prior specs, issue discussion, and the actual work. Respect limits on what to read. Use [project preferences](preferences.md) when you need to locate an issue.
+If the developer is returning to earlier work, use [catch-up](../catch-up/SKILL.md#check-what-still-holds) to recover the direction from relevant history, prior specs, issue discussion, and the actual work. Respect limits on what to read. Use [project preferences](../setup/configuration.md) when you need to locate an issue.
 
 Follow the latest clear decision, including corrections to an older spec. A more recent suggestion can still be tentative. Code shows what exists. It may lag behind what the developer wants. Briefly state the direction you infer and pick up at the next unresolved choice. Skip the recap if the developer already supplied it.
 
@@ -39,4 +39,4 @@ Invite a correction in the developer's own words. When they change something, re
 
 At a natural close, offer once to write a fuller spec or file issues if useful. They can choose either, both, or neither. Confirmation of the light spec alone authorizes no writes. A request to expand it can stay in chat.
 
-For a requested save or issue, follow [project preferences](preferences.md) and the repo's instructions. Keep unresolved items open. Report what you saved and where. Leave implementation, factory labels, and automation alone unless separately requested.
+For a requested save or issue, follow [project preferences](../setup/configuration.md) and the repo's instructions. Keep unresolved items open. Report what you saved and where. Leave implementation, factory labels, and automation alone unless separately requested.

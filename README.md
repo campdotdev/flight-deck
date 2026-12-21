@@ -50,7 +50,7 @@ The agent checks the current workspace, summarizes what has landed and what's st
 
 All five skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
 
-For `shape` and `catch-up`, you can set [project preferences](skills/shape/preferences.md) in an optional `flight-deck.yaml` at the repo root. It names the tracker and where specs belong. The factory still reads its [repo record](skills/setup/flight-deck.toml) from `flight-deck.toml`.
+[Project settings](skills/setup/configuration.md) live in one file, `flight-deck.yaml` at the repo root. It names the tracker and where full specs belong. The optional `factory` section configures automation.
 
 ## Factory flows
 
@@ -70,40 +70,56 @@ claude plugin install flight-deck@flight-deck
 
 After you pull new commits, run `claude plugin marketplace update flight-deck`, then `claude plugin update flight-deck@flight-deck`. To try a branch for one session without installing it, start Claude Code with `claude --plugin-dir ~/path/to/flight-deck`.
 
-The flows need the Linear MCP server and a `gh` that is logged in as you.
+The factory flows need the Linear MCP server and a `gh` that is logged in as you.
 
 ## Set up a repo
 
-In a Claude Code session in the repo, run `/flight-deck:setup`. Confirm the Linear team and choose which labels and skills to use. Setup shows you the proposed changes before it creates labels or edits files. Run it again to check an existing setup.
+Run `/flight-deck:setup` in the repo. The agent checks existing conventions, asks about missing preferences, and shows the proposed YAML before writing. It leaves contributor instructions alone. You can also start with just the settings you need.
 
-Setup lists CI jobs that can approve, queue, or merge a factory pull request. It flags anything it couldn't verify and leaves GitHub and your scheduled tasks alone.
+```yaml
+tracker:
+  provider: linear
+  team: Shaders
+  key: SHA
+specs:
+  destination: issue
+```
 
-Review the edits to `flight-deck.toml` and `AGENTS.md`. Commit them as your repo requires. Once they reach the default branch, [run a flow by hand](#run-a-flow-by-hand).
+See [configuration](skills/setup/configuration.md) for GitHub Issues and repo-local specs. You can skip setup and keep working in chat.
 
-### Set up by hand
+### Set up the factory
+
+Run `/flight-deck:setup factory` to configure automation. Confirm the Linear team and choose labels, commands, and skills. Setup checks which CI jobs can approve, queue, or merge a factory pull request. It reports gaps and asks before creating labels or editing YAML. It leaves GitHub and scheduled tasks alone.
+
+**Upgrading from TOML.** Existing factory flows need the new YAML before they can run with this version. Use `/flight-deck:setup factory` to migrate `flight-deck.toml` and the settings formerly in `AGENTS.md`. Review the proposed settings, including any custom labels, commands, and empty skill slots. Setup leaves the old files intact. Once all sessions use YAML, you can remove the obsolete record and any duplicated Flight Deck settings. Keep general contributor rules.
+
+Commit `flight-deck.yaml` as your repo requires. Once it reaches the default branch, [run a flow by hand](#run-a-flow-by-hand).
+
+### Set up the factory by hand
 
 1. In the repo's Linear team, create `flight-bug` and `flight-feature` or choose two existing entry labels. Create a separate, ungrouped `flight-improve` label for suggestions. Add a single-select group named `flight-status` with `building`, `checking`, `review`, `watching`, and `needs-you`.
-2. Copy the [sample repo record](skills/setup/flight-deck.toml) to `flight-deck.toml` at the repo root. In `[labels]`, set `bug` and `feature` to your entry labels and `improve` to your suggestion label. For example, with `feature = "ready-for-agent"`, build takes features labelled `ready-for-agent`.
-3. Name the Linear team and the install, test, typecheck, and lint commands in `AGENTS.md`. Include other required pre-push checks and the worktree folder if your repo specifies one.
-4. Commit both files as your repo requires. Before you schedule a flow, [check what CI can do on a factory branch](docs/schedule-build-and-check.md#confirm-ci-cant-merge-a-factory-pull-request).
+2. Use the [sample record](skills/setup/flight-deck.yaml) to fill in `flight-deck.yaml` at the repo root. Set `tracker.team` and `tracker.key` to the Linear team and its key. Preserve existing preferences. Set the three names under `factory.labels`. For example, `feature: ready-for-agent` makes that label the feature entry point.
+3. Set the lists under `factory.commands`. Include every required pre-push check. Keep a list empty only when that step doesn't apply. Set `factory.worktrees` to the worktree parent folder.
+4. Commit the YAML. Before you schedule a flow, [check what CI can do on a factory branch](docs/schedule-build-and-check.md#confirm-ci-cant-merge-a-factory-pull-request).
 
 ### Choose skills for the repo record
 
 Each slot lists skills in the order the flow follows them. For a bare name, Flight Deck looks in the plugin's `skills/` folder first, then in `~/.claude/skills/`. A path such as `.claude/skills/repro/SKILL.md` starts at the repo root.
 
 - Improve follows `scan`. With an empty or missing slot, it ends before it reads Linear.
-- Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. For example, if you have `tdd` installed, set `implement = ["tdd"]`.
-- Check follows `review`. With `review = []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review = ["code-review", "ponytail-review"]`.
+- Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. For example, if you have `tdd` installed, set `implement: [tdd]`.
+- Check follows `review`. With `review: []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review: [code-review, ponytail-review]`.
 - Watch needs at least one skill in `bots`. Each skill names the review bots' GitHub logins, how to tell when each has finished with the head commit, where to find its findings, and how to rank them. Watch ignores other authors. The `resolve-pr-feedback` skill in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) covers Copilot, Codex, Greptile, and React Doctor.
 
 ## Scan the repo and triage suggestions
 
-Choose scanners you have installed. For example, replace the sample's `[improve]` section with this one.
+Choose scanners you have installed. For example, set `factory.improve` as shown here and keep the other factory settings.
 
-```toml
-[improve]
-scan = ["fallow", "improve-codebase-architecture"]
-cap = 3
+```yaml
+factory:
+  improve:
+    scan: [fallow, improve-codebase-architecture]
+    cap: 3
 ```
 
 Run `/flight-deck:improve` in the repo. It leaves files and branches alone. Each suggestion gets a brief with the scanner's evidence in **Context** and a proof for each acceptance criterion. The reply links the issues and says what improve skipped and why.
