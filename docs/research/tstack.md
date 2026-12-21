@@ -14,9 +14,9 @@ I would start with a read-only skill. It would compare the original goal with th
 
 For example, imagine returning to the [favorites change](shaders.md#the-favorite-that-starts-over) just after the maintainer tried the first build. A useful answer could fit in a few lines.
 
-> The goal changed after the demo. A returning visitor should find the animation where they left it. The old one-canvas limit would rule that out.
+> The goal changed after the demo. A returning visitor should find the animation where they left it. The new plan lets each visited card keep its canvas.
 >
-> The next step is to check that only one favorite plays and that the previous one resumes without a jump. We still need to measure the cost of keeping each visited canvas.
+> I'd check that only one favorite plays and that the previous one resumes without a jump. Measuring the cost of keeping each visited canvas would take a separate check.
 
 This example uses the historical decision. A live report would also link the issue or pull request and identify checks that still apply to its current commit.
 

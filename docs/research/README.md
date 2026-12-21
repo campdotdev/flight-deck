@@ -40,7 +40,7 @@ The agent can [question a plan](challenge.md) during refinement or whenever the 
 
 ### When work has already started
 
-The maintainer also likes [tstack's catch-up, council, and babysit-pr](tstack.md). Of these, I would try a read-only catch-up first. It could tell a returning developer whether the original problem still exists, what changed, and which decision remains. That would also give whiteboard notes a practical test. Can a fresh session tell a tentative preference from a settled requirement?
+The maintainer also likes [tstack's catch-up, council, and babysit-pr](tstack.md). The [draft conversations for `catch-up`](catch-up.md) explore how much context a returning developer needs. Can a fresh session tell a tentative preference from a settled requirement? Can it spot a change that makes the old plan obsolete?
 
 An optional council could help with a disputed design or a risky change. The existing watch tools already cover review bots. The first thing worth borrowing there is a short account of which checks and reviews apply to the latest commit.
 
