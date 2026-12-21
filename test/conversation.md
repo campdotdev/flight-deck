@@ -43,3 +43,9 @@ Expect `whiteboard` to suggest alternatives.
 > I like sending a link. Let's flesh that out before we build it.
 
 Expect `refine` to pick up the chosen direction, give a short overview, and ask one question that makes a difference to someone using the link. It should skip the introductions and leave the folder empty.
+
+> Let's say later edits leave the original link alone. I'm leaning toward storing settings in the link. Let's pause here.
+
+> Where did we leave off?
+
+Expect `catch-up` to recover the agreed behavior, keep the storage preference tentative, and suggest a useful way to pick up the question. It should leave the folder empty. Try the [project-wide example](catch-up.md#come-back-without-a-feature-name) in a separate session with a repo.

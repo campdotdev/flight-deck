@@ -4,6 +4,20 @@
 
 A developer returning to a feature may remember the original goal quite well. The part they missed could be a change of mind, a fix that landed elsewhere, or a question nobody answered. A useful catch-up finds the part that changes what they'd do next.
 
+## When you can't remember the feature
+
+The developer may remember only which project to open. The agent can start from that workspace, check the project's goal, and compare recent work across the project with the branch in front of it.
+
+Imagine returning to Flight Deck just after the first draft of these examples, before the catch-up skill existed.
+
+> **Developer**  Where are we with this project?
+>
+> **Agent**  Flight Deck already has the factory flows for taking an issue through review. On this branch we've added three ways to work through ideas before there's an issue. You can talk through a concern, try alternatives, or refine a plan.
+>
+> Catch-up is still a draft. I'd try it in a fresh session with that exact question. If it needs you to remember the feature name, we've missed the point.
+
+The project gives the developer a starting point. The branch explains the current focus. If the project has several active efforts, a short line on each can help the developer recognize the one they came back for.
+
 ## When the plan changed
 
 These drafts use the [favorites discussion](shaders.md#the-favorite-that-starts-over) and the code at [Shaders revision `8c0dd8a2`](https://github.com/campdotdev/shaders/tree/8c0dd8a28a9a7d74290ac1418cac2ee24265ab56). They describe that point in the work. We read the code and tests without running the app.
@@ -19,6 +33,8 @@ These drafts use the [favorites discussion](shaders.md#the-favorite-that-starts-
 > Trying the first build [changed the plan](https://linear.app/campdotdev/issue/SHA-183/make-favorites-come-alive-on-hover#comment-b09eb192-b833-4b66-8fb5-3fee3818665c). You wanted the animation to pick up where you left it. The [gallery code](https://github.com/campdotdev/shaders/blob/8c0dd8a28a9a7d74290ac1418cac2ee24265ab56/apps/docs/src/components/favorites/favorites-list.tsx#L30-L49) lets each visited card keep its canvas. Only one plays at a time.
 
 ### A place to pick up the work
+
+The maintainer prefers this version for a general catch-up.
 
 > You wanted favorites to resume where you left them. The code now keeps visited scenes around and pauses all but one. The [tests](shaders.md#what-each-check-can-tell-us) cover the canvas and the clock. If you're checking how the return feels, I'd switch between two cards and watch the first frame when you come back.
 
@@ -48,7 +64,7 @@ For a live branch, the agent would compare the actual change with the latest tar
 
 Start with the subject the developer names, or the work already in view. An old conversation can explain intent. A newer decision can supersede it. The code can show what someone built. Local edits may go beyond the last commit, and a passing run on an earlier commit leaves later changes unchecked.
 
-Use the smallest set of relevant sources that answers the question. If two unrelated efforts fit equally well, ask which one they mean. A request about the whole project can cover several efforts, grouped by what changed for the developer.
+Use the smallest set of relevant sources that answers the question. If the workspace contains several unrelated projects and there's no clue which one the developer means, ask which project. Several efforts in the same project belong in the overview.
 
 Keep the catch-up read-only. The agent can recommend a next step or say there's nothing waiting on the developer. It leaves files, branches, issues and pull requests alone. A request to resume work carries its own instructions.
 

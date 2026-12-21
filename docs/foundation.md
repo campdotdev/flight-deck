@@ -11,7 +11,9 @@ The same observation can call for different kinds of help. Imagine returning to 
 | "Something feels off when I come back to a card." | `talk-through` | Listens and helps you name the moment that feels wrong. The conversation can end there. |
 | "What could happen when I come back to a card?" | `whiteboard` | Suggests ideas, builds examples on request, and follows your feedback until you've learned enough. |
 | "I like resuming where I left off. Let's flesh that out." | `refine` | Works out what counts as coming back. Returning from another card and reloading the page might call for different behavior. |
-| "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion. Reports what changed, what still holds, and what needs a decision. Leaves the work untouched. |
+| "Where did we land on this?" | `catch-up` | Checks the latest work against the discussion and recommends where to pick up. Leaves the work untouched. |
+
+You can also ask ["Where are we with this project?"](research/catch-up.md#when-you-cant-remember-the-feature) without naming a feature. The agent starts with the current workspace, gives you the big picture, and explains which step it would take next.
 
 Speak naturally. The agent follows your intent without announcing which skill it picked or asking you to switch. When you ask what else you could try, it offers ideas about the problem you just described. A direct question can get a direct answer without a skill.
 
