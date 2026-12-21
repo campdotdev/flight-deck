@@ -18,9 +18,7 @@ git show archive/runner-plan:docs/adr/0010-review-bots-see-a-pr-only-after-check
 
 ## Agent skills
 
-### Issue tracker
-
-Linear, on the Flight Deck team (`FLD-`), through the Linear MCP server. See `docs/agents/issue-tracker.md`.
+For tracker procedures, see [the issue tracker guide](docs/agents/issue-tracker.md).
 
 ### Domain docs
 

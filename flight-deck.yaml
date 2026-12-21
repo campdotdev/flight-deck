@@ -1,0 +1,7 @@
+tracker:
+  provider: linear
+  workspace: campdotdev
+  team: Flight Deck
+  key: FLD
+specs:
+  destination: issue

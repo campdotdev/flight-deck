@@ -1,6 +1,6 @@
 # Issue tracker: Linear
 
-Flight Deck's planning lives in Linear, on the **Flight Deck** team, with the `FLD-` identifier prefix, in the workspace `campdotdev`. Reach Linear through the Linear MCP server. There is no `linear` CLI here.
+Read the tracker, workspace, team, and key from [the repo record](../../flight-deck.yaml). Reach Linear through the Linear MCP server. There is no `linear` CLI here.
 
 The wayfinder map for the archived runner design is [Wayfinder map: Flight Deck v1 spec](https://linear.app/campdotdev/issue/FLD-2/wayfinder-map-flight-deck-v1-spec). It is closed. It and its decision tickets live in the **Flight Deck wayfinding** project, and `AGENTS.md` says how to treat that design.
 
@@ -8,7 +8,7 @@ This file adapts the hand-written Linear conventions in `campdotdev/shaders` (`d
 
 ## Conventions
 
-- **Create an issue**: `mcp__linear__save_issue` with `team: "Flight Deck"` and a `title`. Omit `id` when creating. Pass the body as `description` in Markdown, with literal newlines rather than escape sequences.
+- **Create an issue**: `mcp__linear__save_issue` with the configured `team` and a `title`. Omit `id` when creating. Pass the body as `description` in Markdown, with literal newlines rather than escape sequences.
 - **Fold the body into a collapsible.** A spec or ticket carries far more text than a human scanning the issue needs. A long description also pushes the sub-issue list and the relations off screen. Open the description with one to three sentences a human reads first. Put everything else inside a Linear collapsible titled `Context for AI`, fenced with `>>>`:
 
   ```markdown
@@ -39,11 +39,11 @@ This file adapts the hand-written Linear conventions in `campdotdev/shaders` (`d
 
 ## When a skill says "publish to the issue tracker"
 
-Create a Linear issue on the Flight Deck team.
+Create a Linear issue on the configured team.
 
 ## When a skill says "fetch the relevant ticket"
 
-Call `get_issue` with the `FLD-` identifier, then `list_comments` for the discussion.
+Call `get_issue` with the issue identifier, then `list_comments` for the discussion.
 
 ## Wayfinding operations
 
@@ -51,7 +51,7 @@ Used by `/wayfinder`. The **map** is one issue, and its tickets are child issues
 
 **Labels.** The five labels wayfinder needs exist on this team as team labels: `wayfinder:map`, `wayfinder:research`, `wayfinder:prototype`, `wayfinder:grilling`, and `wayfinder:task`. Do not recreate them.
 
-- **Map**: one issue labelled `wayfinder:map`, holding the `## Destination`, `## Notes`, `## Decisions so far`, `## Not yet specified`, and `## Out of scope` sections. Create it with `save_issue`, passing `team: "Flight Deck"`, `project: "Flight Deck wayfinding"`, and `labels: ["wayfinder:map"]`.
+- **Map**: one issue labelled `wayfinder:map`, holding the `## Destination`, `## Notes`, `## Decisions so far`, `## Not yet specified`, and `## Out of scope` sections. Create it with `save_issue`, passing the configured team, `project: "Flight Deck wayfinding"`, and `labels: ["wayfinder:map"]`.
 - **Child ticket**: an issue created with `parentId` set to the map's identifier, which makes it a Linear sub-issue and renders under the map in Linear's own UI. Label it `wayfinder:<type>`, one of `wayfinder:research`, `wayfinder:prototype`, `wayfinder:grilling`, or `wayfinder:task`.
 - **Blocking**: Linear's native issue relations, which render as a visible blocked banner in the UI. Wire an edge with `save_issue` on the blocked ticket, passing `blockedBy: ["FLD-123"]`, or from the other side with `blocks`. Create the issues first and wire the edges in a second pass, because both ends need identifiers before they can reference each other. A ticket is unblocked when every issue blocking it sits in a closed state.
 - **Frontier query**: `list_issues` with `parentId` set to the map, `orderBy: "createdAt"`, and `fields: ["title", "statusType", "assignee", "updatedAt"]`. Ask for all four. The default response omits status and assignee, and the default order is `updatedAt`, which reshuffles every time a ticket is written to. `state` matches one state type per call, so no single call covers open work. Filter the results in the client instead: keep the tickets whose `statusType` is `backlog`, `unstarted`, or `started`, whose `assignee` is empty, and which `get_issue` with `includeRelations: true` shows has no open blocker. The earliest-created ticket wins, because wayfinder creates a map's tickets in map order in one pass. Reordering sub-issues by hand in Linear does not move a ticket in this query, because that manual order is not exposed here.
