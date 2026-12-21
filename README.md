@@ -46,9 +46,19 @@ Use [`/flight-deck:catch-up`](skills/catch-up/SKILL.md) when you're coming back 
 
 The agent checks the current workspace, summarizes what has landed and what's still in progress, and recommends where to pick up. You can narrow the question to a feature, branch, or decision. The catch-up leaves your work untouched.
 
+## Check project knowledge
+
+Use [`/flight-deck:project-knowledge`](skills/project-knowledge/SKILL.md) to check whether the glossary, architecture decision records (ADRs), and project guidance still match the code.
+
+> We've changed how scene quality works. Do our glossary and decisions still hold?
+
+The agent checks the evidence and reports any differences. During implementation it can keep definitions and guidance current. It discusses new architectural choices with you before recording them. Decisions you've already made stand unless new evidence calls them into question.
+
+Other skills follow the same [principle](PRINCIPLES.md) when they need project context. Feature details stay with the spec or issue.
+
 ## Keep an outcome
 
-All five skills work without Autopilot setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
+The everyday skills work without Autopilot setup, Linear, or GitHub. Conversations stay in chat by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
 
 [Project settings](skills/setup/configuration.md) live in one file, `flight-deck.yaml` at the repo root. It names the tracker and where full specs belong. The optional `autopilot` section configures automation.
 

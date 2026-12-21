@@ -30,6 +30,9 @@ The label that lets improve find earlier suggestions, including canceled ones. I
 The system where a repo's issues live. Everyday skills can use the configured tracker. Autopilot flows require Linear.
 _Avoid_: System of record, error tracker (Sentry and PostHog file issues into the tracker and are not trackers)
 
+**Principle**:
+A rule of thumb shared across skills. For example, use the project's vocabulary and question a decision when evidence challenges its rationale.
+
 **Skill**:
 Instructions that teach an agent how to do one job, such as exploring an idea or reproducing a bug.
 

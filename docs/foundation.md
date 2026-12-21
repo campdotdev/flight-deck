@@ -25,6 +25,10 @@ Everyday skills use words you'd say to a coworker. Flight Deck uses aviation ter
 
 ## Engineering principles
 
+### Preserve project knowledge
+
+The [shared principle](../PRINCIPLES.md) guides skills that work with an existing project. The [project-knowledge skill](../skills/project-knowledge/SKILL.md) explains when to update a definition, revisit an architectural decision, or prevent a mistake with an automated check. A [gallery example](../test/project-knowledge.md) tests how the agent distinguishes a stale definition from a tentative design.
+
 ### Speak up when something is wrong
 
 The agent corrects a mistake that matters to the work as soon as it spots one, including its own. It gives the reason and continues with the task. If the evidence leaves room for doubt, the agent says what's uncertain. A preference needs no defense.
