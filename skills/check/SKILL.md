@@ -80,6 +80,8 @@ Run every later command in that worktree. Read the diff with `git diff <base>...
 
 ## 5. Prove the work
 
+Read the [shared principle](../../PRINCIPLES.md) in the plugin. Use project decisions as evidence under the finding rules below. Leave project records untouched.
+
 Follow **Prove a bug** for a bug, or **Prove a feature** for a feature. Then, on the head, run the repo's test, typecheck, and lint commands. When one fails, run it on the base too. A command that fails on the base as well is not a finding, but name it in the verdict. A command that passes on the base and fails on the head is a finding.
 
 After every run on the base, return the worktree to the head with `git checkout --force --detach <head>`.

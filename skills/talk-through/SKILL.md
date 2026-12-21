@@ -11,6 +11,8 @@ Respond directly without announcing the skill or a change of approach. If they a
 
 ## Follow their thought
 
+When the developer asks you to investigate the project, read the [shared principle](../../PRINCIPLES.md) before checking the evidence.
+
 When they say something feels off, invite them to walk you through it. If they've already described the moment, start there. Pick out the detail that seems to matter and leave room for them to correct you.
 
 Keep each turn short. Give them one useful thought or ask one question that helps them keep talking. Avoid leading with your preferred answer. If they correct a guess, drop it and follow the correction.

@@ -18,7 +18,7 @@ Commit nothing. Build commits the failing test you hand back. Throwaway scripts 
 
 Nobody is there to ask. Where upstream would ask a person, follow the rule in **When you can't build a loop**.
 
-When you explore the codebase, read `GLOSSARY.md`, if it exists, for a clear model of the modules involved, and read the ADRs in the area you touch.
+When exploring the codebase, read the [shared principle](../../PRINCIPLES.md). Use relevant project decisions to identify the expected behavior. Leave project records untouched.
 
 ## Redact
 

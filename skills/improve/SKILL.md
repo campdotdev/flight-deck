@@ -29,6 +29,8 @@ Confirm the team with `get_team`. Call `list_issue_labels` for that team with `i
 
 ## 2. Scan
 
+Read the [shared principle](../../PRINCIPLES.md) in the plugin. Use project decisions to assess suggestions. Keep the scan read-only.
+
 Run the scanners in slot order. For a bare name, read `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` if it exists, otherwise `~/.claude/skills/<name>/SKILL.md`. A path with a slash starts at the repo root and must resolve to a `SKILL.md` inside the repo. Report a missing, unsafe, or failed scanner and continue with the next one.
 
 Check each candidate against the source. Keep the scanner's name, the relevant output, the repo-relative files and line ranges, and any decisions. For a scanner that reasons over code, its observation about the named symbols is its output. Skip a candidate you can't verify.

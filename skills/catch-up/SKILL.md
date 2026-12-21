@@ -17,6 +17,8 @@ If the project is clear, start there without asking for a feature name. If sever
 
 ## Check what still holds
 
+When a project decision affects the next step, read the [shared principle](../../PRINCIPLES.md). Report discrepancies without editing the records.
+
 Read just enough to resolve the important claims. A conversation or issue can explain intent. Check for later corrections. Keep a preference separate from a decision, and a proposal separate from what exists in the code.
 
 Before recommending more work, check whether the problem still exists or someone already solved it. Compare behavior, even when titles differ. Look for unfinished work that remains unique to a branch. Check which revision a review or test run covered before relying on it.

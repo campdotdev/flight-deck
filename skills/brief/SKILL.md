@@ -16,6 +16,8 @@ The brief is the issue's description. The maintainer writes it or reviews a sugg
 
 ## Principles
 
+Read the [shared principle](../../PRINCIPLES.md). Use the repo's terms and link relevant decisions in Context.
+
 ### Durability over precision
 
 The issue may wait for build while the codebase changes.

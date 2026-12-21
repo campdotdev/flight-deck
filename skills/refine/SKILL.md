@@ -17,6 +17,8 @@ For a broad request, briefly name the areas worth working through. Ask one concr
 
 ## Follow the consequences
 
+When refining a change to an existing project, read the [shared principle](../../PRINCIPLES.md). Raise a conflict with an earlier decision only when it affects the proposal.
+
 Keep track of open questions as you go. Check who uses the feature, what happens in ordinary use and at the edges, what must keep working, what's out of scope, and how someone could tell it works. Spend time where the answers would change the plan.
 
 After each answer, drop questions it settles, revisit assumptions it changes, and follow up on what it reveals. If yesterday's link should show red, what happens when the author deletes the shader? If it should stay blue, what keeps later edits separate?

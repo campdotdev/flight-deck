@@ -17,6 +17,8 @@ If needed context is missing or two accounts conflict, ask one focused question 
 
 ## Follow the work
 
+For an existing project, read the [shared principle](../../PRINCIPLES.md). Keep any proposed change to an architectural decision visible in the light spec until the developer settles it.
+
 - When the problem is hard to describe, [talk it through](../talk-through/SKILL.md).
 - When alternatives would help, [whiteboard](../whiteboard/SKILL.md). Build a prototype only on request. Bring the result back to the question that prompted it.
 - When a direction emerges, [refine it](../refine/SKILL.md). Check facts yourself. Let the developer describe what matters before recommending a product choice.
