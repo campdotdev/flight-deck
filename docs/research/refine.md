@@ -74,7 +74,7 @@ For a conversation about scope, the developer may already have enough.
 
 > A friend can open the settings you sent, experiment, and share a new link. Your later edits leave earlier links alone. A shader update may change how they look. Live embeds can wait. We still need to decide how long links work and check how to store the settings.
 
-The outcome stays in the conversation by default. A [factory brief](../../skills/brief/SKILL.md) is a separate step when the developer wants to hand the work off.
+The outcome stays in the conversation by default. An [Autopilot brief](../../skills/brief/SKILL.md) is a separate step when the developer wants to hand the work off.
 
 ## What to borrow
 

@@ -21,7 +21,7 @@ Each skill stands alone. Slash commands let you choose one yourself. A developer
 
 The [`shape` flow](../skills/shape/SKILL.md) keeps track of the goal as you move among `talk-through`, `whiteboard`, and [`refine`](research/refine.md). You can pause to try something and come back to the decision that prompted the experiment. Once the direction is clear, the agent writes a [light spec](research/shape.md#check-the-understanding-in-chat) in the conversation so you can correct it. You choose whether to take it further.
 
-Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as a factory flow.
+Everyday skills use words you'd say to a coworker. Flight Deck uses aviation terms sparingly, where they help describe a larger task such as an Autopilot flow.
 
 ## Engineering principles
 
@@ -55,8 +55,8 @@ For testable logic, the agent starts with one failing example, makes it pass, an
 
 Replies lead with the result or the decision you need to make. Clear names and structure carry the explanation in code. The only proposed exception for explanatory comments is a link to an external constraint. Stricter repo rules take precedence. Required tool directives stay in place.
 
-## Where automation fits
+## Where Autopilot fits
 
-A principle guides every skill. A skill handles one job. A flow combines skills and decides when to stop. The [factory](../GLOSSARY.md) uses flows to work on issues. It keeps responsibility for tracker updates, GitHub writes, and independent review. The maintainer approves every merge.
+A principle guides every skill. A skill handles one job. A flow combines skills and decides when to stop. [Autopilot](../GLOSSARY.md) uses flows to work on issues. It keeps responsibility for tracker updates, GitHub writes, and independent review. The maintainer approves every merge.
 
-The first trial would group skills under **Everyday development** and factory flows under **Automation** in the catalog. Both would stay in `skills/` so [setup](../skills/setup/SKILL.md) can still find them. Existing repos would keep their chosen skills. A new default could go into the [sample repo record](../skills/setup/flight-deck.yaml) once it earns its place in everyday use.
+The [README](../README.md) groups everyday skills separately from **Autopilot**. Both stay in `skills/` so [setup](../skills/setup/SKILL.md) can still find them. Existing repos keep their chosen skills. A new default could go into the [sample repo record](../skills/setup/flight-deck.yaml) once it earns its place in everyday use.

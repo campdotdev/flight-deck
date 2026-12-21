@@ -59,7 +59,7 @@ The [`useCursor` effect](https://github.com/campdotdev/shaders/blob/8c0dd8a28a9a
 
 The change earns its place if the sequence can run without React, the existing hook tests still pass unchanged, and callers keep the same public types. If the helper exposes every internal flag to the hook, the split has moved the problem.
 
-An interactive review could stop here with no writes. The [existing improve flow](../../skills/improve/SKILL.md) has different instructions. It can select a bounded change and file a suggestion in Linear. The suggestion label alone never authorizes build. Sharing the analysis would let the maintainer choose between a discussion and a factory run.
+An interactive review could stop here with no writes. The [existing improve flow](../../skills/improve/SKILL.md) has different instructions. It can select a bounded change and file a suggestion in Linear. The suggestion label alone never authorizes build. Sharing the analysis would let the maintainer choose between a discussion and an Autopilot run.
 
 ## How to tell whether the trial helped
 

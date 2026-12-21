@@ -12,7 +12,7 @@ Imagine returning to Flight Deck just after the first draft of these examples, b
 
 > **Developer**  Where are we with this project?
 >
-> **Agent**  Flight Deck already has the factory flows for taking an issue through review. On this branch we've added three ways to work through ideas before there's an issue. You can talk through a concern, try alternatives, or refine a plan.
+> **Agent**  Autopilot already takes an issue through review. On this branch we've added three ways to work through ideas before there's an issue. You can talk through a concern, try alternatives, or refine a plan.
 >
 > Catch-up is still a draft. I'd try it in a fresh session with that exact question. If it needs you to remember the feature name, we've missed the point.
 

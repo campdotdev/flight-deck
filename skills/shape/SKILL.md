@@ -39,4 +39,4 @@ Invite a correction in the developer's own words. When they change something, re
 
 At a natural close, offer once to write a fuller spec or file issues if useful. They can choose either, both, or neither. Confirmation of the light spec alone authorizes no writes. A request to expand it can stay in chat.
 
-For a requested save or issue, follow [project preferences](../setup/configuration.md) and the repo's instructions. Keep unresolved items open. Report what you saved and where. Leave implementation, factory labels, and automation alone unless separately requested.
+For a requested save or issue, follow [project preferences](../setup/configuration.md) and the repo's instructions. Keep unresolved items open. Report what you saved and where. Leave implementation, Autopilot labels, and automation alone unless separately requested.

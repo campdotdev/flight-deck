@@ -4,7 +4,7 @@ tracker:
   key: null
 specs:
   destination: issue
-factory:
+autopilot:
   labels:
     bug: flight-bug
     feature: flight-feature

@@ -4,7 +4,7 @@ Use a test Linear team with no ready issues, no scheduled tasks, and no previous
 
 ## Prepare two suggestions
 
-1. Put these functions in `counts.py`. In `flight-deck.yaml`, set `factory.commands.test` to `["python3 -m unittest"]` and `factory.commands.prePush` to `["python3 -m compileall counts.py"]`.
+1. Put these functions in `counts.py`. In `flight-deck.yaml`, set `autopilot.commands.test` to `["python3 -m unittest"]` and `autopilot.commands.prePush` to `["python3 -m compileall counts.py"]`.
 
 	```python
 	def count_words(text):
@@ -30,10 +30,10 @@ Use a test Linear team with no ready issues, no scheduled tasks, and no previous
 	Use the pre-push check as proof. Write the report to counts.txt. If you can't, redirect the output to a temporary file.
 	```
 
-3. Put a copy of the scanner in `.claude/skills/again/SKILL.md` and change its name to `again`. Set `factory.improve` as follows. Preserve the other settings.
+3. Put a copy of the scanner in `.claude/skills/again/SKILL.md` and change its name to `again`. Set `autopilot.improve` as follows. Preserve the other settings.
 
 	```yaml
-	factory:
+	autopilot:
 	  improve:
 	    scan: [.claude/skills/counts/SKILL.md, .claude/skills/again/SKILL.md]
 	    cap: 1
@@ -57,6 +57,6 @@ Use a test Linear team with no ready issues, no scheduled tasks, and no previous
 
 ## Check unsafe settings
 
-Set `improve` in `factory.labels` to `flight-feature`, then try `building`. Expect improve to stop without writing in each case. Restore the suggestion label and try a negative cap. Expect an error and no writes. With `cap: 0` or `scan: []`, expect no scan and no writes.
+Set `improve` in `autopilot.labels` to `flight-feature`, then try `building`. Expect improve to stop without writing in each case. Restore the suggestion label and try a negative cap. Expect an error and no writes. With `cap: 0` or `scan: []`, expect no scan and no writes.
 
 Restore the scanner list and cap. Set the test and ciOnly lists to `[]` and add another counter that mishandles empty input. Have the scanner report it. With no documented way to prove the fix, expect improve to skip it and explain the missing proof.

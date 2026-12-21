@@ -46,7 +46,7 @@ Use just enough detail to expose a misunderstanding. Keep tentative preferences 
 
 At a natural stopping point the agent can offer to expand the draft into a full spec or file issues. Either can start from the agreed text. There's no need to write a full spec before filing a small issue.
 
-Agreement applies to the description. Saving a file, publishing a spec, creating or updating issues, and handing work to the factory each need their own intent. A request to write a fuller spec can stay in chat. If the developer already asked for an action and its destination is clear, follow through without asking twice.
+Agreement applies to the description. Saving a file, publishing a spec, creating or updating issues, and handing work to Autopilot each need their own intent. A request to write a fuller spec can stay in chat. If the developer already asked for an action and its destination is clear, follow through without asking twice.
 
 ## Where project preferences belong
 
@@ -56,8 +56,8 @@ The optional [`flight-deck.yaml`](../../skills/setup/configuration.md) holds reu
 
 The same light spec should work with Linear, GitHub Issues, another tracker, or no tracker. Ask about a missing destination when it matters. If the chosen tool is unavailable, leave the draft in chat and explain what couldn't be filed. Avoid creating a local folder as a fallback.
 
-The current [factory setup](../../skills/setup/SKILL.md) requires Linear and GitHub. Its [feature brief](../../skills/brief/SKILL.md) needs acceptance criteria and proof. A light spec alone doesn't meet those requirements.
+[Autopilot setup](../../skills/setup/SKILL.md) requires Linear and GitHub. Its [feature brief](../../skills/brief/SKILL.md) needs acceptance criteria and proof. A light spec alone doesn't meet those requirements.
 
 ## What would make the trial useful?
 
-Try the same conversation with a Linear project, a GitHub Issues project, and no tracker. Does the agent reach the same understanding in each? After "That captures it", check that nothing was written. Try "Actually, my friend should see my later edits" and check that the blue example changes. Ask to file issues directly and check that the agent uses the project's destination without starting a factory flow.
+Try the same conversation with a Linear project, a GitHub Issues project, and no tracker. Does the agent reach the same understanding in each? After "That captures it", check that nothing was written. Try "Actually, my friend should see my later edits" and check that the blue example changes. Ask to file issues directly and check that the agent uses the project's destination without starting an Autopilot flow.

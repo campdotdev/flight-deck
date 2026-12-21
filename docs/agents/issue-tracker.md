@@ -99,4 +99,4 @@ Every anchor must match the current content exactly once, and one failing operat
 
 ## Scope note
 
-Wayfinder decision tickets live in the **Flight Deck wayfinding** project, apart from any work the factory builds. Close them as they resolve. A decision ticket left open after its answer landed is the same failure as a stale status section in a spec.
+Wayfinder decision tickets live in the **Flight Deck wayfinding** project, apart from any work Autopilot builds. Close them as they resolve. A decision ticket left open after its answer landed is the same failure as a stale status section in a spec.

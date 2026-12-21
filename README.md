@@ -1,8 +1,8 @@
 # Flight Deck
 
-Flight Deck includes five skills for everyday development and four factory flows that take work from Linear to a pull request you review and merge.
+Flight Deck is a toolkit for building software with an agent. Use its everyday skills to explore ideas, shape features, and pick up where you left off. Its optional automation, **Autopilot**, takes labelled Linear issues to pull requests you review and merge.
 
-You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. The factory flows still require an explicit command.
+You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. You can run Autopilot flows by hand or schedule them. Each flow requires an explicit command.
 
 ## Talk through an idea
 
@@ -48,11 +48,11 @@ The agent checks the current workspace, summarizes what has landed and what's st
 
 ## Keep an outcome
 
-All five skills work without factory setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
+All five skills work without Autopilot setup, Linear, or GitHub. The outcome stays in the conversation by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
 
-[Project settings](skills/setup/configuration.md) live in one file, `flight-deck.yaml` at the repo root. It names the tracker and where full specs belong. The optional `factory` section configures automation.
+[Project settings](skills/setup/configuration.md) live in one file, `flight-deck.yaml` at the repo root. It names the tracker and where full specs belong. The optional `autopilot` section configures automation.
 
-## Factory flows
+## Autopilot
 
 - `/flight-deck:improve` scans the repo and files suggestions in Linear. You decide which ones build can take.
 - `/flight-deck:build` builds an issue and opens a draft pull request under your own GitHub login. For a bug labelled `flight-bug`, it reproduces the bug with a failing test before it fixes it. For a feature labelled `flight-feature`, it works from the acceptance criteria in your brief and proves each one the way the brief names. Write the brief as the issue's description, in the format of [`skills/brief/SKILL.md`](skills/brief/SKILL.md).
@@ -70,7 +70,7 @@ claude plugin install flight-deck@flight-deck
 
 After you pull new commits, run `claude plugin marketplace update flight-deck`, then `claude plugin update flight-deck@flight-deck`. To try a branch for one session without installing it, start Claude Code with `claude --plugin-dir ~/path/to/flight-deck`.
 
-The factory flows need the Linear MCP server and a `gh` that is logged in as you.
+Autopilot flows need the Linear MCP server and a `gh` that is logged in as you.
 
 ## Set up a repo
 
@@ -87,20 +87,22 @@ specs:
 
 See [configuration](skills/setup/configuration.md) for GitHub Issues and repo-local specs. You can skip setup and keep working in chat.
 
-### Set up the factory
+### Set up Autopilot
 
-Run `/flight-deck:setup factory` to configure automation. Confirm the Linear team and choose labels, commands, and skills. Setup checks which CI jobs can approve, queue, or merge a factory pull request. It reports gaps and asks before creating labels or editing YAML. It leaves GitHub and scheduled tasks alone.
+Run `/flight-deck:setup autopilot` to configure automation. Confirm the Linear team and choose labels, commands, and skills. Setup checks which CI jobs can approve, queue, or merge an Autopilot pull request. It reports gaps and asks before creating labels or editing YAML. It leaves GitHub and scheduled tasks alone.
 
-**Upgrading from TOML.** Existing factory flows need the new YAML before they can run with this version. Use `/flight-deck:setup factory` to migrate `flight-deck.toml` and the settings formerly in `AGENTS.md`. Review the proposed settings, including any custom labels, commands, and empty skill slots. Setup leaves the old files intact. Once all sessions use YAML, you can remove the obsolete record and any duplicated Flight Deck settings. Keep general contributor rules.
+**Upgrading from earlier YAML.** If your file has a `factory` section, run `/flight-deck:setup autopilot` to rename it to `autopilot`. Review the proposed change before applying it.
+
+**Upgrading from TOML.** Use `/flight-deck:setup autopilot` to migrate `flight-deck.toml` and the settings formerly in `AGENTS.md`. Review the proposed settings, including any custom labels, commands, and empty skill slots. Setup leaves the old files intact. Once all sessions use YAML, you can remove the obsolete record and any duplicated Flight Deck settings. Keep general contributor rules.
 
 Commit `flight-deck.yaml` as your repo requires. Once it reaches the default branch, [run a flow by hand](#run-a-flow-by-hand).
 
-### Set up the factory by hand
+### Set up Autopilot by hand
 
 1. In the repo's Linear team, create `flight-bug` and `flight-feature` or choose two existing entry labels. Create a separate, ungrouped `flight-improve` label for suggestions. Add a single-select group named `flight-status` with `building`, `checking`, `review`, `watching`, and `needs-you`.
-2. Use the [sample record](skills/setup/flight-deck.yaml) to fill in `flight-deck.yaml` at the repo root. Set `tracker.team` and `tracker.key` to the Linear team and its key. Preserve existing preferences. Set the three names under `factory.labels`. For example, `feature: ready-for-agent` makes that label the feature entry point.
-3. Set the lists under `factory.commands`. Include every required pre-push check. Keep a list empty only when that step doesn't apply. Set `factory.worktrees` to the worktree parent folder.
-4. Commit the YAML. Before you schedule a flow, [check what CI can do on a factory branch](docs/schedule-build-and-check.md#confirm-ci-cant-merge-a-factory-pull-request).
+2. Use the [sample record](skills/setup/flight-deck.yaml) to fill in `flight-deck.yaml` at the repo root. Set `tracker.team` and `tracker.key` to the Linear team and its key. Preserve existing preferences. Set the three names under `autopilot.labels`. For example, `feature: ready-for-agent` makes that label the feature entry point.
+3. Set the lists under `autopilot.commands`. Include every required pre-push check. Keep a list empty only when that step doesn't apply. Set `autopilot.worktrees` to the worktree parent folder.
+4. Commit the YAML. Before you schedule a flow, [check what CI can do on an Autopilot branch](docs/schedule-build-and-check.md#confirm-ci-cant-merge-an-autopilot-pull-request).
 
 ### Choose skills for the repo record
 
@@ -113,10 +115,10 @@ Each slot lists skills in the order the flow follows them. For a bare name, Flig
 
 ## Scan the repo and triage suggestions
 
-Choose scanners you have installed. For example, set `factory.improve` as shown here and keep the other factory settings.
+Choose scanners you have installed. For example, set `autopilot.improve` as shown here and keep the other Autopilot settings.
 
 ```yaml
-factory:
+autopilot:
   improve:
     scan: [fallow, improve-codebase-architecture]
     cap: 3

@@ -34,7 +34,7 @@ As a [check](../../skills/check/SKILL.md) review skill, council could only retur
 
 ## Three ways to watch a pull request
 
-The maintainer's [standalone `watch-pr`](sources.md) waits for reviews in one session. [tstack's `babysit-pr`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/babysit-pr/SKILL.md) also monitors CI. The [factory's `watch` flow](../../skills/watch/SKILL.md) can pick up work across sessions.
+The maintainer's [standalone `watch-pr`](sources.md) waits for reviews in one session. [tstack's `babysit-pr`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/babysit-pr/SKILL.md) also monitors CI. [Autopilot's `watch` flow](../../skills/watch/SKILL.md) can pick up work across sessions.
 
 | Approach | When it acts | What happens after a fix |
 | --- | --- | --- |
@@ -57,8 +57,8 @@ The last column gives our assessment of each skill at this revision.
 | [`takeover`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/takeover/SKILL.md) | Reconstructs intent, checks inherited work, and preserves contributor credit. | The handoff may be stale. The current code and the maintainer's corrections matter. |
 | [`council`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/council/SKILL.md) | Collects independent reviews across providers and revisits disputed findings after fixes. | A single demonstrated failure can change the decision. |
 | [`sol-loop`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/sol-loop/SKILL.md) | Uses one reviewer, limits rounds, and tracks open findings across revisions. | A round limit gives a stopping point when reviewers disagree. |
-| [`file-pr`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/file-pr/SKILL.md) | Checks for an existing pull request and opens a ready one with a short explanation and proof. | A problem-first description fits. The factory opens a draft until check passes. |
+| [`file-pr`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/file-pr/SKILL.md) | Checks for an existing pull request and opens a ready one with a short explanation and proof. | A problem-first description fits. Autopilot opens a draft until check passes. |
 | [`leaving-pr-comments`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/leaving-pr-comments/SKILL.md) | Attributes agent replies, cites evidence, and confirms publication before resolving a thread. | A successful reply and a successful resolution are separate facts. |
 | [`babysit-pr`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/babysit-pr/SKILL.md) | Watches CI and reviews, verifies findings, and checks whether the base changed. | A quiet wake needs no status message. A new push needs fresh evidence. |
-| [`full-stop`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/full-stop/SKILL.md) | Prepares a pull request for a person to merge and disables automatic merging. | The stopping point fits the factory. Queue changes and branch rewrites exceed its current authority. |
-| [`full-send`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/full-send/SKILL.md) | Takes an explicitly delegated change through verification, review, and merge. | The factory reserves the merge decision for the maintainer. |
+| [`full-stop`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/full-stop/SKILL.md) | Prepares a pull request for a person to merge and disables automatic merging. | The stopping point fits Autopilot. Queue changes and branch rewrites exceed its current authority. |
+| [`full-send`](https://github.com/t3dotgg/tstack/blob/b4260d887cf22bd26617cdf86847138577d46414/skills/full-send/SKILL.md) | Takes an explicitly delegated change through verification, review, and merge. | Autopilot reserves the merge decision for the maintainer. |

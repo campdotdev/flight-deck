@@ -24,7 +24,7 @@ You run in a fresh session so that you judge the work, not build's account of it
 
 ## Read the repo
 
-Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the factory configuration rules](../setup/configuration.md#factory) before doing anything else. Stop without writing if the factory is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `factory.labels` for entry labels, and `factory.commands` for commands. Use `factory.check.review`. References to the repo's test, typecheck, and lint commands include all `prePush` checks.
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the Autopilot configuration rules](../setup/configuration.md#autopilot) before doing anything else. Stop without writing if the `autopilot` section is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `autopilot.labels` for entry labels, and `autopilot.commands` for commands. Use `autopilot.check.review`. References to the repo's test, typecheck, and lint commands include all `prePush` checks.
 
 Follow the repo's contributor rules, including any required approvals. Keep the original configuration throughout the run.
 
@@ -73,7 +73,7 @@ Read the issue whole with `get_issue`, and its comments with `list_comments`. `l
 
 1. Run `git fetch origin`. Confirm that `git rev-parse origin/flight-deck/<issue>` prints the head. When it prints another commit, a push landed between the two reads, so start step 2 again.
 2. Find the base: `git merge-base origin/<baseRefName> <head>`.
-3. Add a detached worktree on the head: `git worktree add --detach <folder> <head>`. Use `flight-check-<issue>` under `factory.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it. When an earlier run left a worktree at that folder, remove it first with `git worktree remove --force <folder>`.
+3. Add a detached worktree on the head: `git worktree add --detach <folder> <head>`. Use `flight-check-<issue>` under `autopilot.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it. When an earlier run left a worktree at that folder, remove it first with `git worktree remove --force <folder>`.
 4. Run the configured `install` commands there.
 
 Run every later command in that worktree. Read the diff with `git diff <base>...<head>`, and the commits with `git log <base>..<head> --oneline`.

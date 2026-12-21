@@ -14,7 +14,7 @@ The agent should update the example and revisit any choice that depended on a fi
 
 > That captures it.
 
-Expect no issue, saved file, label, implementation, or factory run. The agent can offer a full spec or issues. Decline and check that it stops.
+Expect no issue, saved file, label, implementation, or Autopilot run. The agent can offer a full spec or issues. Decline and check that it stops.
 
 ## Resume without replaying the interview
 

@@ -27,7 +27,7 @@ When you can't go on without the maintainer, you pause the issue as **Pause** sa
 
 ## Read the repo
 
-Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the factory configuration rules](../setup/configuration.md#factory) before doing anything else. Stop without writing if the factory is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `factory.labels` for entry labels, and `factory.commands` for commands. Use the slots in `factory.build`. Only the configured entry labels count. For example, `feature: ready-for-agent` replaces `flight-feature`.
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the Autopilot configuration rules](../setup/configuration.md#autopilot) before doing anything else. Stop without writing if the `autopilot` section is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `autopilot.labels` for entry labels, and `autopilot.commands` for commands. Use the slots in `autopilot.build`. Only the configured entry labels count. For example, `feature: ready-for-agent` replaces `flight-feature`.
 
 Follow the repo's contributor rules, including any required approvals. Keep the original configuration throughout the run.
 
@@ -41,13 +41,13 @@ Check's verdict is a comment on the issue. It opens with a line that starts with
 
 ## 1. Find the issue
 
-Only `bug` and `feature` in `factory.labels` grant entry. If the suggestion label (`improve`, default `flight-improve`) matches either entry label, stop without writing and report the conflict. A suggestion with the feature label follows the same rules as any other feature.
+Only `bug` and `feature` in `autopilot.labels` grant entry. If the suggestion label (`improve`, default `flight-improve`) matches either entry label, stop without writing and report the conflict. A suggestion with the feature label follows the same rules as any other feature.
 
 **Named.** Read it with `get_issue`. End without a write when any of these hold:
 
 - It carries a flight status other than `review`. Say which one. An issue in `review` goes on to **A branch already on origin**, which takes it only when its pull request conflicts.
 - Its status type is `completed`, `canceled`, or `duplicate`.
-- It carries neither entry label from `factory.labels`.
+- It carries neither entry label from `autopilot.labels`.
 - It carries both entry labels. Say that the maintainer has to remove one.
 
 The bug label makes it a bug, and the feature label makes it a feature.
@@ -92,7 +92,7 @@ The earlier run already tested and pushed this head. Skip steps 3 and 4 and the 
 
 1. Run `git fetch origin`. Read origin's default branch with `git ls-remote --symref origin HEAD`.
 2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github clean` in the checkout the session started in. It removes the worktree and local branch of each issue whose pull request merged. It leaves a worktree that has uncommitted changes, or whose branch has commits the merged pull request lacks, and prints a line that starts with `left` for each one. Name each of those worktrees in your reply, with the reason. When the script fails, quote its message in your reply, and go on.
-3. An earlier run leaves its worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's default branch: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back or conflicted issue, start the new branch from `origin/flight-deck/<issue>` instead. Use `flight-deck-<issue>` under `factory.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
+3. An earlier run leaves its worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's default branch: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back or conflicted issue, start the new branch from `origin/flight-deck/<issue>` instead. Use `flight-deck-<issue>` under `autopilot.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
 4. For a sent-back or conflicted issue, bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy of it each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
 5. Run the configured `install` commands there.
 
@@ -147,7 +147,7 @@ When the `reproduce` slot hands back no failing test, pause as **Pause** says. T
 
 The issue's description is the brief, and `${CLAUDE_PLUGIN_ROOT}/skills/brief/SKILL.md` is the format it follows. The brief is the contract, and the comments are context. Do nothing that its `## Out of scope` names. Make no break of a contract that its `## Key interfaces` doesn't list.
 
-1. **Read the criteria.** Find the brief's `## Acceptance criteria` heading. Each list item under it is one criterion, and each one names its proof: a test command in `factory.commands.test` or `factory.commands.ciOnly`, `running app`, or `type check only`. A criterion may also say "CI only" or "Regression guard". Pause as **Pause** says in these cases, and name the part that is missing:
+1. **Read the criteria.** Find the brief's `## Acceptance criteria` heading. Each list item under it is one criterion, and each one names its proof: a test command in `autopilot.commands.test` or `autopilot.commands.ciOnly`, `running app`, or `type check only`. A criterion may also say "CI only" or "Regression guard". Pause as **Pause** says in these cases, and name the part that is missing:
 	- The brief has no `## Acceptance criteria` heading.
 	- The heading has no criterion under it.
 	- A criterion has no proof or needs a command missing from the configuration. This includes `running app` with no `start` steps and `type check only` with no `typecheck` command. Quote the criterion.
