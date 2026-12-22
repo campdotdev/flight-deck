@@ -78,7 +78,7 @@ Look in `~/.claude/skills/` and the repo for installed skills. Offer only candid
 | --- | --- |
 | `improve.scan` | Find improvements without writing files. Examples include `fallow` and `improve-codebase-architecture`. |
 | `build.reproduce` | Reproduce a bug before the fix. Flight Deck ships `reproducing-bugs`. |
-| `build.implement` | Build a bug fix or feature, for example with `tdd`. |
+| `build.implement` | Offer the bundled [implement](../implement/SKILL.md) for test-driven changes, cleanup, and verification, or a chosen skill such as `tdd`. Preserve existing choices, including an empty list. |
 | `build.finish` | Follow the repo's steps before a push. |
 | `check.review` | Review the change with skills such as `code-review` or `ponytail-review`. Offer the bundled [council](../council/SKILL.md) for three independent model reviews on each head. Explain the extra calls and check which models the host can use. |
 | `watch.bots` | Read review bot logins, completion marks on the head commit, findings, and severity. Check that a candidate such as `resolve-pr-feedback` covers all four. |
