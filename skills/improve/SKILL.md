@@ -1,6 +1,7 @@
 ---
 name: improve
 description: Scan the repo and file suggestions in Linear for the maintainer to triage. Run it only when the prompt is /flight-deck:improve.
+disable-model-invocation: true
 ---
 
 # /flight-deck:improve

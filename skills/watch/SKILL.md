@@ -2,6 +2,7 @@
 name: watch
 description: Answer the review bots' findings on a pull request that check passed. Fix the findings that hold, decline the ones that don't, and send any fix back through check. Run it only when the prompt is /flight-deck:watch.
 argument-hint: "[issue]"
+disable-model-invocation: true
 ---
 
 # /flight-deck:watch

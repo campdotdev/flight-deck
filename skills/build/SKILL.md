@@ -2,6 +2,7 @@
 name: build
 description: Take one labelled issue from Linear to a draft pull request, a bug it reproduces and fixes or a feature it builds from a brief. Run it only when the prompt is /flight-deck:build.
 argument-hint: "[issue]"
+disable-model-invocation: true
 ---
 
 # /flight-deck:build

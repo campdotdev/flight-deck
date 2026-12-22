@@ -7,6 +7,7 @@ The steps follow Anthropic's [Schedule recurring tasks in Claude Code Desktop](h
 ## Before you start
 
 - Run both flows by hand on real issues until they do what you expect. The README's "Run a flow by hand" section covers it.
+- When you update Flight Deck, repeat [the launch test](#1-the-task-runs-the-flow) for each scheduled flow before relying on its schedule. Desktop can handle a task prompt differently from a command you type.
 - Install Claude Desktop 1.1.5368 or later.
 - Confirm that the repo's CI can't merge an Autopilot pull request or give it an approval that counts, as the next section says.
 - Turn on **Keep computer awake** in **Settings > Desktop app**, or in **Settings > This computer > System**. Desktop runs a task only while the app is open and the Mac is awake, and a closed lid still puts the Mac to sleep. After a sleep, Desktop starts one catch-up run for the latest missed hour in the past seven days.
@@ -88,7 +89,9 @@ All five tests can share one build run. Before it, give one small bug the bug la
 
 Run the build task. The run passes when its session shows build's steps and the bug gains `building` before any other write.
 
-A scheduled task's instructions don't run as a typed slash command. Claude reads `/flight-deck:build` as text and starts the skill with its Skill tool, so build and check leave `disable-model-invocation` unset. A skill that sets it refuses a scheduled run. The Desktop docs don't say whether a scheduled run gets the Linear MCP server, or only the servers in config files. Record it if the run can't reach Linear.
+All four Autopilot flows set `disable-model-invocation: true`. Claude Code [requires an explicit command](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill). Keep the full command alone in the instructions box. Desktop passes it as task text, so check the session history for a successful skill invocation. An [earlier Desktop run](#first-run-record) refused the call. If that happens, keep the task on **Manual** and run the command directly in Claude Code. Leave the flag in place.
+
+If the flow starts but can't reach Linear, record that separately.
 
 Once build has labelled the test issue `checking` and its pull request's CI has finished, note the PR's URL and head commit. Run the check task with **Run now**. If check picks another issue first, let that run finish and run check again. Record a pass when the run posts a verdict on the test issue in Linear that links to the recorded PR and names its head commit.
 

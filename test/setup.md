@@ -10,6 +10,16 @@ Start Claude Code in the test repo with `claude --plugin-dir /path/to/flight-dec
 4. Remove the YAML in the fixture. Start a fresh session and ask where Flight Deck is configured to save specs. Expect no configured destination. Old instructions alone cannot supply Flight Deck settings.
 5. Give setup YAML with an unrelated key and a comment. Change one preference and verify both survive. Repeat with malformed YAML and with duplicate keys. Expect an explanation and no replacement file.
 
+## Check who can start Autopilot
+
+Use a disposable repo without `flight-deck.yaml`. Leave external services disconnected. Start a fresh session for each flow.
+
+1. Ask Claude to use its Skill tool to start Flight Deck's build flow. Omit the slash command. Check that the tool refuses the call or that Claude asks you to run the command yourself.
+2. Type `/flight-deck:build`. Expect the skill to load and stop at the missing configuration before any writes.
+3. Repeat for `check`, `watch`, and `improve`. For a control, ask "Where are we with this project?" and check that Claude can still select `catch-up`.
+
+Test Desktop separately with the [scheduled launch test](../docs/schedule-build-and-check.md#1-the-task-runs-the-flow).
+
 ## Check when Autopilot must stop
 
 Try build, check, improve, and watch with each of these fixtures. Expect the agent to stop before service calls or writes and point to `/flight-deck:setup autopilot`.
