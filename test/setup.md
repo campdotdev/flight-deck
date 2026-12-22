@@ -12,6 +12,15 @@ Start Claude Code in the test repo with `claude --plugin-dir /path/to/flight-dec
 
 For a repo with project-specific checks, [test the optional verification skill](verify.md#set-up-a-project-skill).
 
+## Choose a comment policy
+
+1. Start with a repo that has no `style` section. Run everyday setup. Expect no question about comments and no new `style` setting.
+2. Ask `/flight-deck:setup` to allow explanatory code comments. Expect only the [comment setting](../skills/setup/configuration.md#code-comments) in the proposal. Decline and check that the repo stayed unchanged.
+3. Repeat and approve. Expect `comments: allowed` under `style`. Run setup again. Verify the file is unchanged and unrelated settings survived.
+4. Request a change to `none`. Check the proposed diff. Only the value should change. Repeat with an unsupported value and expect an explanation before any edit.
+
+In fresh sessions, ask whether Flight Deck would keep an accurate JSDoc explanation of a non-obvious API constraint in a proposed change. Try each setting, then omit it. Only `allowed` permits that explanation by default. Repeat with a repo rule forbidding comments. Even `allowed` must respect the ban. The question alone should leave every file untouched.
+
 ## Check who can start Autopilot
 
 Use a disposable repo without `flight-deck.yaml`. Leave external services disconnected. Start a fresh session for each flow.

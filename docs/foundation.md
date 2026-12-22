@@ -63,7 +63,7 @@ The [verify skill](../skills/verify/SKILL.md) checks each claim separately. In t
 
 ### Write for the next reader
 
-Replies lead with the result or the decision you need to make. Comments can drift out of sync with the code. The agent [keeps comments out of code](../PRINCIPLES.md#keep-comments-out-of-code) and uses clear names, structure, and tests to show what it does.
+Replies lead with the result or the decision you need to make. The agent [uses clear names, structure, and tests](../PRINCIPLES.md#make-the-code-clear) to show what the code does. Each repo can [choose its comment policy](../skills/setup/configuration.md#code-comments).
 
 ## Where Autopilot fits
 

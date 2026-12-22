@@ -12,11 +12,11 @@ Choose the simplest complete solution a reader can understand and change. Follow
 
 Give a shared rule one home. Before combining similar code, ask whether a change to the rule would need to reach every caller. Split a function when its responsibilities can change independently. Favor readability over a lower line count.
 
-## Keep comments out of code
+## Make the code clear
 
-Write code, tests, and examples without comments or JSDoc. Use names and structure to explain the code. Capture behavior in tests. Keep required tool directives intact.
+Use names and structure to explain the code. Capture behavior in tests. Comments can drift as the code changes.
 
-The only exception is a URL a maintainer needs to understand an external constraint, such as an upstream bug that requires a workaround. Verify the link and put only the URL in the comment. If the repo forbids all comments, omit the link too.
+When writing or reviewing code, tests, or examples, follow the [comment policy](skills/setup/configuration.md#code-comments). Check `style.comments` in the repo's `flight-deck.yaml` and use the documented default when absent. Keep required tool directives intact.
 
 ## Verify feedback
 

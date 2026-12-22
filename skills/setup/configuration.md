@@ -32,6 +32,25 @@ specs:
 - Everyday work can proceed in chat without configuration. When a destination matters, use an explicit request or the configured default. If settings are missing, invalid, or conflict with a repo rule, resolve the affected choice before writing. Never guess from a Git remote.
 - A destination grants no permission to write. Check for duplicates before filing. Never silently create an issue to hold a spec, replace a description, or switch destinations. If the requested tool is unavailable, explain the limit and keep the draft in chat.
 
+## Code comments
+
+Set `style.comments` in the repo's root `flight-deck.yaml` to choose how Flight Deck writes and reviews code, tests, and examples. To allow explanations in code, use this setting.
+
+```yaml
+style:
+  comments: allowed
+```
+
+| Value | Guidance |
+| --- | --- |
+| `links-only` (default) | Omit comments and JSDoc unless a maintainer needs a link to an external constraint, such as an upstream bug behind a workaround. Verify the link and put only the URL in the comment. |
+| `none` | Omit all comments and JSDoc, including links. |
+| `allowed` | Allow concise comments about non-obvious decisions and useful API documentation. Skip explanations that repeat the code. |
+
+If the file or setting is absent, use `links-only` without asking. Flag an unknown value and use the default until corrected. Follow explicit repo requirements, such as a ban on comments or mandatory public API documentation. Preserve required tool directives. Leave unrelated comments alone.
+
+In Autopilot, use the setting from the checkout where the session started. A change to the policy in a pull request cannot change how that pull request is judged.
+
 ## Project verification
 
 [Verify](../verify/SKILL.md) works with the repo's own guidance and tests. If a local skill explains how to exercise this project, point to it from the root YAML. This example uses the repo's existing skill directory.

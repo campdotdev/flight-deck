@@ -31,11 +31,13 @@ Autopilot flows read only YAML. Warn that old installs may still read TOML. Have
 
 ## 2. Set everyday preferences
 
-If the request is only about verification, skip the questions about the tracker and specs. Otherwise identify the tracker and the team, project, or repo it uses. Ask about missing choices one at a time. Ask where full specs belong, on an issue or in a repo directory, if still unknown. The maintainer can leave a choice open. Keep light specs in chat.
+For a request about specific settings, cover only those settings. Propose a [code comment policy](configuration.md#code-comments) only when requested. Preserve existing choices and leave an omitted setting out of routine setup.
+
+For general setup, identify the tracker and the team, project, or repo it uses. Ask about missing choices one at a time. Ask where full specs belong, on an issue or in a repo directory, if still unknown. The maintainer can leave a choice open. Keep light specs in chat.
 
 Include all chosen destinations in the YAML proposal even when a guide already mentions them. Show inferred values for review without repeating settled questions. If the developer wants no defaults, leave the repo alone.
 
-Check [how the project verifies changes](verification.md). Reuse existing guidance. Only propose a new skill when it adds a useful procedure and the developer wants one.
+For general setup or a verification request, check [how the project verifies changes](verification.md). Reuse existing guidance. Only propose a new skill when it adds a useful procedure and the developer wants one.
 
 For everyday setup, skip step 3. If either automation section exists, preserve it and its tracker and team. Direct changes to those settings to `/flight-deck:setup autopilot` so the agent can verify the team and labels.
 
