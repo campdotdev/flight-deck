@@ -1,6 +1,6 @@
 # Flight Deck
 
-Flight Deck is a toolkit for building software with an agent. Use its everyday skills to explore ideas, shape features, and pick up where you left off. Its optional automation, **Autopilot**, takes labelled Linear issues to pull requests you review and merge.
+Flight Deck is a toolkit for building software with an agent. Use its everyday skills to explore ideas, shape features, verify changes, and pick up where you left off. Its optional automation, **Autopilot**, takes labelled Linear issues to pull requests you review and merge.
 
 You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. You can run Autopilot flows by hand or schedule them. Each flow requires an explicit command.
 
@@ -37,6 +37,16 @@ Use [`/flight-deck:shape`](skills/shape/SKILL.md) to take an idea from the first
 > Let's pick up the shader sharing idea and work out a light spec.
 
 The agent checks the context it can access, follows the latest decisions, and picks up at the next open question. It writes a short spec in chat with the same five sections each time. You can correct it, leave it there, ask for a full spec, or ask the agent to file issues.
+
+## Verify a change
+
+Ask the agent to check an outcome in your own words. To select the skill yourself, use [`/flight-deck:verify`](skills/verify/SKILL.md). The shorter `/verify` can select a different command.
+
+> Can you verify that Eco respects an explicit pixel ratio cap and halves GPU time?
+
+The agent can show you the exact input that breaks the cap, even when the tests pass. To confirm the speedup, it needs GPU measurements from both versions under the same conditions.
+
+Direct checks and independent reviews leave your work untouched. During implementation, the agent fixes confirmed problems within scope and checks again.
 
 ## Get a council review
 
@@ -108,6 +118,8 @@ specs:
 ```
 
 See [configuration](skills/setup/configuration.md) for GitHub Issues and repo-local specs. You can skip setup and keep working in chat.
+
+Verification uses the project's existing scripts and guides. If a check takes several steps, [setup](skills/setup/verification.md) can link an existing local skill or propose one. You review the skill and its [YAML entry](skills/setup/configuration.md#project-verification) before anything changes.
 
 ### Set up Autopilot
 

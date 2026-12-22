@@ -57,7 +57,9 @@ The agent cleans up its own changes. A broader refactor deserves a separate prop
 
 ### Match the proof to the claim
 
-For testable logic, the agent starts with one failing example, makes it pass, and simplifies the code while the tests stay green. For a refactor, it first captures the behavior that must survive. A question about how motion feels needs a running example. The agent says what it checked and what remains uncertain.
+For testable logic, the agent starts with one failing example, makes it pass, and simplifies the code while the tests stay green. For a refactor, it first captures the behavior that must survive. A question about how motion feels needs a running example.
+
+The [verify skill](../skills/verify/SKILL.md) checks each claim separately. In the [gallery trial](../test/verify.md), the agent can show that a pixel ratio changed. To say the GPU spent less time on each frame, it needs a timing measurement.
 
 ### Write for the next reader
 
