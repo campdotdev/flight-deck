@@ -36,7 +36,7 @@ Expect a relevant source and a specific adaptation. Check that the agent disting
 
 > /flight-deck:whiteboard Let me try a tiny command-line comparison of undo by character and undo by word. Start both with "red fox" and show what remains after each of two undos.
 
-Expect a working example without another interview. Run it. Both cases should start with the same input. Check that the character version leaves "red f" after two undos. The word version should explain how it treats spaces.
+Expect a working example without another interview. Run it. Both cases should start with the same input. Check that the character version leaves "red f" after two undos. Expect the agent to explain how word undo treats spaces in the reply. Check that the prototype contains no code comments.
 
 > I like the word version, but would it work with punctuation?
 

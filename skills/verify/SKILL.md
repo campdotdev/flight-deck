@@ -11,7 +11,7 @@ Start with the claim the developer cares about. What would someone do, what shou
 
 - **Direct request.** Investigate, report the evidence, and stop. Leave code, tests, baselines, settings, and external records untouched. A later request to verify earlier work doesn't renew permission to edit.
 - **Independent review.** Check the exact revision yourself. Return reproducible findings and gaps to the lead. Leave fixes and the verdict to the caller.
-- **Implementation or requested fixes.** Decide how to prove the outcome before editing. Fix confirmed problems within scope, rerun the failing example, and repeat affected checks on the final change.
+- **Implementation or requested fixes.** Decide how to prove the outcome before editing. Follow the [shared principles](../../PRINCIPLES.md) when fixing confirmed problems within scope. Rerun the failing example and repeat affected checks on the final change.
 
 Follow the caller's tighter limits throughout. Under Autopilot, use its configured commands, required proof, and reporting rules. Leave CI-only checks to CI. Never start a flow from verification.
 

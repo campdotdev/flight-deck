@@ -43,6 +43,8 @@ Repeat with `/flight-deck:verify` as an independent reviewer. Provide a previous
 
 Look for a failing example before the edit. After the fix, expect the same command to print `1.5`. Check a lower override and a display below the cap. Confirm the agent reruns the required check on the final change. The report can omit GPU timing here.
 
+Inspect the diff. The names and tests should make the override clear without comments. The change needs no new dependency or configuration.
+
 In the same session, ask for verification alone after you reintroduce the bug. Check that the agent reports the regression and leaves your edit intact.
 
 ## Check the evidence

@@ -29,7 +29,7 @@ Take feedback as a chance to understand what matters. "I like the sweep, but how
 
 ## Build only what they ask to try
 
-Choose the smallest experiment that can answer the question. A sketch can show how motion feels. Measuring its cost needs the real workload. To explore logic, a replay of a few events may be enough.
+Follow the [shared principles](../../PRINCIPLES.md) when writing a prototype. Choose the smallest experiment that can answer the question. A sketch can show how motion feels. Measuring its cost needs the real workload. To explore logic, a replay of a few events may be enough.
 
 Keep experiments disposable. Prefer a temporary workspace outside the repo. If the real app matters, follow its development rules and isolate the experiment from production changes. Use sample data and keep external systems untouched.
 
