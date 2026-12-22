@@ -51,7 +51,7 @@ When you're thinking aloud, the agent asks about your experience before offering
 
 ### Make the next change easier to understand
 
-The agent reads the surrounding code, follows the repo's architecture, and gives each decision a clear home. Two callers should share code when they depend on the same rule. Similar lines alone tell us little about whether the callers will change together.
+The agent reads the surrounding code and [keeps the solution simple](../PRINCIPLES.md#keep-the-solution-simple). Two callers should share code when they depend on the same rule. Similar lines alone tell us little about whether the callers will change together.
 
 The agent cleans up its own changes. A broader refactor deserves a separate proposal with evidence, alternatives, and the cost of leaving things alone.
 
@@ -63,7 +63,7 @@ The [verify skill](../skills/verify/SKILL.md) checks each claim separately. In t
 
 ### Write for the next reader
 
-Replies lead with the result or the decision you need to make. Clear names and structure carry the explanation in code. The only proposed exception for explanatory comments is a link to an external constraint. Stricter repo rules take precedence. Required tool directives stay in place.
+Replies lead with the result or the decision you need to make. Comments can drift out of sync with the code. The agent [keeps comments out of code](../PRINCIPLES.md#keep-comments-out-of-code) and uses clear names, structure, and tests to show what it does.
 
 ## Where Autopilot fits
 
