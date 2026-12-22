@@ -76,7 +76,7 @@ Look in `~/.claude/skills/` and the repo for installed skills. Offer only candid
 | `build.reproduce` | Reproduce a bug before the fix. Flight Deck ships `reproducing-bugs`. |
 | `build.implement` | Build a bug fix or feature, for example with `tdd`. |
 | `build.finish` | Follow the repo's steps before a push. |
-| `check.review` | Review the change, for example with `code-review` and `ponytail-review`. |
+| `check.review` | Review the change with skills such as `code-review` or `ponytail-review`. Offer the bundled [council](../council/SKILL.md) for three independent model reviews on each head. Explain the extra calls and check which models the host can use. |
 | `watch.bots` | Read review bot logins, completion marks on the head commit, findings, and severity. Check that a candidate such as `resolve-pr-feedback` covers all four. |
 
 Verify every proposed and existing entry. For a bare name, look for `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` first, then `~/.claude/skills/<name>/SKILL.md`. A path with a slash must point to a `SKILL.md` inside the repo. Report missing files and offer a replacement or an empty list. Never add an unverified skill. With an empty `review` slot, check still proves the work. With an empty `bots` slot, watch stops.

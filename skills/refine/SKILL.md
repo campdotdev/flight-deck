@@ -33,6 +33,8 @@ Look up facts in the project before asking the developer. Say what you could ver
 
 Correct mistakes, including your own. When asked for pushback, make the strongest case against the plan, test your alternative just as hard, and say what would change your view. A plan can hold up. Keep possible failures distinct from ones you've observed.
 
+Before settling a [consequential proposal](../../PRINCIPLES.md#verify-feedback), use [council](../council/SKILL.md) for a design review. Bring back the concrete example or tradeoff that changes the choice.
+
 ## Leave room for uncertainty
 
 Take "I'm leaning toward it" as a preference. If agreement comes with confusion, keep the decision open. Explain the consequence in plain language with an example. Avoid asking for a reflexive yes or making the developer prove they understood. They can leave it open and move on.
@@ -43,4 +45,4 @@ Take "I'm leaning toward it" as a preference. If agreement comes with confusion,
 
 Before wrapping up, check for missed questions that could change the outcome. If they want to stop, stop. When a recap helps, give a concrete example of the agreed behavior and distinguish decisions, tentative preferences, and open questions.
 
-Keep the outcome in the conversation by default. Follow [talk-through's note policy](../talk-through/SKILL.md#save-only-by-invitation). Writing a brief, starting implementation, or requesting an independent review takes a separate request.
+Keep the outcome in the conversation by default. Follow [talk-through's note policy](../talk-through/SKILL.md#save-only-by-invitation). Writing a brief or starting implementation takes a separate request.
