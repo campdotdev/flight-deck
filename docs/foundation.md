@@ -17,7 +17,7 @@ You can also ask ["Where are we with this project?"](research/catch-up.md#when-y
 
 Speak naturally. The agent follows your intent without announcing which skill it picked or asking you to switch. When you ask what else you could try, it offers ideas about the problem you just described. A direct question can get a direct answer without a skill.
 
-Each skill stands alone. Slash commands let you choose one yourself. A developer who already knows what to build can go straight to implementation.
+Each skill stands alone. Slash commands let you choose one yourself. A developer who already knows what to build can go straight to [implementation](../skills/implement/SKILL.md).
 
 The [`shape` flow](../skills/shape/SKILL.md) keeps track of the goal as you move among `talk-through`, `whiteboard`, and [`refine`](research/refine.md). You can pause to try something and come back to the decision that prompted the experiment. Once the direction is clear, the agent writes a [light spec](research/shape.md#check-the-understanding-in-chat) in the conversation so you can correct it. You choose whether to take it further.
 
@@ -53,7 +53,7 @@ When you're thinking aloud, the agent asks about your experience before offering
 
 The agent reads the surrounding code and [keeps the solution simple](../PRINCIPLES.md#keep-the-solution-simple). Two callers should share code when they depend on the same rule. Similar lines alone tell us little about whether the callers will change together.
 
-The agent cleans up its own changes. A broader refactor deserves a separate proposal with evidence, alternatives, and the cost of leaving things alone.
+The agent [simplifies its own changes](../skills/simplify/SKILL.md). It can clean up related code when it can show that existing behavior survives. A broader refactor deserves a separate proposal with evidence, alternatives, and the cost of leaving things alone.
 
 ### Match the proof to the claim
 

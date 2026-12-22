@@ -1,6 +1,6 @@
 # Flight Deck
 
-Flight Deck is a toolkit for building software with an agent. Use its everyday skills to explore ideas, shape features, verify changes, and pick up where you left off. Its optional automation, **Autopilot**, takes labelled Linear issues to pull requests you review and merge.
+Flight Deck is a toolkit for building software with an agent. Use its everyday skills to explore ideas, shape features, implement and verify changes, and pick up where you left off. Its optional automation, **Autopilot**, takes labelled Linear issues to pull requests you review and merge.
 
 You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. You can run Autopilot flows by hand or schedule them. Each flow requires an explicit command.
 
@@ -37,6 +37,16 @@ Use [`/flight-deck:shape`](skills/shape/SKILL.md) to take an idea from the first
 > Let's pick up the shader sharing idea and work out a light spec.
 
 The agent checks the context it can access, follows the latest decisions, and picks up at the next open question. It writes a short spec in chat with the same five sections each time. You can correct it, leave it there, ask for a full spec, or ask the agent to file issues.
+
+## Implement a change
+
+Describe what you want built or use [`/flight-deck:implement`](skills/implement/SKILL.md). You can start with a clear example.
+
+> Add Eco and Balanced presets. If I supply a pixel ratio cap, it should override the preset. Keep the default for callers that supply neither.
+
+For testable logic, the agent starts with one failing test and works through each behavior in turn. It simplifies the change and verifies the result. It follows your repo's version control rules and leaves changes uncommitted by default.
+
+Use [`/flight-deck:simplify`](skills/simplify/SKILL.md) on its own to clean up existing work. The shorter `/simplify` can select a different command. The agent checks that the same examples still work after the edits. Asking for an opinion alone leaves your code untouched.
 
 ## Verify a change
 
@@ -145,9 +155,11 @@ Commit `flight-deck.yaml` as your repo requires. Once it reaches the default bra
 Each slot lists skills in the order the flow follows them. For a bare name, Flight Deck looks in the plugin's `skills/` folder first, then in `~/.claude/skills/`. A path such as `.claude/skills/repro/SKILL.md` starts at the repo root.
 
 - Improve follows `scan`. With an empty or missing slot, it ends before it reads Linear.
-- Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. For example, if you have `tdd` installed, set `implement: [tdd]`.
+- Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. To opt into the bundled skill, set `implement: [implement]` under `autopilot.build`. An existing `implement: [tdd]` keeps using your installed `tdd`.
 - Check follows `review`. With `review: []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review: [code-review, ponytail-review]`.
 - Watch needs at least one skill in `bots`. Each skill names the review bots' GitHub logins, how to tell when each has finished with the head commit, where to find its findings, and how to rank them. Watch ignores other authors. The `resolve-pr-feedback` skill in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) covers Copilot, Codex, Greptile, and React Doctor.
+
+If a slot already names a personal skill called `implement` or `simplify`, the bundled skill takes precedence. To keep using a repo-local skill, use its path.
 
 To use the bundled [council](#get-a-council-review), add `council` to `autopilot.check.review`. Keep any reviewers you already use. For example, this list runs council after `code-review`.
 
