@@ -75,7 +75,7 @@ To stop an issue's work until the maintainer acts. The session comments, sets `n
 _Avoid_: Block (blocking is a relation between issues), escalate
 
 **Repo record**:
-The repo's `flight-deck.yaml` file. It can name the tracker, spec destination, and local verification skill. The optional `autopilot` section holds the labels, commands, worktree location, skill slots, and suggestion cap.
+The repo's `flight-deck.yaml` file. It can name the tracker, spec destination, code comment policy, and local verification skill. The optional `autopilot` section holds the labels, commands, worktree location, skill slots, and suggestion cap.
 _Avoid_: Config, manifest, settings
 
 **Slot**:

@@ -119,6 +119,8 @@ specs:
 
 See [configuration](skills/setup/configuration.md) for GitHub Issues and repo-local specs. You can skip setup and keep working in chat.
 
+By default, Flight Deck adds a code comment only when a maintainer needs a link to an external constraint. Set [`style.comments`](skills/setup/configuration.md#code-comments) to `allowed` for useful explanations or `none` to omit even links.
+
 Verification uses the project's existing scripts and guides. If a check takes several steps, [setup](skills/setup/verification.md) can link an existing local skill or propose one. You review the skill and its [YAML entry](skills/setup/configuration.md#project-verification) before anything changes.
 
 ### Set up Autopilot
