@@ -38,6 +38,18 @@ Use [`/flight-deck:shape`](skills/shape/SKILL.md) to take an idea from the first
 
 The agent checks the context it can access, follows the latest decisions, and picks up at the next open question. It writes a short spec in chat with the same five sections each time. You can correct it, leave it there, ask for a full spec, or ask the agent to file issues.
 
+## Get a council review
+
+Ask for a council when you want independent opinions on a design or a change. You can also call [`/flight-deck:council`](skills/council/SKILL.md) directly.
+
+> Before we remove `maxDPR`, can a council check which apps would break if we offered only three quality presets?
+
+Your agent leads the review. Three models get the same question and evidence independently. The lead checks their claims, looks for gaps, and asks another reviewer to investigate significant disagreements. One reproducible failure can change the recommendation even if two reviewers approve.
+
+Flight Deck can bring in a council for major design decisions, breaking API changes, security boundaries, hard-to-reverse migrations, or repeated failed fixes. Ask for a single opinion to skip it. The host must support independent reviewers and have access to the models you want to use. A missing review stays visible and prevents unanimous approval.
+
+A review alone leaves your work untouched. If you asked the agent to implement or fix the change, it can correct confirmed problems and request a fresh review. It stops after at most three rounds. You'll see the outcome, what mattered, and anything that still needs your judgment.
+
 ## Catch up on a project
 
 Use [`/flight-deck:catch-up`](skills/catch-up/SKILL.md) when you're coming back to work. You can start even if you've forgotten which feature you were working on.
@@ -122,6 +134,16 @@ Each slot lists skills in the order the flow follows them. For a bare name, Flig
 - Build follows `reproduce` for bugs only. The sample uses Flight Deck's `reproducing-bugs`. Both bugs and features use `implement` and `finish`. For example, if you have `tdd` installed, set `implement: [tdd]`.
 - Check follows `review`. With `review: []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review: [code-review, ponytail-review]`.
 - Watch needs at least one skill in `bots`. Each skill names the review bots' GitHub logins, how to tell when each has finished with the head commit, where to find its findings, and how to rank them. Watch ignores other authors. The `resolve-pr-feedback` skill in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) covers Copilot, Codex, Greptile, and React Doctor.
+
+To use the bundled [council](#get-a-council-review), add `council` to `autopilot.check.review`. Keep any reviewers you already use. For example, this list runs council after `code-review`.
+
+```yaml
+autopilot:
+  check:
+    review: [code-review, council]
+```
+
+Check leads one read-only round on the current commit and reports any missing evidence. Check can pass a change without unanimous council approval when it finds no confirmed violation. Build handles fixes.
 
 ## Scan the repo and triage suggestions
 

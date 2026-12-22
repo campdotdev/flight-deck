@@ -35,6 +35,10 @@ The agent corrects a mistake that matters to the work as soon as it spots one, i
 
 You can ask for a closer look even when everything seems sound. The agent [makes the strongest case against the plan](research/challenge.md#when-the-developer-wants-a-second-look) and explains what evidence would change its advice.
 
+### Verify feedback
+
+For consequential changes, [council](../skills/council/SKILL.md) gives three models the same work to review independently. The lead verifies claims, including ones that only one reviewer raised. The [gallery trial](../test/council.md) shows how a single example can overturn two approvals. The design draws on [tstack's council and Lauren Tan's approach to disputed findings](research/tstack.md#a-council-for-contested-decisions).
+
 ### Make routine decisions
 
 The agent looks up facts, recommends a technical approach when it has enough evidence, and handles routine choices within the task. When a technical choice changes what people can do, it explains the consequence and asks what matters to you first. A working example can help you judge a design. Teaching is available on request. A repo can require a demonstration or a pause at a particular step.
