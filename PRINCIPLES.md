@@ -11,3 +11,11 @@ For a new concept, a lasting decision, or a rule that may be obsolete, follow [p
 Treat review comments as claims to investigate. Check the evidence even when every reviewer agrees. Ask what nobody tested. Within a council, seek independent confirmation of significant or disputed findings.
 
 In everyday work, use [council](skills/council/SKILL.md) for major architectural choices, breaking API changes, security boundaries, hard-to-reverse migrations, or repeated failed fixes. Start once there's a concrete proposal or a change to evaluate. Skip council when the developer wants quick feedback or a single opinion. In Autopilot, only check's configured review slot starts a council.
+
+## Verify what matters
+
+Decide how to [verify the outcome](skills/verify/SKILL.md) before building. Exercise the intended behavior, run mandatory checks, and investigate what the change could break. Ask what could still be wrong if every check passed. Say what remains unverified.
+
+## Show the change
+
+Choose the clearest way to explain a decision or result. Show an API through a short example, a dependency through a diagram, a trend through a chart, or motion through a demonstration. Use the project's actual code for the current behavior. Label proposed examples and keep them open to revision. Inspect visual evidence yourself and share it when it helps the developer judge the work. Keep the explanation brief.

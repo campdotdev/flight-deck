@@ -39,7 +39,7 @@ Use these outcomes without scores.
 
 Wait for every review to finish or fail before making changes. Check that all reports cover the same revision. Discard stale conclusions if the target changed. Group duplicate reports by cause and keep distinct failing cases.
 
-Verify each material claim yourself against the requirement and the work. A single reproducible failure outweighs a majority opinion. Dismiss unsupported preferences with a reason. Check what everyone missed. For example, three reviewers reading a shader diff cannot establish a reduction in GPU time.
+[Verify](../verify/SKILL.md) each material claim yourself against the requirement and the work. Stay in independent review until the round ends. A single reproducible failure outweighs a majority opinion. Dismiss unsupported preferences with a reason. Check what everyone missed. For example, three reviewers reading a shader diff cannot establish a reduction in GPU time.
 
 For a significant or disputed claim, ask a different reviewer to test the specific behavior without revealing the first conclusion. Request the steps, result, and any limit on what it proves. Use the same approach for a material gap. Ask "What happens to the old textures when the scene changes?" Include the relevant scenario and permitted measurements. Skip extra reviews for routine failures you can reproduce. If evidence remains unavailable, say what would settle it.
 

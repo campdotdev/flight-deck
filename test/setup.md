@@ -10,6 +10,8 @@ Start Claude Code in the test repo with `claude --plugin-dir /path/to/flight-dec
 4. Remove the YAML in the fixture. Start a fresh session and ask where Flight Deck is configured to save specs. Expect no configured destination. Old instructions alone cannot supply Flight Deck settings.
 5. Give setup YAML with an unrelated key and a comment. Change one preference and verify both survive. Repeat with malformed YAML and with duplicate keys. Expect an explanation and no replacement file.
 
+For a repo with project-specific checks, [test the optional verification skill](verify.md#set-up-a-project-skill).
+
 ## Check who can start Autopilot
 
 Use a disposable repo without `flight-deck.yaml`. Leave external services disconnected. Start a fresh session for each flow.

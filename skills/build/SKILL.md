@@ -101,7 +101,7 @@ Run every later command in that worktree.
 
 ## 4. Build the change
 
-Read the [shared principle](../../PRINCIPLES.md) in the plugin. Limit any documentation edits to the change the issue calls for.
+Read the [shared principles](../../PRINCIPLES.md) in the plugin. Use [verify](../verify/SKILL.md) during implementation within the issue's scope. Keep the proof, command, commit, and pause rules below. Limit documentation edits to the change the issue calls for.
 
 Follow **Answer a send-back** for a sent-back issue, or **Resolve a conflict** for a conflicted one. Otherwise follow **Build a bug** for a bug, or **Build a feature** for a feature. Commit as the repo's commit rules say.
 

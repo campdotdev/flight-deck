@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up or check Flight Deck preferences in flight-deck.yaml. Use /flight-deck:setup autopilot for optional automation. Show proposed edits and Linear labels before writing.
+description: Set up Flight Deck preferences and optional project verification in flight-deck.yaml. Use /flight-deck:setup autopilot for optional automation. Show proposed edits and Linear labels before writing.
 argument-hint: "[autopilot]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Use the developer's repo root. A plain `/flight-deck:setup` configures everyday work. Only an explicit Autopilot request such as `/flight-deck:setup autopilot` adds automation, checks CI, or touches Linear labels. Everyday setup works offline without a Git remote, tracker, or existing files.
 
-Limit writes to approved changes to `flight-deck.yaml` and, for Autopilot setup, approved Linear labels. Never create or edit agent instructions or a legacy file. Leave edits unstaged. Never switch branches, commit, push, change GitHub, start a flow, or create a scheduled task. Inspect commands and skills without running them.
+Limit writes to approved changes to `flight-deck.yaml`, an explicitly chosen local verification skill, and, for Autopilot setup, approved Linear labels. Leave contributor instructions and legacy files alone. Leave edits unstaged. Never switch branches, commit, push, change GitHub, start a flow, or create a scheduled task. Inspect commands and skills without running them.
 
 ## 1. Check the repo
 
@@ -31,9 +31,11 @@ Autopilot flows read only YAML. Warn that old installs may still read TOML. Have
 
 ## 2. Set everyday preferences
 
-Identify the tracker and the team, project, or repo it uses. Ask about missing choices one at a time. Ask where full specs belong, on an issue or in a repo directory, if still unknown. The maintainer can leave a choice open. Keep light specs in chat.
+If the request is only about verification, skip the questions about the tracker and specs. Otherwise identify the tracker and the team, project, or repo it uses. Ask about missing choices one at a time. Ask where full specs belong, on an issue or in a repo directory, if still unknown. The maintainer can leave a choice open. Keep light specs in chat.
 
 Include all chosen destinations in the YAML proposal even when a guide already mentions them. Show inferred values for review without repeating settled questions. If the developer wants no defaults, leave the repo alone.
+
+Check [how the project verifies changes](verification.md). Reuse existing guidance. Only propose a new skill when it adds a useful procedure and the developer wants one.
 
 For everyday setup, skip step 3. If either automation section exists, preserve it and its tracker and team. Direct changes to those settings to `/flight-deck:setup autopilot` so the agent can verify the team and labels.
 
@@ -89,12 +91,12 @@ Check package scripts, project docs, build files, and CI. Fill `autopilot.comman
 
 ## 4. Show the proposal
 
-Show the exact YAML diff or the full new file. For Autopilot setup, include the CI findings, labels to reuse or create, and any entry labels that could make existing issues eligible. If nothing needs changing, report that and stop. Ask which changes the maintainer accepts. A destination or team choice alone approves no writes. Wait for approval of the proposed edits. If they decline, leave the affected settings alone. If partial approval changes the proposal, show the revised edits and confirm them before writing. Never write an incomplete `autopilot` section.
+Show the exact diff for each edit and the full contents of each new file, including any proposed verification skill. For Autopilot setup, include the CI findings, labels to reuse or create, and any entry labels that could make existing issues eligible. If nothing needs changing, report that and stop. Ask which changes the maintainer accepts. A destination or team choice alone approves no writes. Wait for approval of the proposed edits. If they decline, leave the affected settings alone. If partial approval changes the proposal, show the revised edits and confirm them before writing. Never write an incomplete `autopilot` section.
 
 1. Recheck the files and, for Autopilot setup, team labels before applying the approved changes. Skip changes someone already made. If a conflict changes the proposal, show the revised edits and ask again.
 2. In Autopilot setup only, call Linear's `save_issue_label` for each approved missing label. Supply the team's UUID as `teamId` and the label's `name`. Omit `id` to create. For the group, set `isGroup: true` and `groupType: "singleSelect"`. Create children only after confirming the group exists. Pass its ID as `parent` for each child. Leave `parent` unset for new entry and suggestion labels.
-3. Apply only approved edits to the root YAML. Never follow a symlink outside the repo. If any write fails, stop and report what succeeded and what remains.
+3. Apply only approved file edits. Check that every destination resolves inside the repo before writing. Write an approved local skill before adding its path to the root YAML. Never add a reference to a missing or declined file. If any write fails, stop and report what succeeded and what remains.
 
 ## 5. Verify
 
-Read the YAML back. Compare the approved values and check that unrelated settings survived. For Autopilot setup, also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling Autopilot runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).
+Read back the changed files. Compare the approved values and check that unrelated settings survived. Resolve any new verification path and check its skill name and links. For Autopilot setup, also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling Autopilot runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).

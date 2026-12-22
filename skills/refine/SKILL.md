@@ -27,7 +27,7 @@ Look up facts in the project before asking the developer. Say what you could ver
 
 ## Decide when to recommend
 
-- **Technical choices.** Offer a recommendation and a short reason as soon as the evidence supports it. Handle routine choices yourself. Name any assumption that could change the advice.
+- **Technical choices.** Offer a recommendation and a short reason as soon as the evidence supports it. For a consequential choice, [show the change](../../PRINCIPLES.md#show-the-change) with a concrete example, such as how a caller would use the proposed API. Handle routine choices yourself. Name any assumption that could change the advice.
 - **Product and design choices.** Show what someone would experience and ask what matters to the developer before giving your preference. If they already told you or asked for your view, answer directly.
 - **Choices that affect both.** Surface the consequence first. Deleting stored settings after a month could break a link someone saved. Find out how long the link needs to work before recommending a storage policy.
 

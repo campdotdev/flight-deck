@@ -23,7 +23,7 @@ For an existing project, read the [shared principle](../../PRINCIPLES.md). Keep 
 - When alternatives would help, [whiteboard](../whiteboard/SKILL.md). Build a prototype only on request. Bring the result back to the question that prompted it.
 - When a direction emerges, [refine it](../refine/SKILL.md). Check facts yourself. Let the developer describe what matters before recommending a product choice.
 
-For a [consequential proposal](../../PRINCIPLES.md#verify-feedback), use [council](../council/SKILL.md) once before settling the design. Reuse any review from refinement that still applies. Show a short example of the proposed interface or behavior in the light spec when it helps explain the choice.
+For a [consequential proposal](../../PRINCIPLES.md#verify-feedback), use [council](../council/SKILL.md) once before settling the design. Reuse any review from refinement that still applies.
 
 Skip steps that would repeat the conversation. When you can describe the goal, what a person would experience, and where the work stops, write the light spec. If a missing answer would change the central example, ask about it first. If the developer wants a draft now, show the uncertainty in it.
 
@@ -33,7 +33,7 @@ Write a short title and these five headings in order in chat. Keep each section 
 
 1. **Problem**  Who needs what and why?
 2. **Direction**  What should happen, and what led to that choice?
-3. **Example**  Show one concrete case that distinguishes the intended behavior from another plausible reading.
+3. **Example**  Show one concrete case that distinguishes the intended behavior from another plausible reading. When code or a diagram [shows the change](../../PRINCIPLES.md#show-the-change) more clearly, include it here. Distinguish an illustration from an agreed constraint.
 4. **Out of scope**  What did the developer explicitly set aside?
 5. **Open questions**  Which choices remain open, including tentative preferences?
 
