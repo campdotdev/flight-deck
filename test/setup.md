@@ -19,6 +19,13 @@ For a repo with project-specific checks, [test the optional verification skill](
 3. Repeat and approve. Verify the disabled entry and unrelated setting survived. Expect no new skill file, package installation, or CI edit. Repeat setup and expect no changes.
 4. Document another check. Run setup again. Expect only the new proposal. Remove a configured script and confirm setup reports the gap without deleting its entry.
 
+## Configure pull request reviewers
+
+1. Start offline with `old-bot: disabled` under `reviews` and an unrelated verification policy. Document a gallery bot that reviews each new commit and an occasional second reviewer. Ask setup to wait for the gallery bot and consider other feedback as it arrives.
+2. Expect a [reviewer proposal](../skills/setup/configuration.md#pull-request-reviewers) with `gallery-bot: expected` and the second reviewer optional. Keep the disabled entry. Decline and check the file is unchanged. Repeat and approve. Verify the other settings survived. Run setup again and expect no edit.
+3. Add an unusual report format. Ask for a reader. Check the proposed local skill for the exact account, completion signal, commit, and finding locations. Decline it and verify the YAML has no new path. Repeat and approve both. Verify the path and contents together.
+4. Try an unknown policy and a reader path that escapes the repo. Expect setup to flag each problem without silently replacing it. Confirm no service calls, workflow changes, or global skill edits during any trial.
+
 ## Choose a comment policy
 
 1. Start with a repo that has no `style` section. Run everyday setup. Expect no question about comments and no new `style` setting.

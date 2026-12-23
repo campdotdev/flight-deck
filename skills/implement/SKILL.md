@@ -42,6 +42,8 @@ Get an independent [review](../review/SKILL.md) of the tested change when the de
 
 Follow the developer's instructions and the repo's version control rules. By default, leave the work uncommitted. Implementation alone grants no permission to push, publish a pull request, or update an issue.
 
+For everyday work, continue with [prepare-pr](../prepare-pr/SKILL.md) when the task also calls for a pull request. If [watch-pr](../watch-pr/SKILL.md) requested a fix, return the change and evidence to that watch. It owns the push and the next check.
+
 ## When Autopilot calls
 
 Apply the calling flow's rules throughout. [Build](../build/SKILL.md#4-build-the-change) and [watch](../watch/SKILL.md) own scope, commands, proof, commits, and external actions. Preserve a supplied failing test and its commit. Keep build's required proof for each criterion. Follow the flow's pause or hold rules for unresolved choices. Return the work and evidence to the caller. Leave independent review to check's configured review slot.

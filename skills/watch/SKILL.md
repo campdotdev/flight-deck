@@ -60,7 +60,7 @@ Read origin's URL with `git remote get-url origin`. Pass it as `--repo` to every
 1. Run `gh pr view flight-deck/<issue> --repo <url> --json number,url,title,state,isDraft,headRefOid,mergeable`. Keep `headRefOid` as the head. While `mergeable` reads `UNKNOWN`, wait 5 seconds and read it again, up to 6 times.
 2. Read the issue's comments with `list_comments`, and sort them oldest first.
 3. Follow the `bots` slot's skills to tell whether each bot has finished with the head. Read the marks once. Don't wait for them.
-4. Follow the `bots` slot's skills to collect the findings that the bots left on the pull request: the unresolved review threads that a bot started, and each finding that appears only in a bot's summary. Keep each thread's id and every comment in it, including each comment's id and URL.
+4. Follow the `bots` slot's skills to [collect bot findings](../watch-pr/findings.md), including unresolved threads and findings that appear only in a summary. Keep each thread's id and every comment in it, including each comment's id and URL.
 
 Check for **unfinished replies and resolutions** before you skip answered findings. For each open thread, read the latest pause or watch comment that records its status. If the status is pending, check the thread against that record.
 

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Flight Deck preferences and optional project verification in flight-deck.yaml. Use /flight-deck:setup autopilot for optional automation. Show proposed edits and Linear labels before writing.
+description: Set up Flight Deck preferences, verification tools, and pull request reviewers in flight-deck.yaml. Use /flight-deck:setup autopilot for optional automation. Show proposed edits and Linear labels before writing.
 argument-hint: "[autopilot]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Use the developer's repo root. A plain `/flight-deck:setup` configures everyday work. Only an explicit Autopilot request such as `/flight-deck:setup autopilot` adds automation, checks CI, or touches Linear labels. Everyday setup works offline without a Git remote, tracker, or existing files.
 
-Limit writes to approved changes to `flight-deck.yaml`, an explicitly chosen local verification skill, and, for Autopilot setup, approved Linear labels. Leave contributor instructions and legacy files alone. Leave edits unstaged. Never switch branches, commit, push, change GitHub, start a flow, or create a scheduled task. Inspect commands and skills without running them.
+Limit writes to approved changes to `flight-deck.yaml`, explicitly chosen local skills for verification or reading reviews, and, for Autopilot setup, approved Linear labels. Leave contributor instructions and legacy files alone. Leave edits unstaged. Never switch branches, commit, push, change GitHub, start a flow, or create a scheduled task. Inspect commands and skills without running them.
 
 ## 1. Check the repo
 
@@ -38,6 +38,12 @@ For general setup, identify the tracker and the team, project, or repo it uses. 
 Include all chosen destinations in the YAML proposal even when a guide already mentions them. Show inferred values for review without repeating settled questions. If the developer wants no defaults, leave the repo alone.
 
 For general setup or a verification request, [check existing guidance and discover project tools](verification.md). Only propose a new skill when it adds a useful procedure and the developer wants one.
+
+For general setup or a request about [pull request reviewers](configuration.md#pull-request-reviewers), check repo guidance, workflow files, local skills, and any review examples the developer provides. Keep everyday discovery offline. Skip this step when there's no evidence of review bots and no request to configure them.
+
+- Identify each reviewer's account and how to tell it finished on a particular commit. Propose `optional` by default. Recommend `expected` when the developer wants to wait and the reviewer reliably reports on each push. Flag missing evidence and keep existing choices, including `disabled`.
+- For unusual reports, offer a local reader only if needed. Check the [reader path](configuration.md#pull-request-reviewers) before reading it. Reuse an existing skill or, on request, draft one in the repo's skill layout. Describe only identity, completion, and how to read findings. Keep the YAML and any new skill in the same proposal.
+- Explain which reviews would delay handoff. Leave `verification.tools`, `autopilot.watch.bots`, and the review services themselves alone when configuring only reviewers.
 
 For everyday setup, skip step 3. If either automation section exists, preserve it and its tracker and team. Direct changes to those settings to `/flight-deck:setup autopilot` so the agent can verify the team and labels.
 
@@ -95,7 +101,7 @@ Check package scripts, project docs, build files, and CI. Fill `autopilot.comman
 
 ## 4. Show the proposal
 
-Show the exact diff for each edit and the full contents of each new file, including any proposed verification skill. For Autopilot setup, include the CI findings, labels to reuse or create, and any entry labels that could make existing issues eligible. If nothing needs changing, report that and stop. Ask which changes the maintainer accepts. A destination or team choice alone approves no writes. Wait for approval of the proposed edits. If they decline, leave the affected settings alone. If partial approval changes the proposal, show the revised edits and confirm them before writing. Never write an incomplete `autopilot` section.
+Show the exact diff for each edit and the full contents of each new file, including any proposed local skill. For Autopilot setup, include the CI findings, labels to reuse or create, and any entry labels that could make existing issues eligible. If nothing needs changing, report that and stop. Ask which changes the maintainer accepts. A destination or team choice alone approves no writes. Wait for approval of the proposed edits. If they decline, leave the affected settings alone. If partial approval changes the proposal, show the revised edits and confirm them before writing. Never write an incomplete `autopilot` section.
 
 1. Recheck the files and, for Autopilot setup, team labels before applying the approved changes. Skip changes someone already made. If a conflict changes the proposal, show the revised edits and ask again.
 2. In Autopilot setup only, call Linear's `save_issue_label` for each approved missing label. Supply the team's UUID as `teamId` and the label's `name`. Omit `id` to create. For the group, set `isGroup: true` and `groupType: "singleSelect"`. Create children only after confirming the group exists. Pass its ID as `parent` for each child. Leave `parent` unset for new entry and suggestion labels.
@@ -103,4 +109,4 @@ Show the exact diff for each edit and the full contents of each new file, includ
 
 ## 5. Verify
 
-Read back the changed files. Compare approved values, including tool policies, and check that unrelated settings survived. Resolve any new verification path and check its skill name and links. For Autopilot setup, also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling Autopilot runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).
+Read back the changed files. Compare approved values, including tool and reviewer policies, and check that unrelated settings survived. Resolve each new local skill path and check its name and links. For Autopilot setup, also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling Autopilot runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).
