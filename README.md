@@ -12,6 +12,14 @@ Use [`/flight-deck:talk-through`](skills/talk-through/SKILL.md) when something f
 
 The agent helps you put the concern into words. It can check a hunch against the code if you ask. You can stop there without making a decision.
 
+## Get a shorter answer
+
+Say "huh?" or use [`/flight-deck:huh`](skills/huh/SKILL.md) to shorten the last answer. A long PR update might become two sentences.
+
+> The local tests passed. One reviewer still needs to check the fix.
+
+For a document, [`technical-writing`](skills/technical-writing/SKILL.md) checks the structure, examples, and facts. It uses [`unslop`](skills/unslop/SKILL.md) to cut filler and keep your voice. You can ask for that edit on its own.
+
 ## Whiteboard an idea
 
 Use [`/flight-deck:whiteboard`](skills/whiteboard/SKILL.md) when you want to explore different ways to solve a problem.

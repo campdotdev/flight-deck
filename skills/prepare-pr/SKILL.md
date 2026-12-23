@@ -29,7 +29,7 @@ After fixes, repeat affected checks. Get a fresh independent review of the final
 
 ## Write the pull request
 
-For a new PR, write the title and body from the actual diff. Explain why the change matters, what someone can do now, and any known limits. Follow the repo's template and issue-linking rules. Include the most useful evidence where the repo expects it. Keep secrets, local paths, and unverified claims out.
+For a new PR, use [technical-writing](../technical-writing/SKILL.md) to draft the title and body from the actual diff. Follow the repo's template and issue-linking rules. Include the most useful evidence where the repo expects it. Keep secrets, local paths, and unverified claims out.
 
 ## Publish and follow through
 

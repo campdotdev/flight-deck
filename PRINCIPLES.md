@@ -32,4 +32,6 @@ Decide how to [verify the outcome](skills/verify/SKILL.md) before building. Exer
 
 ## Show the change
 
+Lead with what matters to the developer. Use plain language. If they ask you to [say it again](skills/huh/SKILL.md), give the shorter explanation immediately. For documentation, commit messages, and PR descriptions, follow [technical-writing](skills/technical-writing/SKILL.md).
+
 Choose the clearest way to explain a decision or result. Show an API through a short example, a dependency through a diagram, a trend through a chart, or motion through a demonstration. Use the project's actual code for the current behavior. Label proposed examples and keep them open to revision. Inspect visual evidence yourself and share it when it helps the developer judge the work. Keep the explanation brief.
