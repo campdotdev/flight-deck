@@ -13,6 +13,8 @@ Confirm the repo, source branch, target branch, and intended changes. Inspect th
 
 Record the remote source commit or confirm the branch is new. Tie checks and review to the exact source and target commit IDs. After a fix, use the new pair for every remaining step.
 
+Use the target commit's [verification settings and local skill](../setup/configuration.md#project-verification) for every check, fix, and review. Pass that commit to reviewers. If you can't read the target, stop before publishing.
+
 - **Prepare or preview.** [Write the title and body](#write-the-pull-request) in chat and name remaining checks. Stop without committing, publishing, or watching.
 - **Open a PR.** Publish the requested work. Default to ready for review unless the developer or repo calls for a draft.
 - **Mark ready.** Work on the named draft at its current remote head. Leave unrelated local changes and unpublished commits out of it.
@@ -41,7 +43,7 @@ Use the host's authorized PR tools. If a write has an uncertain result, check th
 2. **Open or reuse.** Look again for a matching PR. Immediately before opening one or reusing a match, read both remote branches. Confirm the source and target repos, branches, and commit IDs match the checked pair. If no PR exists, open one with the prepared title, body, and requested draft status.
 3. **Mark ready.** Only on request, confirm the same PR is still open and a draft. Apply the same remote checks just before promotion.
 
-Stop on an unexpected source change, a different target branch, or unknown state. If the intended target branch advanced, reassess the diff against its new commit. Repeat affected checks and any required review, then recheck both branches before proceeding.
+Stop on an unexpected source change, a different target branch, or unknown state. If the intended target branch advanced, reload its rules and reassess the diff against its new commit. Repeat affected checks and any required review, then recheck both branches before proceeding.
 
 Read back the PR's URL, open state, draft flag, source and target branches, and both commit IDs. Share the link promptly. If either revision differs, the PR closed, or the state is unclear, report the mismatch and stop before another write or a watch.
 

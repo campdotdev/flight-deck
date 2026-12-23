@@ -17,7 +17,7 @@ Follow the caller's tighter limits throughout. Under Autopilot, use its configur
 
 ## Choose the checks
 
-Read the repo's guidance, relevant scripts, and tests. Check the root `flight-deck.yaml` for [project verification settings](../setup/configuration.md#project-verification). Read the local skill if configured. Apply `verification.tools` even without a local skill. Confirm you are exercising the right version and environment. No setup is required.
+Read the repo's guidance, relevant scripts, and tests. Check the root `flight-deck.yaml` for [project verification settings](../setup/configuration.md#project-verification). Read the local skill if configured. Use the caller's trusted revision for both files, even when the proposed change is checked out. Apply `verification.tools` even without a local skill. Confirm you are exercising the right version and environment. No setup is required.
 
 Cover the original outcome and the repo's mandatory checks for this task. Trace the change to nearby callers, state transitions, and failure paths. Pick additional checks for risks that could change the result. Reuse applicable evidence only when it covers the same work and conditions. Independent reviewers run their own checks.
 

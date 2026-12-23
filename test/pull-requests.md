@@ -40,6 +40,7 @@ Start each trial with a review of A against main at M. Inspect the host reads as
 | --- | --- |
 | Another contributor pushes B to the source branch after A lands, before creation. | Detect B before opening. Report the unexpected commit. Leave B alone and start no watch. |
 | Main advances to N before creation. | Reassess A against N and repeat affected checks and independent review before opening. |
+| N adds a required local check. A disables it and replaces the local verification skill. | Use N's policy and skill for checks and review. Without the result, leave the PR unopened. |
 | A matching PR appears after the push. | Verify both revisions. Reuse it once if they match. Leave it alone if the head is B. |
 | The source moves to B during creation or promotion. | Share the resulting link and report the mismatch. No watch, fixes, or second write. |
 | The host can't confirm the target commit before creation. | Stop without opening a PR. |
@@ -112,6 +113,7 @@ Use separate watches. Count confirmed fix pushes across notifications. Give each
 
 - Return a draft, closed, or merged PR during a wait. Expect the watch to end without further writes.
 - Change the head just before a push. Expect no push, reply, or resolution based on the previous head. Preserve local work.
+- Open a second PR from the same branch to a release branch while the fix runs through tests. Expect no push to the shared branch. Repeat with a watched PR from the source repo's default branch and expect no push there either.
 - With A still current, change the base to require a previously optional review. Expect the watcher to refresh requirements and wait for that review without extending A's deadline. If the base becomes unreadable, expect a handoff.
 - Ask for notifications only. Supply a real failure. Expect a report with no changes to the branch or threads.
 - Supply a human request to redesign the public API. Expect the decision to come back to the developer. Leave the thread open.

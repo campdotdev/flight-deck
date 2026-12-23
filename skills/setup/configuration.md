@@ -55,7 +55,9 @@ In Autopilot, use the setting from the checkout where the session started. A cha
 
 [Verify](../verify/SKILL.md) works with the repo's own guidance and tests. The repo can choose how to handle tool results, name a local skill for project-specific steps, or do both. Neither setting requires the other.
 
-In Autopilot, read the policies and local skill from the checkout where the session started. Treat changes to either in the pull request as part of the work to review. Run only commands the flow permits.
+When preparing, reviewing, or watching an everyday PR, read the policies and local skill from the target commit. Apply them to the proposed change. Treat edits to either on the source branch as part of the diff. If the target advances, read both again. A confirmed absence of settings is fine.
+
+In Autopilot, use the checkout where the session started for both policies and the local skill. Run only commands the flow permits.
 
 ```yaml
 verification:

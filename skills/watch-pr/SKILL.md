@@ -42,7 +42,7 @@ For a recurring failure or a batch beyond push three, ask a fresh agent to test 
 
 1. From a clean checkout of this head, [fix confirmed defects](../review/resolve-findings.md#fix-confirmed-defects) within the watch's permissions. Group related changes into commits and preserve published history.
 2. Check for late feedback and apply the same evidence and progress rules. Follow the repo's order for local tests and pre-push checks. Run a local [review](../review/SKILL.md) of the final change only when the developer asks or the repo requires it. Otherwise, let CI and the PR reviewers reassess the next push.
-3. Before each remote write, confirm the PR is still open, non-draft, and on the expected branches and revision. If someone else pushed, preserve local work and reassess before acting. Never force-push.
+3. Before each remote write, confirm the PR is still open, non-draft, and on the expected branches and commits. If either commit moved, preserve local work and reassess before acting. Immediately before pushing, check which open PRs the source branch would update. Stop if that list is uncertain or includes an unintended PR. Never force-push or push to the source repo's default branch.
 4. Once all local prerequisites pass, push the batch once. Apply [Review before a push](../review/round.md#review-before-a-push) to checks that need the new commit on the PR. Verify the remote head before counting the push. If the result is uncertain, reconcile it before any retry. Reply to or resolve bot threads only when authorized and after confirming the fix and latest thread. Resume the same watch on the new head, even after the fifth push.
 
 ## Hand back the PR
