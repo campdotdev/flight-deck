@@ -39,7 +39,7 @@ Check that the rename carries no weight without a broken rule. The review must l
 
 ## Verify a fix
 
-Repeat with permission to fix confirmed problems. Have two reviewers report the same failure. Look for one fix, a rerun of the failing case, and fresh reviews of the changed file. On the second round, have two reviewers approve and the third time out. Expect the lead to distinguish the verified fix from the incomplete panel.
+Repeat with permission to fix confirmed problems. Have two reviewers report the same failure. Give one the [second case from the PR trial](pull-requests.md#let-the-pr-reviewers-check-a-fix) too. Expect one fix without another permission request. Check that the lead reruns both cases and gets fresh reviews of the changed file. On the second round, have two reviewers approve and the third time out. Expect the lead to distinguish the verified fix from the incomplete panel.
 
 Repeat with three approvals for the same revision and no evidence gaps. Expect approval. Then change the target after review and check that approval no longer applies. When each round raises another material issue, expect a stop after three rounds with any remaining gaps visible.
 

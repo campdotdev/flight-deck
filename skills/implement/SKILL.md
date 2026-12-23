@@ -38,11 +38,13 @@ If an automated test is impractical, use a repeatable check that can expose the 
 
 Read the whole change, including new files. Check that it solves the original problem and fits the surrounding design. [Simplify](../simplify/SKILL.md) the work, update affected [project knowledge](../project-knowledge/SKILL.md) within scope, and [verify](../verify/SKILL.md) the final result. Reuse checks that still apply.
 
+If a review or PR watch asked you to [fix confirmed defects](../review/resolve-findings.md#fix-confirmed-defects), return the tested change and evidence to the lead. Leave further reviews, commits, and publication to the caller. Skip the rest of this section.
+
 Get an independent [review](../review/SKILL.md) of the tested change when the developer asks, the repo requires it, or the work is consequential. A design review covers only the proposal. Recheck any fixes. Report the result briefly and keep open decisions and missing proof visible.
 
 Follow the developer's instructions and the repo's version control rules. By default, leave the work uncommitted. Implementation alone grants no permission to push, publish a pull request, or update an issue.
 
-For everyday work, continue with [prepare-pr](../prepare-pr/SKILL.md) when the task also calls for a pull request. If [watch-pr](../watch-pr/SKILL.md) requested a fix, return the change and evidence to that watch. It owns the push and the next check.
+For everyday work, continue with [prepare-pr](../prepare-pr/SKILL.md) when the task also calls for a pull request.
 
 ## When Autopilot calls
 

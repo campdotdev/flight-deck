@@ -21,7 +21,11 @@ Reuse a matching PR. Preserve its description and draft status unless asked to c
 
 For a new push, follow the repo's commit, changeset, and pre-push rules. Group only the requested changes into coherent commits. Preserve others' work. Never push an unrelated commit, rewrite published history, or push to the default branch.
 
-[Verify](../verify/SKILL.md) the exact change. Get an independent [review](../review/SKILL.md) before opening a non-draft PR or marking a draft ready. Reuse applicable checks and reviews of the same revision. Honor required checks for drafts too. If a prerequisite fails or remains unverified, stop before the action it blocks and explain why. Leave CI-only checks to the PR.
+When asked to open a new non-draft PR, handle routine fixes to the requested work unless the developer sets a tighter limit. Pass that permission to verification and review. A request to publish a draft or mark an existing draft ready gives no permission to edit the code.
+
+[Verify](../verify/SKILL.md) the exact change. Get an independent [review](../review/SKILL.md) before opening a non-draft PR or marking a draft ready. Reuse applicable checks and reviews of the same revision. Honor required checks for drafts too.
+
+After fixes, repeat affected checks. Get a fresh independent review of the final revision within the [same review task](../review/round.md#close-the-round). If a prerequisite fails or remains unverified, stop before the action it blocks and explain why. Leave CI-only checks to the PR.
 
 ## Write the pull request
 

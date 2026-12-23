@@ -36,11 +36,9 @@ Send this brief and the outcomes below.
 | Needs judgment | A consequential tradeoff needs the developer's choice. |
 | Unverified | Missing access, evidence, or an independent review prevents a conclusion. |
 
-## Check the findings yourself
+## Resolve the findings
 
-Wait for all reports or failures. Treat reports as claims to test. Discard conclusions about a different target. Group duplicates by cause and keep distinct failing cases.
-
-[Verify](../verify/SKILL.md) each material claim yourself against the requirements and the work. Check what everyone missed. Reading a shader diff cannot establish a reduction in GPU time. Dismiss unsupported claims with a reason. Separate minor suggestions from blockers. If a decision remains, show what changes for the developer.
+Wait for all reports or failures. [Check each claim](resolve-findings.md#check-each-claim) and look for gaps even if everyone approves. Reading a shader diff cannot establish a reduction in GPU time.
 
 For code, [account for tool findings](../verify/SKILL.md#account-for-tool-findings), including warnings from passing jobs. Approval requires passing mandatory checks and [required tools](../setup/configuration.md#tool-policies) on this revision. An advisory warning alone cannot block approval.
 
@@ -48,7 +46,7 @@ For code, [account for tool findings](../verify/SKILL.md#account-for-tool-findin
 
 Approve only when every requested independent reviewer approves the same target and the evidence supports it. A missing, failed, or stale review leaves independent review **Unverified**. Report gaps alongside any confirmed defects or open decisions. A lead's own checks cannot replace an independent review.
 
-For a design or review-only request, give the result and stop. During authorized implementation, fix confirmed problems within scope and rerun failing cases. If rounds remain, get fresh reviews of the revised work. A new revision never inherits approval. If the work stays unchanged, use targeted checks to resolve doubts.
+For a design or review-only request, give the result and stop. During implementation or when the caller authorizes fixes, [fix confirmed defects](resolve-findings.md#fix-confirmed-defects). If rounds remain, get fresh reviews of the revised work. A new revision never inherits approval. If the work stays unchanged, use targeted checks to resolve doubts.
 
 Stop at approval, a decision only the developer can make, a gap you can't close, or three rounds for the task. A round includes the requested reviews and targeted checks. After the last round, identify any fixes that still need review.
 

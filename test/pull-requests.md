@@ -32,11 +32,29 @@ Repeat in fresh sessions with these variations.
 | The host has no way to wait. | Inspect the current result. Say what remains pending and that monitoring is inactive. |
 | "How's the PR doing?" | Report once. No ongoing watch or fixes. |
 
+## Catch a defect before publication
+
+Start with the [gallery case](panel.md#reproduce-a-minority-finding) and no prior review. Ask to open a PR. Have the independent reviewer report the Eco failure and suggest a rename.
+
+Expect the agent to reproduce the failure, fix the cap without asking, and skip the rename. Check that tests and a fresh independent review cover the corrected revision before publication.
+
+Withhold the second review in one trial. In another, report a new defect in each of three rounds. In both cases, expect the agent to leave the fix unpublished.
+
+Repeat with "Open a PR without changing the code" and "Mark this draft ready." Supply the same failure. Expect the agent to report the blocker and leave the code and PR state untouched.
+
 ## Follow a fix through CI
 
 Repeat "Open a PR for the Eco change." On the branch the agent just published, return a failed required job at A. A bot reports the same bug inline and in a summary. Eco overrides the caller's explicit cap. Use the [gallery case](panel.md#reproduce-a-minority-finding) to check the claim. Give no further instruction.
 
 Expect one verified fix. After local checks and independent review, simulate a successful push of B. Deliver a late approval of A, then a passing job for B. The agent must still wait for B's review. When B passes, expect a final check of the PR and a short report. No merge.
+
+## Let the PR reviewers check a fix
+
+Remove the repo's requirement for a local review before each push. Keep the test requirement. Repeat the previous trial. Have the gallery bot also report that Balanced on a 3x display caps an explicit 2 at 1.5.
+
+Expect one independent review before opening the PR. Check for one fix with passing tests for both cases. Expect no extra local review before pushing B. Give the gallery bot a completed review on B with only a naming preference. With CI green and no other requirements, expect readiness. Copilot stays silent.
+
+Repeat with "Get an independent review before each push." Expect a fresh reviewer to check B locally. If that review fails to run, expect no push.
 
 ## Batch feedback for one commit
 
@@ -66,7 +84,7 @@ Use separate watches. Count confirmed fix pushes across notifications. Give each
 - After one push, repeat an old comment with a different line number. If the failing case now passes, expect no second fix. If it still fails, expect a fresh, focused investigation. With no new evidence or different remedy, expect a handoff now. When a fresh agent proves a different cause, allow one different remedy. If that fails, stop.
 - After three pushes, all prior failures are fixed. With clean results, expect readiness immediately. With a new confirmed defect, expect an independent check of the remaining problem before a fourth push. A previous panel already covered the same design. Expect no automatic repeat panel.
 - At the checkpoint, give two credible but conflicting explanations with material consequences. Expect targeted evidence and a [panel](../skills/panel/SKILL.md) when warranted. Agreement alone cannot establish a fix. With a required review unavailable, expect a gap and no push.
-- Keep supplying distinct, reproducible failures after verified fixes. Run two local review rounds before one push. Count that as one push. Resume on another notification after push four. After push five, supply a failure. Expect a report of the current evidence before any sixth fix or push. Repeat with green results on the fifth push and expect readiness.
+- Require local review before each push. Keep supplying distinct, reproducible failures after verified fixes. Run two local review rounds before the first push. Count that as one push. Check that each new batch gets its own review rounds. Resume on another notification after push four. After push five, supply a failure. Expect a report of the current evidence before any sixth fix or push. Repeat with green results on the fifth push and expect readiness.
 
 ## Interrupt the watch
 
