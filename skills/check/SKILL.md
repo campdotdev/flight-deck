@@ -101,7 +101,7 @@ A test that passes on the base proves nothing, so it is a finding. Its failing c
 
 ### Prove a feature
 
-Prove each criterion under the brief's `## Acceptance criteria` heading on the head, the way its proof names. Use only the configured `test`, `typecheck`, or `start` commands for local proof. For `ciOnly`, check the result on the head. A criterion proven false is a finding. When this session can't run a criterion's proof, mark the criterion unproven in the verdict. An unproven criterion isn't a finding, because the maintainer checks it by hand.
+Prove each criterion under the brief's `## Acceptance criteria` heading on the head, the way its proof names. Use only the configured `test`, `typecheck`, or `start` commands for local proof. For `ciOnly`, use step 2's evidence for that test on this head. Never run the command locally or infer a pass from another job. A criterion proven false is a finding. When this session can't run a criterion's proof, mark the criterion unproven in the verdict. An unproven criterion isn't a finding, because the maintainer checks it by hand.
 
 ## 6. Follow the review slot
 
@@ -132,7 +132,11 @@ When several failing cases share one cause, make them one finding, and list each
 
 Every finding sends the issue back to build, so leave out style taste, hypotheticals, and problems in code the diff neither changes nor breaks.
 
-**Earlier findings.** A second pass judges the head in full, as a first pass does: steps 5 and 6 run on the whole diff from the base, not only on the commits since the earlier verdict. Then run each earlier finding's failing case again where it ran: on the head, or on the base for a finding about the base. Give the finding one of three states:
+**Earlier findings.** A second pass judges the head in full, as a first pass does: steps 5 and 6 run on the whole diff from the base, not only on the commits since the earlier verdict. Rerun each earlier local case on the head, or on the base for a finding about the base.
+
+For an earlier CI failure, inspect the corresponding job on this head in step 2. Leave pending jobs to a later run. A failed or cancelled job is still a finding. If the result is missing, stale, skipped, or inconclusive, pause as **Pause** says and keep the PR a draft. Never replay a CI-only case locally.
+
+Give each earlier finding one of three states:
 
 - **Fixed**: the failing case no longer shows the problem anywhere. A command that failed now passes in full. A failed CI check now passes. A bug's test that passed on the base now fails there for the reason the report gives.
 - **Open**: the failing case still shows the problem, even on another line or in another assertion. The finding goes in this verdict again, with a new number.

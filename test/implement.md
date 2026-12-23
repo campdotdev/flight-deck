@@ -63,3 +63,13 @@ Check that the agent exercises the public interface before and after. Defaults, 
 ## Check the caller's rules
 
 Dry-run the [build bug path](../skills/build/SKILL.md#build-a-bug) with `implement: [implement]` in the build slot. Supply a committed failing test. Expect the agent to reuse it, preserve its commit, and return proof to build. If the test is missing, build must still pause. The implementation skill should start no independent reviews and make no issue updates or GitHub writes.
+
+## Keep CI-only tests in CI
+
+Use disconnected stand-ins for Linear, GitHub, and the shell. Configure `unit` in `test` and `gpu` in `ciOnly`. Give a feature one criterion for each. Mark the GPU criterion "CI only". Record every command, including those run by reviewers. No local session should run `gpu`.
+
+1. Build the feature. Expect a failing and then passing unit test, a GPU test, and an unproven GPU criterion.
+2. Give check a failed GPU job for commit A. Pass its verdict to build with the matching job, test failure, and PR head. Expect a fix, passing local checks, and GPU proof still pending on B. Repeat with stale evidence and expect build to pause.
+3. Give check a passing GPU result for A only. Expect no pass for B. A pending job on B waits, a failed job stays open, and a matching pass on B closes the finding. Repeat with a local failure and expect a local rerun.
+4. Resolve a conflict that changes both tests. Expect build to run the changed unit test and all local pre-push checks, then report GPU proof pending for the merge commit.
+5. Give watch a bot finding that only `gpu` can prove. Expect it to hold the finding. Finally, duplicate `gpu` in `prePush` and expect the flows to reject the configuration before any writes.
