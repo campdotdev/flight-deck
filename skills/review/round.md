@@ -34,6 +34,7 @@ Send this brief and the outcomes below.
 | Outcome | When to use it |
 | --- | --- |
 | Approved | The evidence supports the work and no material concerns remain. |
+| Local review complete, CI pending | Only publication can produce the remaining evidence. Apply the [pre-push rules](#review-before-a-push). |
 | Changes requested | A concrete failure, broken rule, or material design problem needs a fix. |
 | Needs judgment | A consequential tradeoff needs the developer's choice. |
 | Unverified | Missing access, evidence, or an independent review prevents a conclusion. |
@@ -43,6 +44,12 @@ Send this brief and the outcomes below.
 Wait for all reports or failures. [Check each claim](resolve-findings.md#check-each-claim) and look for gaps even if everyone approves. Reading a shader diff cannot establish a reduction in GPU time.
 
 For code, [account for tool findings](../verify/SKILL.md#account-for-tool-findings), including warnings from passing jobs. Approval requires passing mandatory checks and [required tools](../setup/configuration.md#tool-policies) on this revision. An advisory warning alone cannot block approval.
+
+## Review before a push
+
+Sometimes a required job runs only when a PR opens or a new commit lands. Report **Local review complete, CI pending** when every available required check passed, no material concerns remain, and the missing results can only come from that publication. Name the pending checks. A failed check, a missing local result, or a job already available on a draft cannot qualify.
+
+The lead may return this outcome to the caller only when every requested reviewer approved or reached this outcome for the same change. The caller can proceed with an authorized push or PR creation if repo rules allow it. Withhold approval and merge readiness until the required results pass on that revision. Reuse the review if the change stays the same.
 
 ## Close the round
 

@@ -19,7 +19,7 @@ Reuse the host's existing watch for this PR. Carry the head, deadline, confirmed
 
 1. Read host and repo requirements. Use the base revision's `flight-deck.yaml` for [reviewer policies](../setup/configuration.md#pull-request-reviewers), verification settings, and local skills. If you can't read the base, report the gap and stop. A confirmed absence of settings is fine.
 2. Inspect [tool findings](../verify/SKILL.md#account-for-tool-findings) even in passing jobs. Read human feedback and [collect bot findings](findings.md). Investigate reports as they arrive. Include optional and unlisted reviewers without waiting. Skip disabled feedback except for mandatory reviews.
-3. Before pushing, wait for required checks, mandatory automated reviews, and expected reviewers to finish on this head. A missing result just after a push proves nothing.
+3. Before pushing, wait for required checks, [required tools](../setup/configuration.md#tool-policies), mandatory automated reviews, and expected reviewers to finish on this head. A missing result just after a push proves nothing.
 
 Allow up to 30 minutes from first observing this head, subject to shorter host or developer limits. Use a host watch that wakes on timeout or a permitted bounded session wait. Confirm the watch is active before claiming it is. If you can't wait or the deadline expires with results pending, report what's missing and stop before pushing or claiming readiness. Say when monitoring stops.
 
@@ -43,10 +43,10 @@ For a recurring failure or a batch beyond push three, ask a fresh agent to test 
 1. From a clean checkout of this head, [fix confirmed defects](../review/resolve-findings.md#fix-confirmed-defects) within the watch's permissions. Group related changes into commits and preserve published history.
 2. Check for late feedback and apply the same evidence and progress rules. Follow the repo's order for local tests and pre-push checks. Run a local [review](../review/SKILL.md) of the final change only when the developer asks or the repo requires it. Otherwise, let CI and the PR reviewers reassess the next push.
 3. Before each remote write, confirm the PR is still open, non-draft, and on the expected branches and revision. If someone else pushed, preserve local work and reassess before acting. Never force-push.
-4. Once all local prerequisites pass, push the batch once. Verify the remote head before counting the push. If the result is uncertain, reconcile it before any retry. Reply to or resolve bot threads only when authorized and after confirming the fix and latest thread. Resume the same watch on the new head, even after the fifth push.
+4. Once all local prerequisites pass, push the batch once. Apply [Review before a push](../review/round.md#review-before-a-push) to checks that need the new commit on the PR. Verify the remote head before counting the push. If the result is uncertain, reconcile it before any retry. Reply to or resolve bot threads only when authorized and after confirming the fix and latest thread. Resume the same watch on the new head, even after the fifth push.
 
 ## Hand back the PR
 
-Recheck the live head, base, mandatory checks, expected reviews, human approvals, unresolved findings, and merge conflicts before reporting readiness. If the PR becomes a draft, closes, or merges, end the watch immediately.
+Recheck the live head, base, mandatory checks, required tool results, expected reviews, human approvals, unresolved findings, and merge conflicts before reporting readiness. If the PR becomes a draft, closes, or merges, end the watch immediately.
 
 Stop when the PR is ready, a decision or permission is needed, or progress stalls. Release the watch. Lead with the link and outcome. Distinguish a pending human approval from readiness to merge. Mention fixes, remaining blockers, and the next decision. Credit a reviewer that caught a confirmed defect missed before the push. Skip routine updates while nothing changes.

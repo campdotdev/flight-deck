@@ -17,4 +17,4 @@ Give each finding a reason and an outcome. Recommend the smallest fix for a conf
 
 For a design or read-only task, return the findings without editing. Otherwise, check the caller's conditions for a fix before changing files. Fix routine, confirmed defects within the authorized scope without asking again.
 
-Use [implement](../implement/SKILL.md) to fix each cause once. Rerun every failing case and [verify](../verify/SKILL.md) the final change, including affected behavior and mandatory checks. Return the evidence and any remaining failures to the caller. Leave CI-only results pending until CI runs on the new revision.
+Use [implement](../implement/SKILL.md) to fix each cause once. Rerun each local failure and [verify](../verify/SKILL.md) the final change, including affected behavior and mandatory checks. Return the evidence and any remaining failures to the caller. Leave CI-only cases pending until CI reruns them on the new revision.

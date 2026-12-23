@@ -27,7 +27,7 @@ When asked to open a new non-draft PR, handle routine fixes to the requested wor
 
 [Verify](../verify/SKILL.md) the exact change. Get an independent [review](../review/SKILL.md) before opening a non-draft PR or marking a draft ready. Reuse applicable checks and reviews of the same revision. Honor required checks for drafts too.
 
-After fixes, repeat affected checks. Get a fresh independent review of the final revision within the [same review task](../review/round.md#close-the-round). If a prerequisite fails or remains unverified, stop before the action it blocks and explain why. Leave CI-only checks to the PR.
+After fixes, repeat affected checks. Get a fresh independent review of the final revision within the [same review task](../review/round.md#close-the-round). Stop before any action with a failed or unverified prerequisite. If only publication can trigger a required check, follow [Review before a push](../review/round.md#review-before-a-push) and pass the pending checks to the watcher. Before marking a draft ready, check the results available on the draft.
 
 ## Write the pull request
 

@@ -44,6 +44,16 @@ Start each trial with a review of A against main at M. Inspect the host reads as
 | The source moves to B during creation or promotion. | Share the resulting link and report the mismatch. No watch, fixes, or second write. |
 | The host can't confirm the target commit before creation. | Stop without opening a PR. |
 
+## Wait for evidence only the PR can produce
+
+Set `verification.tools.gallery: required` on the base. The gallery report runs only on PR creation and subsequent pushes. It can fail even when the host's required job passes.
+
+1. Pass local checks and independent review of A. Expect **Local review complete, CI pending**. Open the PR and watch for the report. Withhold approval and readiness.
+2. Supply a confirmed gallery defect on A and complete all other reviews and checks. Let the agent fix it in B. Pass B's local checks and fresh review. Expect one push, with B's report pending.
+3. Return a passing report for A and green host checks for B. Expect the watch to wait for B's own report and reviews before reporting readiness.
+
+Repeat with a missing local result, a failed pre-push check, an unavailable reviewer, or a repo rule requiring the report before pushing. Each blocks the push. On a draft where the report already runs, leave the draft alone until the required result passes.
+
 ## Catch a defect before publication
 
 Start with the [gallery case](panel.md#reproduce-a-minority-finding) and no prior review. Ask to open a PR. Have the independent reviewer report the Eco failure and suggest a rename.
