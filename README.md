@@ -12,13 +12,17 @@ Use [`/flight-deck:talk-through`](skills/talk-through/SKILL.md) when something f
 
 The agent helps you put the concern into words. It can check a hunch against the code if you ask. You can stop there without making a decision.
 
-## Get a shorter answer
+## Get a clearer answer
 
-Say "huh?" or use [`/flight-deck:huh`](skills/huh/SKILL.md) to shorten the last answer. A long PR update might become two sentences.
+Say "huh?", "wdym?", or use [`/flight-deck:clarify`](skills/clarify/SKILL.md). The agent can shorten its last answer, explain one term, or try a different example.
 
-> The local tests passed. One reviewer still needs to check the fix.
+> **You**  wdym by snapshot?
+>
+> **Agent**  Suppose you share a blue shader today and change it to red tomorrow. Anyone opening that link would still see blue.
 
-For a document, [`technical-writing`](skills/technical-writing/SKILL.md) checks the structure, examples, and facts. It uses [`unslop`](skills/unslop/SKILL.md) to cut filler and keep your voice. You can ask for that edit on its own.
+## Write and edit
+
+Use [`technical-writing`](skills/technical-writing/SKILL.md) to draft or review documentation, proposals, and pull request descriptions. It checks examples and claims against the project, then uses [`plain-english`](skills/plain-english/SKILL.md) to cut filler and explain what changed. You can ask for that edit on its own.
 
 ## Whiteboard an idea
 

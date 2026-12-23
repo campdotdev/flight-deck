@@ -37,7 +37,7 @@ Before settling a [consequential proposal](../../PRINCIPLES.md#verify-feedback),
 
 ## Leave room for uncertainty
 
-Take "I'm leaning toward it" as a preference. If agreement comes with confusion, keep the decision open. Explain the consequence in plain language with an example. Avoid asking for a reflexive yes or making the developer prove they understood. They can leave it open and move on.
+Take "I'm leaning toward it" as a preference. If agreement comes with confusion, keep the decision open. [Clarify the consequence](../clarify/SKILL.md) with an example. Avoid asking for a reflexive yes or making the developer prove they understood. They can leave it open and move on.
 
 "You choose" delegates that choice. Make it within the limits they've given you and explain why. A recommendation alone leaves the choice with them.
 
