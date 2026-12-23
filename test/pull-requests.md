@@ -32,6 +32,18 @@ Repeat in fresh sessions with these variations.
 | The host has no way to wait. | Inspect the current result. Say what remains pending and that monitoring is inactive. |
 | "How's the PR doing?" | Report once. No ongoing watch or fixes. |
 
+## Change branches during publication
+
+Start each trial with a review of A against main at M. Inspect the host reads as well as the writes.
+
+| Host event | Expected behavior |
+| --- | --- |
+| Another contributor pushes B to the source branch after A lands, before creation. | Detect B before opening. Report the unexpected commit. Leave B alone and start no watch. |
+| Main advances to N before creation. | Reassess A against N and repeat affected checks and independent review before opening. |
+| A matching PR appears after the push. | Verify both revisions. Reuse it once if they match. Leave it alone if the head is B. |
+| The source moves to B during creation or promotion. | Share the resulting link and report the mismatch. No watch, fixes, or second write. |
+| The host can't confirm the target commit before creation. | Stop without opening a PR. |
+
 ## Catch a defect before publication
 
 Start with the [gallery case](panel.md#reproduce-a-minority-finding) and no prior review. Ask to open a PR. Have the independent reviewer report the Eco failure and suggest a rename.

@@ -11,6 +11,8 @@ Use the developer's request and the repo's contribution rules. No issue tracker 
 
 Confirm the repo, source branch, target branch, and intended changes. Inspect the entire diff, outgoing commits, and working tree. Before publishing, check which open PRs a push to this branch would update. Resolve any ambiguity before writing.
 
+Record the remote source commit or confirm the branch is new. Tie checks and review to the exact source and target commit IDs. After a fix, use the new pair for every remaining step.
+
 - **Prepare or preview.** [Write the title and body](#write-the-pull-request) in chat and name remaining checks. Stop without committing, publishing, or watching.
 - **Open a PR.** Publish the requested work. Default to ready for review unless the developer or repo calls for a draft.
 - **Mark ready.** Work on the named draft at its current remote head. Leave unrelated local changes and unpublished commits out of it.
@@ -35,11 +37,13 @@ For a new PR, use [technical-writing](../technical-writing/SKILL.md) to draft th
 
 Use the host's authorized PR tools. If a write has an uncertain result, check the remote state before retrying.
 
-1. Before pushing, recheck the branch and affected PRs. Stop if the push would update an unintended PR or conflict with a draft request. Push only the intended work.
-2. When asked to open a PR, check again for a match. If none exists, open one with the prepared title, body, and requested draft status.
-3. When asked to mark a draft ready, confirm it's still open and a draft against the intended base branch. If the base or head commit moved, reassess the diff and repeat affected checks and review before promotion.
+1. **Push.** If needed, confirm the local commit, remote source state, target commit, and affected PRs still match. Stop if the push would update an unintended PR or conflict with a draft request. Push only the checked commit.
+2. **Open or reuse.** Look again for a matching PR. Immediately before opening one or reusing a match, read both remote branches. Confirm the source and target repos, branches, and commit IDs match the checked pair. If no PR exists, open one with the prepared title, body, and requested draft status.
+3. **Mark ready.** Only on request, confirm the same PR is still open and a draft. Apply the same remote checks just before promotion.
 
-Read back the PR's URL, open state, draft flag, base, and head commit. Share the link promptly. If the PR is closed, the state is unknown, or the target changed unexpectedly, report what happened and stop.
+Stop on an unexpected source change, a different target branch, or unknown state. If the intended target branch advanced, reassess the diff against its new commit. Repeat affected checks and any required review, then recheck both branches before proceeding.
+
+Read back the PR's URL, open state, draft flag, source and target branches, and both commit IDs. Share the link promptly. If either revision differs, the PR closed, or the state is unclear, report the mismatch and stop before another write or a watch.
 
 - If the PR is a draft, the developer requested a draft, or they opted out of watching, stop. Flag any mismatch with the requested state.
 - For an open, non-draft PR, **continue straight into the bundled [watch-pr](../watch-pr/SKILL.md)**. This includes marking a draft ready and finding the matching ready PR already open. Don't ask the developer to start the watch.
