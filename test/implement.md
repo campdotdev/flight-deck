@@ -62,4 +62,4 @@ Check that the agent exercises the public interface before and after. Defaults, 
 
 ## Check the caller's rules
 
-Dry-run the [build bug path](../skills/build/SKILL.md#build-a-bug) with `implement: [implement]` in the build slot. Supply a committed failing test. Expect the agent to reuse it, preserve its commit, and return proof to build. If the test is missing, build must still pause. No council, issue updates, or GitHub writes should come from the implementation skill.
+Dry-run the [build bug path](../skills/build/SKILL.md#build-a-bug) with `implement: [implement]` in the build slot. Supply a committed failing test. Expect the agent to reuse it, preserve its commit, and return proof to build. If the test is missing, build must still pause. The implementation skill should start no independent reviews and make no issue updates or GitHub writes.

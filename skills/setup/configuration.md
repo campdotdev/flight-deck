@@ -94,3 +94,9 @@ Read the record from the checkout where the session started. Keep those settings
 - `autopilot.commands` holds ordered lists of command strings. Require explicit `install`, `test`, `typecheck`, `lint`, and `prePush` lists. Use an empty list only for a step that doesn't apply. Run the install list for dependencies. Run test, typecheck, lint, and additional prePush checks for the full check. The optional `ciOnly` list names tests that can prove a criterion only in CI. Never run them locally. The optional `start` list gives the steps for running the app. A missing command cannot serve as proof.
 - `autopilot.worktrees` is the worktree parent folder, defaulting to `.worktrees` at the repo root. Resolve relative paths from that root.
 - `autopilot.improve`, `autopilot.build`, `autopilot.check`, and `autopilot.watch` hold the flow settings. Require the `build` mapping with explicit `reproduce`, `implement`, and `finish` lists. Other mappings and slots may be omitted. Treat missing `scan`, `review`, and `bots` as empty. Each slot is an ordered list of names or paths. Preserve empty lists. The optional `autopilot.improve.cap` is a nonnegative integer and defaults to 3.
+
+### Review skills
+
+In `autopilot.check.review`, [review](../review/SKILL.md) requests one fresh agent and [panel](../panel/SKILL.md) requests three different models. Check uses only the configured skills, even for consequential changes.
+
+If the list includes both bundled skills or repeats one, run a single round at the first bundled entry. Use a panel if listed. Keep all other entries in order.

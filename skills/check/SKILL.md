@@ -107,7 +107,7 @@ Prove each criterion under the brief's `## Acceptance criteria` heading on the h
 
 Follow each skill in the `review` slot on the diff from the base to the head. Where a skill asks for a fixed point or a base, give it the base. Where it asks what to review, give it that diff. Where it asks for the spec or the issue, give it the issue you read in step 3.
 
-When the slot includes [council](../council/SKILL.md), lead one read-only round for this head. Confirm its candidate findings in step 7. Report missing reviewers, unresolved tradeoffs, and gaps in verification separately in the verdict. They count as findings only when the evidence meets step 7. A pass from check never implies unanimous council approval.
+For [review](../review/SKILL.md) or [panel](../panel/SKILL.md), lead one read-only round on this head with the [configured reviewers](../setup/configuration.md#review-skills). Confirm candidate findings in step 7. Report missing reviewers, open decisions, and gaps in verification separately in the verdict. A gap alone cannot send work back to build. A pass from check never implies approval from a missing reviewer.
 
 ## 7. Confirm the findings
 

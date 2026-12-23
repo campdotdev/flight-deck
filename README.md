@@ -58,17 +58,21 @@ The agent can show you the exact input that breaks the cap, even when the tests 
 
 Direct checks and independent reviews leave your work untouched. During implementation, the agent fixes confirmed problems within scope and checks again.
 
-## Get a council review
+## Review a change or design
 
-Ask for a council when you want independent opinions on a design or a change. You can also call [`/flight-deck:council`](skills/council/SKILL.md) directly.
+Ask "Can you review my changes?" or use [`/flight-deck:review`](skills/review/SKILL.md). The shorter `/review` can select a different command.
 
-> Before we remove `maxDPR`, can a council check which apps would break if we offered only three quality presets?
+One fresh agent examines the work without seeing the earlier conversation. Your agent checks the findings and gives you one answer.
 
-Your agent leads the review. Three models get the same question and evidence independently. The lead checks their claims, looks for gaps, and asks another reviewer to investigate significant disagreements. One reproducible failure can change the recommendation even if two reviewers approve.
+> Review the gallery changes. Can callers still override the Eco preset?
 
-Flight Deck can bring in a council for major design decisions, breaking API changes, security boundaries, hard-to-reverse migrations, or repeated failed fixes. Ask for a single opinion to skip it. The host must support independent reviewers and have access to the models you want to use. A missing review stays visible and prevents unanimous approval.
+For a [consequential decision](PRINCIPLES.md#verify-feedback), such as removing a public API, review brings in a panel of three different models. You can ask for one reviewer or call [`/flight-deck:panel`](skills/panel/SKILL.md) directly.
 
-A review alone leaves your work untouched. If you asked the agent to implement or fix the change, it can correct confirmed problems and request a fresh review. It stops after at most three rounds. You'll see the outcome, what mattered, and anything that still needs your judgment.
+> Before we remove `maxDPR`, have a panel check which apps would break if we offered only three quality presets.
+
+Each model reviews the same work independently. One reproducible failure outweighs two approvals. If a reviewer can't run, your agent says which review is missing and withholds approval.
+
+A review alone leaves your work untouched. When you've asked for fixes, the agent can correct confirmed problems and request a fresh review. It stops after at most three rounds.
 
 ## Catch up on a project
 
@@ -159,17 +163,17 @@ Each slot lists skills in the order the flow follows them. For a bare name, Flig
 - Check follows `review`. With `review: []`, check still proves the work, but no review skill reads the code. With both skills installed, you can use `review: [code-review, ponytail-review]`.
 - Watch needs at least one skill in `bots`. Each skill names the review bots' GitHub logins, how to tell when each has finished with the head commit, where to find its findings, and how to rank them. Watch ignores other authors. The `resolve-pr-feedback` skill in [campdotdev/agent-config](https://github.com/campdotdev/agent-config) covers Copilot, Codex, Greptile, and React Doctor.
 
-If a slot already names a personal skill called `implement` or `simplify`, the bundled skill takes precedence. To keep using a repo-local skill, use its path.
+Bundled names such as `implement`, `simplify`, `review`, and `panel` take precedence over personal skills. To keep using a repo-local skill, use its path.
 
-To use the bundled [council](#get-a-council-review), add `council` to `autopilot.check.review`. Keep any reviewers you already use. For example, this list runs council after `code-review`.
+For an [independent review](#review-a-change-or-design), add `review` for one fresh agent or `panel` for three different models. This example runs one independent review after `code-review`.
 
 ```yaml
 autopilot:
   check:
-    review: [code-review, council]
+    review: [code-review, review]
 ```
 
-Check leads one read-only round on the current commit and reports any missing evidence. Check can pass a change without unanimous council approval when it finds no confirmed violation. Build handles fixes.
+Check follows the [configured review skills](skills/setup/configuration.md#review-skills) even for consequential changes. It leads one read-only round per head. A missing reviewer leaves the review incomplete. Check can still pass the change if required checks pass and it finds no confirmed violation. Build handles fixes.
 
 ## Scan the repo and triage suggestions
 

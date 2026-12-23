@@ -80,8 +80,10 @@ Look in `~/.claude/skills/` and the repo for installed skills. Offer only candid
 | `build.reproduce` | Reproduce a bug before the fix. Flight Deck ships `reproducing-bugs`. |
 | `build.implement` | Offer the bundled [implement](../implement/SKILL.md) for test-driven changes, cleanup, and verification, or a chosen skill such as `tdd`. Preserve existing choices, including an empty list. |
 | `build.finish` | Follow the repo's steps before a push. |
-| `check.review` | Review the change with skills such as `code-review` or `ponytail-review`. Offer the bundled [council](../council/SKILL.md) for three independent model reviews on each head. Explain the extra calls and check which models the host can use. |
+| `check.review` | Offer [review](../review/SKILL.md) for one fresh agent or [panel](../panel/SKILL.md) for three different models. Explain the extra calls and check which models the host can use. Keep other choices such as `code-review` or `ponytail-review`. |
 | `watch.bots` | Read review bot logins, completion marks on the head commit, findings, and severity. Check that a candidate such as `resolve-pr-feedback` covers all four. |
+
+If a bundled name would shadow a personal skill, offer the repo path when available.
 
 Verify every proposed and existing entry. For a bare name, look for `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` first, then `~/.claude/skills/<name>/SKILL.md`. A path with a slash must point to a `SKILL.md` inside the repo. Report missing files and offer a replacement or an empty list. Never add an unverified skill. With an empty `review` slot, check still proves the work. With an empty `bots` slot, watch stops.
 

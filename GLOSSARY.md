@@ -40,8 +40,13 @@ Instructions that teach an agent how to do one job, such as exploring an idea or
 A flow chooses which skills to use and when to stop. Shape helps a developer and an agent agree on a feature. Autopilot has four flows. Improve suggests work, and build, check, and watch take an issue through its stages.
 _Avoid_: Workflow, command
 
-**Council**:
-An independent review of a design or implementation by three models. The agent handling the task leads the review and checks the evidence. In Autopilot, check leads the council and owns the verdict.
+**Independent review**
+
+A fresh agent examines a design or implementation without seeing the earlier conversation. The agent handling the task leads the review and verifies the findings.
+
+**Panel**
+
+An independent review by three different models. Each reviews the whole proposal or change. In Autopilot, check leads the panel and owns the verdict.
 
 **Stage**:
 A step an issue passes through on its way to a pull request: build, then check, then watch once the review bots have reviewed it. Each stage is run by its own flow, in a fresh session.

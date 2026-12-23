@@ -20,9 +20,11 @@ When writing or reviewing code, tests, or examples, follow the [comment policy](
 
 ## Verify feedback
 
-Treat review comments as claims to investigate. Check the evidence even when every reviewer agrees. Ask what nobody tested. Within a council, seek independent confirmation of significant or disputed findings.
+Treat review comments as claims to investigate. Check the evidence yourself, even when every reviewer agrees. Ask what nobody tested.
 
-In everyday work, use [council](skills/council/SKILL.md) for major architectural choices, breaking API changes, security boundaries, hard-to-reverse migrations, or repeated failed fixes. Start once there's a concrete proposal or a change to evaluate. Skip council when the developer wants quick feedback or a single opinion. In Autopilot, only check's configured review slot starts a council.
+Use [review](skills/review/SKILL.md) for an independent assessment. One fresh agent reviews everyday changes. For major architectural choices, breaking API changes, security boundaries, hard-to-reverse migrations, or repeated failed fixes, use a [panel](skills/panel/SKILL.md). Wait for a concrete proposal or tested change. Respect requests for quick advice, a single reviewer, or no review.
+
+In Autopilot, only check's configured review slot can call these skills.
 
 ## Verify what matters
 

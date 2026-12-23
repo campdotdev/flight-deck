@@ -13,7 +13,7 @@ Read the repo's instructions and the [shared principles](../../PRINCIPLES.md). C
 
 Identify the outcome, what must keep working, and how to [verify both](../verify/SKILL.md). For a routine edit, get started. For a larger change, briefly explain the approach and proceed. Skip a separate planning document.
 
-Investigate uncertainties yourself. If an unresolved product choice or architectural decision changes the outcome, show the consequence with a small example and [refine that choice](../refine/SKILL.md). Continue independent work. Honor repo checkpoints, including required demonstrations. Use [council](../council/SKILL.md) for [consequential decisions](../../PRINCIPLES.md#verify-feedback).
+Investigate uncertainties yourself. If an unresolved product choice or architectural decision changes the outcome, show the consequence with a small example and [refine that choice](../refine/SKILL.md). Continue independent work. Honor repo checkpoints, including required demonstrations. [Review](../review/SKILL.md) a [consequential decision](../../PRINCIPLES.md#verify-feedback) before building on it.
 
 ## Work through one behavior at a time
 
@@ -38,10 +38,10 @@ If an automated test is impractical, use a repeatable check that can expose the 
 
 Read the whole change, including new files. Check that it solves the original problem and fits the surrounding design. [Simplify](../simplify/SKILL.md) the work, update affected [project knowledge](../project-knowledge/SKILL.md) within scope, and [verify](../verify/SKILL.md) the final result. Reuse checks that still apply.
 
-For consequential work, get a council review of the tested change. Recheck any fixes. Keep unresolved decisions and missing proof visible. Report the result briefly and show evidence when it helps.
+Get an independent [review](../review/SKILL.md) of the tested change when the developer asks, the repo requires it, or the work is consequential. A design review covers only the proposal. Recheck any fixes. Report the result briefly and keep open decisions and missing proof visible.
 
 Follow the developer's instructions and the repo's version control rules. By default, leave the work uncommitted. Implementation alone grants no permission to push, publish a pull request, or update an issue.
 
 ## When Autopilot calls
 
-Apply the calling flow's rules throughout. [Build](../build/SKILL.md#4-build-the-change) and [watch](../watch/SKILL.md) own scope, commands, proof, commits, and external actions. Preserve a supplied failing test and its commit. Keep build's required proof for each criterion. Follow the flow's pause or hold rules for unresolved choices. Return the work and evidence to the caller. Only check's configured review slot can start a council.
+Apply the calling flow's rules throughout. [Build](../build/SKILL.md#4-build-the-change) and [watch](../watch/SKILL.md) own scope, commands, proof, commits, and external actions. Preserve a supplied failing test and its commit. Keep build's required proof for each criterion. Follow the flow's pause or hold rules for unresolved choices. Return the work and evidence to the caller. Leave independent review to check's configured review slot.

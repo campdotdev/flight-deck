@@ -37,7 +37,7 @@ You can ask for a closer look even when everything seems sound. The agent [makes
 
 ### Verify feedback
 
-For consequential changes, [council](../skills/council/SKILL.md) gives three models the same work to review independently. The lead verifies claims, including ones that only one reviewer raised. The [gallery trial](../test/council.md) shows how a single example can overturn two approvals. The design draws on [tstack's council and Lauren Tan's approach to disputed findings](research/tstack.md#a-council-for-contested-decisions).
+[Review](../skills/review/SKILL.md) starts with one fresh agent for everyday changes. For consequential decisions, a [panel](../skills/panel/SKILL.md) gives three different models the same work to review independently. The lead verifies claims, including ones that only one reviewer raised. The [gallery trial](../test/panel.md) shows how a single example can overturn two approvals. The design draws on [tstack's council and Lauren Tan's approach to disputed findings](research/tstack.md#a-council-for-contested-decisions).
 
 ### Make routine decisions
 

@@ -33,7 +33,7 @@ Look up facts in the project before asking the developer. Say what you could ver
 
 Correct mistakes, including your own. When asked for pushback, make the strongest case against the plan, test your alternative just as hard, and say what would change your view. A plan can hold up. Keep possible failures distinct from ones you've observed.
 
-Before settling a [consequential proposal](../../PRINCIPLES.md#verify-feedback), use [council](../council/SKILL.md) for a design review. Bring back the concrete example or tradeoff that changes the choice.
+Before settling a [consequential proposal](../../PRINCIPLES.md#verify-feedback), [review the design](../review/SKILL.md). Bring back the concrete example or tradeoff that changes the choice.
 
 ## Leave room for uncertainty
 
