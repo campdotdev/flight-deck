@@ -80,7 +80,7 @@ To stop an issue's work until the maintainer acts. The session comments, sets `n
 _Avoid_: Block (blocking is a relation between issues), escalate
 
 **Repo record**:
-The repo's `flight-deck.yaml` file. It can name the tracker, spec destination, code comment policy, and local verification skill. The optional `autopilot` section holds the labels, commands, worktree location, skill slots, and suggestion cap.
+The repo's `flight-deck.yaml` file. It can name the tracker, spec destination, code comment policy, verification tools, pull request reviewers, and local skills. The optional `autopilot` section holds the labels, commands, worktree location, skill slots, and suggestion cap.
 _Avoid_: Config, manifest, settings
 
 **Slot**:
@@ -116,9 +116,9 @@ The limit of 2 send-backs for one issue. On the third verdict with findings, che
 _Avoid_: Retry limit
 
 **Review bot**:
-A reviewer outside the repo's own workflows that reviews a pull request only once it is marked ready, such as Copilot code review. The skills in the repo record's `bots` slot name each one and say how to read it.
+An automated reviewer that reports on a pull request. For everyday work, `reviews` identifies which reviews to wait for. Autopilot uses the skills in its `watch.bots` slot to identify each reviewer and read its findings.
 _Avoid_: Bot (alone), AI reviewer
 
 **Round**:
-One watch run that pushes fixes for review bots' findings. Each push goes back through check. After 3 rounds since the maintainer last answered, watch pauses the issue in place of a fourth.
+In a PR watch, one confirmed push of fixes. Everyday [watch-pr](skills/watch-pr/SKILL.md#decide-whether-another-fix-will-help) checks progress after three rounds and allows at most five. Autopilot's `watch` sends each push back through check and pauses the issue before a fourth round since the maintainer last answered.
 _Avoid_: Bot round (the archived design's second verdict), iteration

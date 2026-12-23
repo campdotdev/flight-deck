@@ -74,6 +74,25 @@ Each model reviews the same work independently. One reproducible failure outweig
 
 A review alone leaves your work untouched. When you've asked for fixes, the agent can correct confirmed problems and request a fresh review. It stops after at most three rounds.
 
+## Open a pull request
+
+> Open a PR for the gallery changes.
+
+Before opening a non-draft PR, [`prepare-pr`](skills/prepare-pr/SKILL.md) verifies the change and gets an independent review. The agent fixes confirmed bugs in the requested work without asking again. It gets a fresh review of any fixes. Once the PR opens, you get the link and [`watch-pr`](skills/watch-pr/SKILL.md) starts automatically.
+
+| What you ask | What happens |
+| --- | --- |
+| "Prepare a PR description." | You get a title and body in chat. |
+| "Open a draft PR." | You get the draft link. Monitoring stays off. |
+| "Mark it ready for review." | The agent starts watching once it confirms the draft is ready. |
+| "Open a PR and leave the rest to me." | You get the link and take over. |
+
+On the branch it published, the agent checks CI and PR feedback [the same way it checks panel findings](skills/review/resolve-findings.md). It tests fixes locally and pushes them together. CI and PR reviewers check the new commit. The agent runs another local review before pushing if you or the repo require one. You decide when to merge.
+
+If a failure returns, a fresh agent investigates why. After three fix pushes, the watcher continues only when it can show progress and confirm what's still wrong. It checks the result of the fifth push and stops. It stops sooner if progress stalls, a decision needs you, or expected results haven't arrived within 30 minutes on a commit.
+
+To follow an existing PR, ask the agent to watch it. Say "watch and fix routine failures" to allow changes. If the host can't keep watching, the agent reports what's pending and tells you monitoring stopped. You can [choose which reviews to wait for](#choose-which-reviews-to-wait-for).
+
 ## Catch up on a project
 
 Use [`/flight-deck:catch-up`](skills/catch-up/SKILL.md) when you're coming back to work. You can start even if you've forgotten which feature you were working on.
@@ -94,7 +113,7 @@ Other skills follow the same [principle](PRINCIPLES.md) when they need project c
 
 ## Keep an outcome
 
-The everyday skills work without Autopilot setup, Linear, or GitHub. Conversations stay in chat by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
+Everyday skills work without Autopilot setup. Publishing and watching a PR require access to its host. Conversations stay in chat by default. If something is worth keeping, the agent can offer to save a short note. You choose where it goes, such as a comment on an existing Linear issue or a Markdown file you name. Keeping a prototype is a separate choice.
 
 [Project settings](skills/setup/configuration.md) live in one file, `flight-deck.yaml` at the repo root. It names the tracker and where full specs belong. The optional `autopilot` section configures automation.
 
@@ -136,6 +155,32 @@ See [configuration](skills/setup/configuration.md) for GitHub Issues and repo-lo
 By default, Flight Deck adds a code comment only when a maintainer needs a link to an external constraint. Set [`style.comments`](skills/setup/configuration.md#code-comments) to `allowed` for useful explanations or `none` to omit even links.
 
 Verification uses the project's existing scripts and guides. If a check takes several steps, [setup](skills/setup/verification.md) can link an existing local skill or propose one. You review the skill and its [YAML entry](skills/setup/configuration.md#project-verification) before anything changes.
+
+### Choose which checks must pass
+
+Run `/flight-deck:setup` again after adding a tool. The agent checks your scripts, docs, skills, and CI workflows and proposes [tool policies](skills/setup/configuration.md#tool-policies). You can use them without a local verification skill.
+
+```yaml
+verification:
+  tools:
+    fallow: advisory
+    react-doctor: required
+```
+
+In this example, the agent investigates new Fallow warnings even when CI is green. React Doctor must pass before approval when it applies. Use `disabled` to skip an optional tool. Existing repo requirements still apply. These preferences guide Flight Deck and leave your CI workflows unchanged.
+
+### Choose which reviews to wait for
+
+By default, `watch-pr` follows the repo's requirements and considers other automated feedback as it arrives. Use your own reviewer names in `flight-deck.yaml`. You can also ask `/flight-deck:setup` to configure reviewers.
+
+```yaml
+reviews:
+  copilot: optional
+  gallery-bot: expected
+  old-bot: disabled
+```
+
+Here the watcher waits for the gallery bot on every push. It investigates any Copilot findings already available and ignores voluntary feedback from the old bot. These settings leave required checks and the review services themselves unchanged. For unusual review formats, [link a local skill](skills/setup/configuration.md#pull-request-reviewers) that explains how to read them.
 
 ### Set up Autopilot
 

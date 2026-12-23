@@ -65,8 +65,14 @@ The [verify skill](../skills/verify/SKILL.md) checks each claim separately. In t
 
 Replies lead with the result or the decision you need to make. The agent [uses clear names, structure, and tests](../PRINCIPLES.md#make-the-code-clear) to show what the code does. Each repo can [choose its comment policy](../skills/setup/configuration.md#code-comments).
 
+## Follow a pull request
+
+When you ask the agent to open a pull request, [prepare-pr](../skills/prepare-pr/SKILL.md) follows the repo's checks and publishes the work. A draft gives you time to share work in progress. When the agent opens a non-draft PR or marks a draft ready, [watch-pr](../skills/watch-pr/SKILL.md) follows CI and feedback on each new commit. You decide when to merge.
+
+Local reviewers and PR reviewers can catch the same bug. The lead [checks their findings](../skills/review/resolve-findings.md) the same way. If CI and two reviewers report one broken pixel ratio cap, the lead fixes it once and retests every failing example. A local panel needs three approvals. The watcher follows the project's review requirements.
+
 ## Where Autopilot fits
 
-A principle guides every skill. A skill handles one job. A flow combines skills and decides when to stop. [Autopilot](../GLOSSARY.md) uses flows to work on issues. It keeps responsibility for tracker updates, GitHub writes, and independent review. The maintainer approves every merge.
+A principle guides every skill. A skill handles one job. A flow combines skills and decides when to stop. [Autopilot](../GLOSSARY.md) uses flows to work on issues. For its own PRs, Autopilot handles tracker updates, GitHub writes, and independent review. Its [watch flow](../skills/watch/SKILL.md) handles bot findings after check passes. The maintainer approves every merge.
 
 The [README](../README.md) groups everyday skills separately from **Autopilot**. Both stay in `skills/` so [setup](../skills/setup/SKILL.md) can still find them. Existing repos keep their chosen skills. A new default could go into the [sample repo record](../skills/setup/flight-deck.yaml) once it earns its place in everyday use.
