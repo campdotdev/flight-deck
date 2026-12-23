@@ -2,7 +2,7 @@
 
 Flight Deck is a toolkit for building software with an agent. Use its everyday skills to explore ideas, shape features, implement and verify changes, and pick up where you left off. Its optional automation, **Autopilot**, takes labelled Linear issues to pull requests you review and merge.
 
-You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. You can run Autopilot flows by hand or schedule them. Each flow requires an explicit command.
+You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. Autopilot flows require an explicit command. Before scheduling one, [test whether Claude Desktop can start it](docs/schedule-build-and-check.md#1-the-task-runs-the-flow).
 
 ## Talk through an idea
 
@@ -271,9 +271,11 @@ Watch labels the issue `watching` while it works. When it fixes a finding, it re
 
 After three rounds of fixes since you last answered, watch pauses the issue in place of a fourth. To resume a paused watch, answer in a comment, and replace `needs-you` with `review`. If watch had already returned the pull request to draft, replace `needs-you` with `checking` instead, as the pause comment says.
 
-## Run the flows on a schedule
+## Test a schedule in Claude Desktop
 
-Once the hand runs go the way you expect, Claude Desktop scheduled tasks can run build and check every hour. You can schedule watch separately and run improve as often as you want suggestions. [How to schedule build and check](docs/schedule-build-and-check.md) covers the tasks and first-run tests.
+Desktop has refused to start a flow that requires an explicit command. After trying each flow by hand, use **Run now** to [check that the task actually starts the flow](docs/schedule-build-and-check.md#1-the-task-runs-the-flow). If it fails, leave the task on **Manual** and run the full slash command in Claude Code.
+
+Follow the [scheduling guide](docs/schedule-build-and-check.md) to check CI permissions and test each task before turning on a schedule. Repeat the launch test after updating Flight Deck.
 
 ## Test the GitHub script
 

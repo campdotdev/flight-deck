@@ -2,7 +2,7 @@
 
 Flight Deck is a toolkit for building software with an agent. Its everyday skills help developers explore ideas, shape features, and catch up on work.
 
-Autopilot is optional. Two flows, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer runs the flows by hand or from Claude Desktop scheduled tasks, and approves every merge.
+Autopilot is optional. Two flows, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer approves every merge. Run flows by hand unless the Claude Desktop task passes the [launch test](docs/schedule-build-and-check.md#1-the-task-runs-the-flow).
 
 `/flight-deck:improve` scans the repo and files suggestions for the maintainer to triage. [Test improve](test/improve.md) on a test team.
 
