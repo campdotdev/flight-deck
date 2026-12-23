@@ -11,6 +11,8 @@ Start with the work in view. Ask only if you can't tell what to review.
 - For a design, capture the concrete proposal, constraints, open alternatives, and an example of how someone would use it.
 - For code, identify the base and head or capture the exact local changes, including staged, unstaged, and relevant new files. Include affected callers and behavior that must stay the same.
 
+Check the change against the repo's rules and the original request. Look up requirements by issue ID in the configured tracker. A pull request number alone cannot identify an issue in a separate tracker.
+
 Use the trusted [project settings](../setup/configuration.md#project-verification) throughout the review. For a standalone pull request review, use the base settings and local verification skill even if the head is checked out. Treat proposed edits to either as part of the diff. If you can't establish the applicable rules, report the gap and continue with safe checks.
 
 Within one task, reuse a completed independent review only if it covers the same scope, revision, and requested reviewers. Honor requests for a fresh review.

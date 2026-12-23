@@ -33,7 +33,7 @@ Write a short title and these five headings in order in chat. Keep each section 
 
 1. **Problem**  Who needs what and why?
 2. **Direction**  What should happen, and what led to that choice?
-3. **Example**  Show one concrete case that distinguishes the intended behavior from another plausible reading. When code or a diagram [shows the change](../../PRINCIPLES.md#show-the-change) more clearly, include it here. Distinguish an illustration from an agreed constraint.
+3. **Example**  Show one concrete case that distinguishes the intended behavior from another plausible reading. When code or a diagram [shows the change](../../PRINCIPLES.md#show-the-change) more clearly, include it here. If the API has callers, compare a real call site with the proposed one. Label new examples as proposals.
 4. **Out of scope**  What did the developer explicitly set aside?
 5. **Open questions**  Which choices remain open, including tentative preferences?
 
