@@ -37,7 +37,7 @@ For general setup, identify the tracker and the team, project, or repo it uses. 
 
 Include all chosen destinations in the YAML proposal even when a guide already mentions them. Show inferred values for review without repeating settled questions. If the developer wants no defaults, leave the repo alone.
 
-For general setup or a verification request, check [how the project verifies changes](verification.md). Reuse existing guidance. Only propose a new skill when it adds a useful procedure and the developer wants one.
+For general setup or a verification request, [check existing guidance and discover project tools](verification.md). Only propose a new skill when it adds a useful procedure and the developer wants one.
 
 For everyday setup, skip step 3. If either automation section exists, preserve it and its tracker and team. Direct changes to those settings to `/flight-deck:setup autopilot` so the agent can verify the team and labels.
 
@@ -101,4 +101,4 @@ Show the exact diff for each edit and the full contents of each new file, includ
 
 ## 5. Verify
 
-Read back the changed files. Compare the approved values and check that unrelated settings survived. Resolve any new verification path and check its skill name and links. For Autopilot setup, also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling Autopilot runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).
+Read back the changed files. Compare approved values, including tool policies, and check that unrelated settings survived. Resolve any new verification path and check its skill name and links. For Autopilot setup, also verify the team labels and skill paths. Report what changed, what you checked, and any gaps. Leave the changes for the maintainer to review. Before scheduling Autopilot runs, point to [the first-run checks](../../docs/schedule-build-and-check.md).

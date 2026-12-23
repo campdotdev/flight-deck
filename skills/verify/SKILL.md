@@ -17,7 +17,7 @@ Follow the caller's tighter limits throughout. Under Autopilot, use its configur
 
 ## Choose the checks
 
-Read the repo's guidance, relevant scripts, tests, and any [configured verification skill](../setup/configuration.md#project-verification). Compare the instructions with the checkout. Confirm you are exercising the right version and environment. Without a local skill, use the project directly. No setup is required.
+Read the repo's guidance, relevant scripts, and tests. Check the root `flight-deck.yaml` for [project verification settings](../setup/configuration.md#project-verification). Read the local skill if configured. Apply `verification.tools` even without a local skill. Confirm you are exercising the right version and environment. No setup is required.
 
 Cover the original outcome and the repo's mandatory checks for this task. Trace the change to nearby callers, state transitions, and failure paths. Pick additional checks for risks that could change the result. Reuse applicable evidence only when it covers the same work and conditions. Independent reviewers run their own checks.
 
@@ -39,6 +39,21 @@ When a check is blocked, investigate the cause and try a safe alternative that t
 
 Before finishing, ask what could still be broken if every check passed. Investigate material gaps within scope. When a project procedure drifts, verify the replacement against the current repo and [keep the local skill current](../setup/verification.md#maintain-the-skill) within the task's permissions.
 
+## Account for tool findings
+
+Follow the [tool policies](../setup/configuration.md#tool-policies). For each applicable, enabled tool, run the documented check or inspect the CI report for this revision. Inspect findings even when the job succeeds. A job that only publishes warnings can pass while its report shows a regression.
+
+Use a change report or compare the same check on the base and the current work. Separate existing findings from new or worsened ones. If the comparison is unavailable, say so. Distinguish a tool failure from a product failure. Report missing evidence even for an advisory tool.
+
+Investigate each new or worsened finding against the code. Group duplicates by cause. Give each group a short reason and an outcome.
+
+- **Fix** confirmed problems in scope during implementation and rerun the check. In a read-only review, recommend the fix.
+- **Dismiss** a false positive or deliberate tradeoff with evidence.
+- **Defer** a minor concern outside scope. Explain why it can wait.
+- **Escalate** a consequential decision to the developer. Show what could break.
+
+Never silence a warning or weaken a required check to obtain a pass. Deferring or dismissing a finding cannot turn a failing required result into a pass. Leave edits, issue creation, and approval to the caller's rules.
+
 ## Report the result
 
 Lead with the answer. Follow [Show the change](../../PRINCIPLES.md#show-the-change). Give the observation that supports each material conclusion and enough detail to repeat a failure. Group routine passes. Use separate outcomes when the evidence differs.
@@ -50,6 +65,6 @@ Lead with the answer. Follow [Show the change](../../PRINCIPLES.md#show-the-chan
 | Unverified | Evidence is missing, stale, blocked, or inconclusive. Name the smallest remaining check. |
 | Needs judgment | The result is available to inspect and the developer needs to judge it. Show the example and name the choice. |
 
-Limit gaps to the requested outcome and mandatory checks. Report a failed or skipped mandatory check even if the feature worked. Avoid claiming success for the whole task while a requested outcome lacks proof.
+Limit gaps to the requested outcome, applicable tools, and mandatory checks. Report a failed or skipped mandatory check even if the feature worked. Avoid claiming success for the whole task while a requested outcome lacks proof.
 
 > The animation resumes on the same frame. I couldn't measure GPU time on this machine, so the performance improvement remains unverified.

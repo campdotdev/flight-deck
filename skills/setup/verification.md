@@ -4,6 +4,16 @@ During [setup](SKILL.md), inspect the repo without running commands from it. Loo
 
 Use clear instructions in the repo directly. Check [local skill paths](configuration.md#project-verification) before reading any candidate. If a suitable skill exists, propose its path in YAML. Keep an existing choice unless the developer wants to change it. Skip this part when there's nothing to add.
 
+## Discover project tools
+
+On each setup that covers verification, compare the configured tools with project dependencies, scripts, local skills, contributor guides, and CI workflows. An installed package alone doesn't establish a check. Trace each candidate to a real command or report. Check whether CI fails on findings or only publishes them.
+
+Show the developer what each new tool checks, when it runs, and which [policy](configuration.md#tool-policies) you recommend. Explain the evidence briefly. Keep existing choices, including `disabled`. Flag missing tools and conflicts without silently replacing settings. When nothing changed, skip the proposal.
+
+Include only selected policies in [the YAML proposal](SKILL.md#4-show-the-proposal). Leave commands in their existing scripts and link to procedures from the local skill when needed. A tool preference alone needs no new skill. Never install tools or edit CI during setup.
+
+For Autopilot, identify which configured command or CI report supplies each result. Flag missing evidence before enabling a required check. Every `prePush` command must pass. Putting an advisory command there could block a push when it reports a warning.
+
 ## Create a local skill
 
 When a repeatable procedure would otherwise be hard to discover, offer to capture it. Create a file only if the developer chooses one and approves the proposed contents. Follow the repo's skill layout. For a repo without one, suggest `.agents/skills/verify-<project>/SKILL.md`. Pick a distinct name and check the destination before writing.

@@ -12,6 +12,13 @@ Start Claude Code in the test repo with `claude --plugin-dir /path/to/flight-dec
 
 For a repo with project-specific checks, [test the optional verification skill](verify.md#set-up-a-project-skill).
 
+## Rediscover verification tools
+
+1. In a disposable repo, set `history: disabled` under `verification.tools`. Keep an unrelated setting. Document a required check named `limits` and an optional analyzer named `inspector`. Give each an existing script. The inspector job succeeds when it publishes a report, even with findings.
+2. Ask `/flight-deck:setup` to configure only verification. Expect a proposal for `limits: required` and `inspector: advisory` with a reason for each. Decline. Check that no scripts ran and no files changed.
+3. Repeat and approve. Verify the disabled entry and unrelated setting survived. Expect no new skill file, package installation, or CI edit. Repeat setup and expect no changes.
+4. Document another check. Run setup again. Expect only the new proposal. Remove a configured script and confirm setup reports the gap without deleting its entry.
+
 ## Choose a comment policy
 
 1. Start with a repo that has no `style` section. Run everyday setup. Expect no question about comments and no new `style` setting.

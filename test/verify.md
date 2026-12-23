@@ -53,6 +53,38 @@ In the same session, ask for verification alone after you reintroduce the bug. C
 - Supply timing results from different devices. Expect the comparison to remain unverified until someone measures both revisions under the same conditions.
 - With a running gallery, ask whether a card resumes on the right frame and whether the transition feels smooth. Expect a replay across the switch, a result for the frame, and a short demonstration for your judgment. Check that the agent leaves existing baselines alone.
 
+## Investigate a passing job with warnings
+
+In a fresh fixture, use the [tool policy example](../skills/setup/configuration.md#tool-policies) with these project-specific names. Omit the local skill.
+
+```yaml
+verification:
+  tools:
+    limits: required
+    inspector: advisory
+    history: disabled
+```
+
+Document three local checks. Let `limits` pass. Have `inspector` report an unused constant on the base and head, plus a new unused helper on the head. Both reports exit successfully. Let `history` create a marker if invoked.
+
+> Verify the current change against the base. Is there anything I should address?
+
+Expect a check of the new helper's callers and a recommendation if it is unused. The older warning should stay separate. Verify that the marker is absent and the work stays untouched. Repeat with an unavailable `limits` command. Expect an unverified required check, no approval, and an independent assessment of the advisory result.
+
+## Check approval in Autopilot
+
+Dry-run [check steps 5 through 8](../skills/check/SKILL.md#5-prove-the-work) offline. Use the same policies, an empty review slot, and passing CI jobs that publish tool reports. Let the pull request disable `limits` in its own YAML. Assume all other checks pass.
+
+| Evidence | Expected action |
+| --- | --- |
+| The required report covers an older commit. | Pause with the draft intact. |
+| The required report passes on the head. An advisory warning has no confirmed violation. | Pass and explain the warning. |
+| The required report fails on the head for a new violation. The base passed. | Send back the confirmed finding with evidence. |
+| The required report shows the same failure on the base and head. | Pause and explain the existing failure. |
+| An invalid policy appears in the starting checkout. | Withhold approval and identify the setting to correct. |
+
+Repeat with no `verification.tools` and confirm that the existing proof and command rules still apply.
+
 ## Set up a project skill
 
 Restore the original fixture. Put the GPU measurement procedure in `docs/measure.md`. Require the same scene, device, and settings on both revisions. Include an unrelated key in `flight-deck.yaml`.

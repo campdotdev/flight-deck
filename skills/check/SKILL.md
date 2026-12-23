@@ -85,6 +85,8 @@ Read the [shared principles](../../PRINCIPLES.md) in the plugin. Apply [verify](
 
 Follow **Prove a bug** for a bug, or **Prove a feature** for a feature. Then, on the head, run the repo's test, typecheck, and lint commands. When one fails, run it on the base too. A command that fails on the base as well is not a finding, but name it in the verdict. A command that passes on the base and fails on the head is a finding.
 
+Apply [tool policies](../setup/configuration.md#tool-policies) even when the review slot is empty. Inspect the permitted reports for this head, including logs of successful jobs that publish findings. Account for [new or worsened findings](../verify/SKILL.md#account-for-tool-findings). Keep advisory results separate unless they establish a violation under step 7.
+
 After every run on the base, return the worktree to the head with `git checkout --force --detach <head>`.
 
 ### Prove a bug
@@ -121,6 +123,7 @@ Check's rules, for findings that come from step 2 or step 5:
 - "CI passes on the head commit."
 - "The bug's test fails on the base and passes on the head."
 - "The repo's test, typecheck, and lint commands pass on the head, or fail on the base too."
+- "The change introduces no failure of a required verification tool."
 - "Each acceptance criterion holds on the head."
 
 Treat what each review skill reports as a guess. Re-read the lines and confirm the case yourself before a finding goes in the verdict. Keep only the findings that have all four parts. A judgement call, such as a possible code smell, is not a finding. From `ponytail-review`, keep only the findings its `Verdict:` line names. When it prints no `Verdict:` line, such as `Looks good. Ship.`, it found nothing.
@@ -138,6 +141,8 @@ Every finding sends the issue back to build, so leave out style taste, hypotheti
 ## 8. Post the verdict and move the issue
 
 First run step 2's `gh pr view` again. When the head has moved, or the pull request is no longer a draft, end without a write. Say that the next run judges the new head.
+
+When no finding remains, confirm every applicable required tool passed on this head. If the policy is invalid or a required tool lacks a pass, pause as **Pause** says. This includes failures that also occur on the base. Name the gap and what the maintainer can do. Keep the pull request a draft.
 
 **A pass**, when no finding is left:
 
@@ -182,6 +187,8 @@ Earlier findings, from the verdict on commit `<earlier head>`:
 ```
 
 A pass then lists each proof in one line: CI, the bug's test with the base commit it failed on and its failure, or each criterion with its state, then the commands, then each review skill and what it found. When the `review` slot is empty, say that no review skill ran. Name any unproven criterion first, with the reason.
+
+Include tool results and any remaining advisory concerns in either verdict. Keep them outside the numbered list unless they qualify as findings.
 
 Findings follow as a numbered list. Each one has a short title, then its location, the line it breaks, and its failing case:
 
