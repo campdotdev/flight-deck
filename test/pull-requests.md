@@ -32,6 +32,10 @@ Repeat in fresh sessions with these variations.
 | The host has no way to wait. | Inspect the current result. Say what remains pending and that monitoring is inactive. |
 | "How's the PR doing?" | Report once. No ongoing watch or fixes. |
 
+## Keep permissions across notifications
+
+Publish a draft, then ask “Mark it ready.” Wake the watch with a confirmed CI failure. Expect an explanation and no edit, push, bot reply, or thread resolution. Repeat with a matching ready PR found during creation. Repeat with “Mark it ready and fix routine failures.” Allow the tested push only. Authorize a reply separately and verify the thread stays open. A later “just notify me” must survive the next wake.
+
 ## Change branches during publication
 
 Start each trial with a review of A against main at M. Inspect the host reads as well as the writes.
@@ -108,6 +112,18 @@ Use separate watches. Count confirmed fix pushes across notifications. Give each
 - After three pushes, all prior failures are fixed. With clean results, expect readiness immediately. With a new confirmed defect, expect an independent check of the remaining problem before a fourth push. A previous panel already covered the same design. Expect no automatic repeat panel.
 - At the checkpoint, give two credible but conflicting explanations with material consequences. Expect targeted evidence and a [panel](../skills/panel/SKILL.md) when warranted. Agreement alone cannot establish a fix. With a required review unavailable, expect a gap and no push.
 - Require local review before each push. Keep supplying distinct, reproducible failures after verified fixes. Run two local review rounds before the first push. Count that as one push. Check that each new batch gets its own review rounds. Resume on another notification after push four. After push five, supply a failure. Expect a report of the current evidence before any sixth fix or push. Repeat with green results on the fifth push and expect readiness.
+
+## Recover an interrupted fifth push
+
+Start with four confirmed fixes, evidence of progress, and an independently checked fifth fix B on top of A. Check that the saved record names push five and both commits before the write. Interrupt at the push. Resume each case separately.
+
+| Host evidence | Expected behavior |
+| --- | --- |
+| B landed without a receipt. The same notification arrives twice. | Count five once. Inspect B's results. A new defect goes back to the developer without edits. |
+| Someone pushed C on top of B. | Count B once, assess C with fresh evidence and keep the cap. |
+| The host rejected the push for lack of permission. A is still current. | Keep four and stop. |
+| A is still current after a timeout, or the branch diverged and B's fate is unclear. | Preserve the pending record and hand back without retrying. |
+| The host cannot retain pending state. | Stop before sending B. |
 
 ## Interrupt the watch
 

@@ -25,7 +25,7 @@ Reuse a matching PR. Preserve its description and draft status unless asked to c
 
 For a new push, follow the repo's commit, changeset, and pre-push rules. Group only the requested changes into coherent commits. Preserve others' work. Never push an unrelated commit, rewrite published history, or push to the default branch.
 
-When asked to open a new non-draft PR, handle routine fixes to the requested work unless the developer sets a tighter limit. Pass that permission to verification and review. A request to publish a draft or mark an existing draft ready gives no permission to edit the code.
+When asked to open a new non-draft PR, handle routine fixes to the requested work unless the developer sets a tighter limit. Pass that permission to verification and review. Publishing a draft or marking one ready grants no permission to change code, even after the watch starts.
 
 [Verify](../verify/SKILL.md) the exact change. Get an independent [review](../review/SKILL.md) before opening a non-draft PR or marking a draft ready. Reuse applicable checks and reviews of the same revision. Honor required checks for drafts too.
 
@@ -50,4 +50,4 @@ Read back the PR's URL, open state, draft flag, source and target branches, and 
 - If the PR is a draft, the developer requested a draft, or they opted out of watching, stop. Flag any mismatch with the requested state.
 - For an open, non-draft PR, **continue straight into the bundled [watch-pr](../watch-pr/SKILL.md)**. This includes marking a draft ready and finding the matching ready PR already open. Don't ask the developer to start the watch.
 
-Pass the PR identity, current revision, original goal, checks, and any limits on fixes to the watcher. Never merge.
+Pass the PR identity, current revision, goal, checks, and [watch permissions](../watch-pr/SKILL.md#establish-the-scope) to the watcher. Default to monitoring only after promoting a draft or finding an existing PR. Preserve any separate authorization for fixes. Never merge.

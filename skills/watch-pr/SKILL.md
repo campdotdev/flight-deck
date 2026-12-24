@@ -11,9 +11,13 @@ Follow one PR until the developer can merge it or needs to act. Never merge, ena
 
 Start from the handoff, PR link, or current branch. Confirm the repo, PR number, source and target branches, and current head. Continue only for a confirmed open, non-draft PR. Never take over an Autopilot PR.
 
-When you open a non-draft PR or mark it ready, handle routine failures on the branch you published for this task. Respect the developer's limits and repo rules. On other branches, fix and push only when authorized. A request to watch alone permits monitoring. For "just notify me," report problems without editing, pushing, replying, or resolving threads.
+Use the developer's request and the handoff to establish what you can do. Respect tighter limits from the developer and repo.
 
-Reuse the host's existing watch for this PR. Carry the head, deadline, confirmed fix pushes, and failing cases with their outcomes across notifications. On resume, recover this history before acting. If you can't, report the gap and hand back the PR.
+- **Monitor only.** Watching an existing PR, finding a match, or marking a draft ready grants monitoring only. Investigate and report problems read-only. Stop for permission if a fix is needed.
+- **Fix and push.** Handle routine failures in scope when you opened a new non-draft PR on a branch you published for this task, or the developer separately authorized fixes and pushes. “Just notify me” always limits the watch to monitoring.
+- **Reply or resolve.** Each requires separate authorization. Permission to fix code alone grants neither.
+
+Reuse the same watch across notifications. Preserve permissions, base and head, deadline, confirmed fix count, pending push, and failing cases with outcomes in the host's resumable history. Never commit watch state. On resume, restore that history and [reconcile any pending push](#recover-a-push) before further work. If you can't recover the scope or count, report the gap and hand back the PR.
 
 ## Collect one batch per head
 
@@ -43,7 +47,16 @@ For a recurring failure or a batch beyond push three, ask a fresh agent to test 
 1. From a clean checkout of this head, [fix confirmed defects](../review/resolve-findings.md#fix-confirmed-defects) within the watch's permissions. Group related changes into commits and preserve published history.
 2. Check for late feedback and apply the same evidence and progress rules. Follow the repo's order for local tests and pre-push checks. Run a local [review](../review/SKILL.md) of the final change only when the developer asks or the repo requires it. Otherwise, let CI and the PR reviewers reassess the next push.
 3. Before each remote write, confirm the PR is still open, non-draft, and on the expected branches and commits. If either commit moved, preserve local work and reassess before acting. Immediately before pushing, check which open PRs the source branch would update. Stop if that list is uncertain or includes an unintended PR. Never force-push or push to the source repo's default branch.
-4. Once all local prerequisites pass, push the batch once. Apply [Review before a push](../review/round.md#review-before-a-push) to checks that need the new commit on the PR. Verify the remote head before counting the push. If the result is uncertain, reconcile it before any retry. Reply to or resolve bot threads only when authorized and after confirming the fix and latest thread. Resume the same watch on the new head, even after the fifth push.
+4. Once local prerequisites pass, apply [Review before a push](../review/round.md#review-before-a-push) to checks that need publication. Record the pending push **before sending it** with its number, previous remote head and exact outgoing commit. If the host can't retain that record across interruptions, stop before pushing.
+5. Push once and [verify the result](#recover-a-push). Confirm the fix and latest thread before any authorized reply or resolution. Resume collection on the new head, even after the fifth push.
+
+## Recover a push
+
+Use the same procedure after a push, a timeout, or an interruption. Read the live PR and branch history before retrying or counting another fix.
+
+- **The outgoing commit landed.** If it is the head or an ancestor of the new head on this branch, count that numbered push exactly once, even without a receipt. Save the count and clear the pending record. Repeated notifications cannot increment it again.
+- **The push definitely failed.** If the host confirms rejection and the old head is unchanged, clear the pending record without counting it. Stop on denied permission. Retry only after resolving the cause and repeating the pre-push checks.
+- **Still uncertain.** An unchanged head alone cannot rule out a delayed write. Keep the record and hand back the PR without editing, retrying, or claiming another push is available.
 
 ## Hand back the PR
 

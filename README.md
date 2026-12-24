@@ -96,12 +96,12 @@ Before opening a non-draft PR, [`prepare-pr`](skills/prepare-pr/SKILL.md) verifi
 | --- | --- |
 | "Prepare a PR description." | You get a title and body in chat. |
 | "Open a draft PR." | You get the draft link. Monitoring stays off. |
-| "Mark it ready for review." | The agent starts watching once it confirms the draft is ready. |
+| "Mark it ready for review." | The agent watches for feedback. Fixes require separate permission. |
 | "Open a PR and leave the rest to me." | You get the link and take over. |
 
-On the branch it published, the agent checks CI and PR feedback [the same way it checks panel findings](skills/review/resolve-findings.md). It tests fixes locally and pushes them together. CI and PR reviewers check the new commit. The agent runs another local review before pushing if you or the repo require one. You decide when to merge.
+The agent checks CI and PR feedback [the same way it checks panel findings](skills/review/resolve-findings.md). For a new non-draft PR it published, it tests routine fixes locally and pushes them together. Replying to bots and resolving threads each need separate permission. CI and PR reviewers check the new commit. The agent runs another local review before pushing if you or the repo require one. You decide when to merge.
 
-If a failure returns, a fresh agent investigates why. After three fix pushes, the watcher continues only when it can show progress and confirm what's still wrong. It checks the result of the fifth push and stops. It stops sooner if progress stalls, a decision needs you, or expected results haven't arrived within 30 minutes on a commit.
+If a failure returns, a fresh agent investigates why. After three fix pushes, the watcher continues only when it can show progress and confirm what's still wrong. It records each outgoing commit before pushing so an interrupted watch can recover the count. It checks the result of the fifth push and stops. It stops sooner if progress stalls, a decision needs you, or expected results haven't arrived within 30 minutes on a commit.
 
 To follow an existing PR, ask the agent to watch it. Say "watch and fix routine failures" to allow changes. If the host can't keep watching, the agent reports what's pending and tells you monitoring stopped. You can [choose which reviews to wait for](#choose-which-reviews-to-wait-for).
 
