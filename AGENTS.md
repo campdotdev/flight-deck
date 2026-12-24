@@ -1,6 +1,8 @@
 # Flight Deck
 
-Flight Deck is a software factory a solo developer adds to a repo. Two skills, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer runs the flows by hand or from Claude Desktop scheduled tasks, and approves every merge.
+Flight Deck is a toolkit for building software with an agent. Its everyday skills help developers explore ideas, shape features, and catch up on work.
+
+Autopilot is optional. Two flows, `/flight-deck:build` and `/flight-deck:check`, take a labelled issue to a reviewed pull request. A third, `/flight-deck:watch`, answers the review bots once check has passed the pull request. The maintainer approves every merge. Run flows by hand unless the Claude Desktop task passes the [launch test](docs/schedule-build-and-check.md#1-the-task-runs-the-flow).
 
 `/flight-deck:improve` scans the repo and files suggestions for the maintainer to triage. [Test improve](test/improve.md) on a test team.
 
@@ -18,9 +20,7 @@ git show archive/runner-plan:docs/adr/0010-review-bots-see-a-pr-only-after-check
 
 ## Agent skills
 
-### Issue tracker
-
-Linear, on the Flight Deck team (`FLD-`), through the Linear MCP server. See `docs/agents/issue-tracker.md`.
+For tracker procedures, see [the issue tracker guide](docs/agents/issue-tracker.md).
 
 ### Domain docs
 

@@ -1,6 +1,7 @@
 ---
 name: improve
 description: Scan the repo and file suggestions in Linear for the maintainer to triage. Run it only when the prompt is /flight-deck:improve.
+disable-model-invocation: true
 ---
 
 # /flight-deck:improve
@@ -17,17 +18,19 @@ Follow the repo's scanners in order. File one issue per suggestion, up to the re
 
 ## 1. Read the repo
 
-Read `flight-deck.toml` at the root of the repo the session started in. Without it, end and say that this repo has no repo record.
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the Autopilot configuration rules](../setup/configuration.md#autopilot). Stop without writing if the `autopilot` section is missing or invalid.
 
-- In `[improve]`, `scan` lists the scanner skills in order. When the slot is missing or empty, end with `nothing to scan` before any Linear call.
+- In `autopilot.improve`, `scan` lists the scanner skills in order. When the slot is missing or empty, end with `nothing to scan` before any Linear call.
 - In the same section, `cap` limits new issues across all scanners together. Use 3 when omitted. Require a nonnegative integer. At 0, end without scanning or writing. On invalid settings, explain the error and stop.
-- In `[labels]`, `improve` names the suggestion label. It defaults to `flight-improve`. Read the entry labels from `bug` and `feature`.
+- In `autopilot.labels`, `improve` names the suggestion label. It defaults to `flight-improve`. Read the entry labels from `bug` and `feature`.
 
-Read `AGENTS.md` and the docs it points to. Find the Linear team and the commands for tests, type checks, and starting the app. If the team is missing or ambiguous, stop without writing.
+Use `tracker.team` and `tracker.key` for Linear. Use `autopilot.commands` for proof. Only `test` and `ciOnly` supply test commands. Mark a `ciOnly` proof as CI only. Use `start` for the running app and `typecheck` for type checks.
 
-Confirm the team with `get_team`. Call `list_issue_labels` for that team with `includeGroups: true` and `includeArchived: true`. Follow every cursor. Require one active, ungrouped suggestion label. Check that its name and ID differ from both entry labels, `flight-bug`, `flight-feature`, `flight-status`, `building`, `checking`, `review`, `watching`, and `needs-you`. If you can't verify the labels, stop and point the maintainer to `/flight-deck:setup`.
+Confirm the team with `get_team`. Call `list_issue_labels` for that team with `includeGroups: true` and `includeArchived: true`. Follow every cursor. Require one active, ungrouped suggestion label. Check that its name and ID differ from both entry labels, `flight-bug`, `flight-feature`, `flight-status`, `building`, `checking`, `review`, `watching`, and `needs-you`. If you can't verify the labels, stop and point the maintainer to `/flight-deck:setup autopilot`.
 
 ## 2. Scan
+
+Read the [shared principle](../../PRINCIPLES.md) in the plugin. Use project decisions to assess suggestions. Keep the scan read-only.
 
 Run the scanners in slot order. For a bare name, read `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` if it exists, otherwise `~/.claude/skills/<name>/SKILL.md`. A path with a slash starts at the repo root and must resolve to a `SKILL.md` inside the repo. Report a missing, unsafe, or failed scanner and continue with the next one.
 

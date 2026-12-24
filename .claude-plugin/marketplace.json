@@ -5,7 +5,7 @@
 		{
 			"name": "flight-deck",
 			"source": "./",
-			"description": "Flight Deck's flows, which take a labelled Linear issue to a reviewed pull request."
+			"description": "Skills for exploring ideas and shaping features with an agent. Optional Autopilot flows take a Linear issue to a reviewed pull request."
 		}
 	]
 }

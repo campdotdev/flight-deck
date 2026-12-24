@@ -18,7 +18,7 @@ Commit nothing. Build commits the failing test you hand back. Throwaway scripts 
 
 Nobody is there to ask. Where upstream would ask a person, follow the rule in **When you can't build a loop**.
 
-When you explore the codebase, read `GLOSSARY.md`, if it exists, for a clear model of the modules involved, and read the ADRs in the area you touch.
+When exploring the codebase, read the [shared principle](../../PRINCIPLES.md). Use relevant project decisions to identify the expected behavior. Leave project records untouched.
 
 ## Redact
 
@@ -31,7 +31,7 @@ If you have a **tight** pass or fail signal for the bug, one that goes red on _t
 ### Ways to construct one, in roughly this order
 
 1. **Failing test** at whatever seam reaches the bug: unit, integration, or e2e.
-2. **Curl or HTTP script** against the running app. Start it the way the repo's `AGENTS.md` says.
+2. **Curl or HTTP script** against the running app. Use `autopilot.commands.start` from the repo's `flight-deck.yaml` when running under Autopilot. Otherwise use the project's startup instructions.
 3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
 4. **The browser MCP server**, when the session has one, driving the running app and asserting on the DOM, computed styles, the console, or the network. Chromium can't start from sandboxed Bash, so when the sandbox is on, a Playwright or Puppeteer script you run yourself won't work. Without the browser server, drive the app with `curl`.
 5. **Replay a captured trace.** Save a real payload or log to disk and replay it through the code path in isolation.

@@ -16,6 +16,8 @@ The brief is the issue's description. The maintainer writes it or reviews a sugg
 
 ## Principles
 
+Read the [shared principle](../../PRINCIPLES.md). Use the repo's terms and link relevant decisions in Context.
+
 ### Durability over precision
 
 The issue may wait for build while the codebase changes.
@@ -36,9 +38,9 @@ Describe **what** the system should do, not **how** to build it. Build explores 
 
 Every criterion is testable on its own, traces to the problem the brief describes, and names its proof. A proof is one of these:
 
-- **A test command:** one the repo's `AGENTS.md` names, such as `unit`, `integration`, or `e2e`. Build writes the criterion's test where that command runs it.
-- **running app:** build and check prove it in the app, started the way the repo's `AGENTS.md` says.
-- **type check only:** the change is proven when it compiles, such as a renamed export.
+- **A test command:** one listed in the repo's `flight-deck.yaml` under `autopilot.commands.test` or `autopilot.commands.ciOnly`. Build writes the criterion's test where that command runs it.
+- **running app:** build and check prove it in the app, started with `autopilot.commands.start`.
+- **type check only:** the change is proven when `autopilot.commands.typecheck` passes, such as a renamed export.
 
 A criterion whose test runs only in CI says "CI only", because build and check can't run it in a session.
 

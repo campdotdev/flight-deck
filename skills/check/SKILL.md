@@ -2,6 +2,7 @@
 name: check
 description: Judge the draft pull request that build opened for one issue. Prove the work on its head commit and review it, then mark it ready for the maintainer or send numbered findings back to build. Run it only when the prompt is /flight-deck:check.
 argument-hint: "[issue]"
+disable-model-invocation: true
 ---
 
 # /flight-deck:check
@@ -24,10 +25,9 @@ You run in a fresh session so that you judge the work, not build's account of it
 
 ## Read the repo
 
-The repo is the git repository the session started in. Read these before anything else:
+Read `flight-deck.yaml` at the root of the repo the session started in. Follow [the Autopilot configuration rules](../setup/configuration.md#autopilot) before doing anything else. Stop without writing if the `autopilot` section is missing or invalid. Use `tracker.team` and `tracker.key` for Linear, `autopilot.labels` for entry labels, and `autopilot.commands` for commands. Use `autopilot.check.review`. References to the repo's test, typecheck, and lint commands include all `prePush` checks.
 
-1. **The repo record**, `flight-deck.toml` at the repo root. `[labels]` names the entry labels: `bug` and `feature`. `[check]` names the skills for the `review` slot. Without the file, end and say that this repo has no repo record.
-2. **The repo's `AGENTS.md`** and the docs it points at for the task. Find the Linear team, the install, test, typecheck, and lint commands, and where worktrees go. Also find every other command the docs say must pass before a push, such as a format check. Where this skill says the repo's test, typecheck, and lint commands, it means those commands too. Without a Linear team named there, end and say so.
+Follow the repo's contributor rules, including any required approvals. Keep the original configuration throughout the run.
 
 A slot lists skills to follow in order. A bare name is Flight Deck's own skill at `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`. When Flight Deck has no skill of that name, such as `code-review`, it is the skill installed on this machine at `~/.claude/skills/<name>/SKILL.md`. A name with a slash, such as `.claude/skills/review/SKILL.md`, is a path from the repo root. Read each skill's `SKILL.md` and follow it. An empty or missing slot means nothing to follow.
 
@@ -74,14 +74,18 @@ Read the issue whole with `get_issue`, and its comments with `list_comments`. `l
 
 1. Run `git fetch origin`. Confirm that `git rev-parse origin/flight-deck/<issue>` prints the head. When it prints another commit, a push landed between the two reads, so start step 2 again.
 2. Find the base: `git merge-base origin/<baseRefName> <head>`.
-3. Add a detached worktree on the head: `git worktree add --detach <folder> <head>`. Use the folder the repo's docs name for worktrees, with the name `flight-check-<issue>`. When they name none, use `.worktrees/flight-check-<issue>` at the repo root, and first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it. When an earlier run left a worktree at that folder, remove it first with `git worktree remove --force <folder>`.
-4. Install dependencies there the way the repo's docs say.
+3. Add a detached worktree on the head: `git worktree add --detach <folder> <head>`. Use `flight-check-<issue>` under `autopilot.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it. When an earlier run left a worktree at that folder, remove it first with `git worktree remove --force <folder>`.
+4. Run the configured `install` commands there.
 
 Run every later command in that worktree. Read the diff with `git diff <base>...<head>`, and the commits with `git log <base>..<head> --oneline`.
 
 ## 5. Prove the work
 
+Read the [shared principles](../../PRINCIPLES.md) in the plugin. Apply [verify](../verify/SKILL.md) as an independent reviewer. Keep the commands, proof, and verdict rules below. Use project decisions as evidence under the finding rules. Leave project records untouched.
+
 Follow **Prove a bug** for a bug, or **Prove a feature** for a feature. Then, on the head, run the repo's test, typecheck, and lint commands. When one fails, run it on the base too. A command that fails on the base as well is not a finding, but name it in the verdict. A command that passes on the base and fails on the head is a finding.
+
+Apply [tool policies](../setup/configuration.md#tool-policies) even when the review slot is empty. Inspect the permitted reports for this head, including logs of successful jobs that publish findings. Account for [new or worsened findings](../verify/SKILL.md#account-for-tool-findings). Keep advisory results separate unless they establish a violation under step 7.
 
 After every run on the base, return the worktree to the head with `git checkout --force --detach <head>`.
 
@@ -97,11 +101,13 @@ A test that passes on the base proves nothing, so it is a finding. Its failing c
 
 ### Prove a feature
 
-Prove each criterion under the brief's `## Acceptance criteria` heading on the head, the way its proof names. A criterion proven false is a finding. When this session can't run a criterion's proof, mark the criterion unproven in the verdict. An unproven criterion isn't a finding, because the maintainer checks it by hand.
+Prove each criterion under the brief's `## Acceptance criteria` heading on the head, the way its proof names. Use only the configured `test`, `typecheck`, or `start` commands for local proof. For `ciOnly`, use step 2's evidence for that test on this head. Never run the command locally or infer a pass from another job. A criterion proven false is a finding. When this session can't run a criterion's proof, mark the criterion unproven in the verdict. An unproven criterion isn't a finding, because the maintainer checks it by hand.
 
 ## 6. Follow the review slot
 
 Follow each skill in the `review` slot on the diff from the base to the head. Where a skill asks for a fixed point or a base, give it the base. Where it asks what to review, give it that diff. Where it asks for the spec or the issue, give it the issue you read in step 3.
+
+For [review](../review/SKILL.md) or [panel](../panel/SKILL.md), lead one read-only round on this head with the [configured reviewers](../setup/configuration.md#review-skills). Confirm candidate findings in step 7. Report missing reviewers, open decisions, and gaps in verification separately in the verdict. A gap alone cannot send work back to build. A pass from check never implies approval from a missing reviewer.
 
 ## 7. Confirm the findings
 
@@ -117,6 +123,7 @@ Check's rules, for findings that come from step 2 or step 5:
 - "CI passes on the head commit."
 - "The bug's test fails on the base and passes on the head."
 - "The repo's test, typecheck, and lint commands pass on the head, or fail on the base too."
+- "The change introduces no failure of a required verification tool."
 - "Each acceptance criterion holds on the head."
 
 Treat what each review skill reports as a guess. Re-read the lines and confirm the case yourself before a finding goes in the verdict. Keep only the findings that have all four parts. A judgement call, such as a possible code smell, is not a finding. From `ponytail-review`, keep only the findings its `Verdict:` line names. When it prints no `Verdict:` line, such as `Looks good. Ship.`, it found nothing.
@@ -125,7 +132,11 @@ When several failing cases share one cause, make them one finding, and list each
 
 Every finding sends the issue back to build, so leave out style taste, hypotheticals, and problems in code the diff neither changes nor breaks.
 
-**Earlier findings.** A second pass judges the head in full, as a first pass does: steps 5 and 6 run on the whole diff from the base, not only on the commits since the earlier verdict. Then run each earlier finding's failing case again where it ran: on the head, or on the base for a finding about the base. Give the finding one of three states:
+**Earlier findings.** A second pass judges the head in full, as a first pass does: steps 5 and 6 run on the whole diff from the base, not only on the commits since the earlier verdict. Rerun each earlier local case on the head, or on the base for a finding about the base.
+
+For an earlier CI failure, inspect the corresponding job on this head in step 2. Leave pending jobs to a later run. A failed or cancelled job is still a finding. If the result is missing, stale, skipped, or inconclusive, pause as **Pause** says and keep the PR a draft. Never replay a CI-only case locally.
+
+Give each earlier finding one of three states:
 
 - **Fixed**: the failing case no longer shows the problem anywhere. A command that failed now passes in full. A failed CI check now passes. A bug's test that passed on the base now fails there for the reason the report gives.
 - **Open**: the failing case still shows the problem, even on another line or in another assertion. The finding goes in this verdict again, with a new number.
@@ -134,6 +145,8 @@ Every finding sends the issue back to build, so leave out style taste, hypotheti
 ## 8. Post the verdict and move the issue
 
 First run step 2's `gh pr view` again. When the head has moved, or the pull request is no longer a draft, end without a write. Say that the next run judges the new head.
+
+When no finding remains, confirm every applicable required tool passed on this head. If the policy is invalid or a required tool lacks a pass, pause as **Pause** says. This includes failures that also occur on the base. Name the gap and what the maintainer can do. Keep the pull request a draft.
 
 **A pass**, when no finding is left:
 
@@ -178,6 +191,8 @@ Earlier findings, from the verdict on commit `<earlier head>`:
 ```
 
 A pass then lists each proof in one line: CI, the bug's test with the base commit it failed on and its failure, or each criterion with its state, then the commands, then each review skill and what it found. When the `review` slot is empty, say that no review skill ran. Name any unproven criterion first, with the reason.
+
+Include tool results and any remaining advisory concerns in either verdict. Keep them outside the numbered list unless they qualify as findings.
 
 Findings follow as a numbered list. Each one has a short title, then its location, the line it breaks, and its failing case:
 

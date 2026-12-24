@@ -1,23 +1,23 @@
 # Flight Deck
 
-Flight Deck is a software factory a solo developer adds to a repo. Agents on the developer's machine take that repo's labelled issues to a reviewed pull request, and a person approves every merge.
+Flight Deck is a toolkit for building software with an agent. You can use its everyday skills on their own or set up Autopilot to work on issues.
 
 ## Language
 
-**Factory**:
-Flight Deck added to one repo: the flows, scheduled tasks, labels, and repo record that work that repo's issues.
+**Autopilot**:
+Flight Deck's optional automation. It works on Linear issues and brings pull requests back to the maintainer for review. The maintainer approves every merge.
 _Avoid_: Pipeline, bot
 
 **Repo**:
-The codebase a factory works on. Any repo a solo developer owns, new or existing.
+A Git repository where a developer uses Flight Deck.
 _Avoid_: Project (Linear uses that word for something else), codebase, app
 
 **Maintainer**:
-The person who owns a factory, approves every merge, and makes every call an agent hands back. The solo developer.
+The developer who owns the repo, approves every merge, and makes decisions the agent hands back.
 _Avoid_: Owner, admin
 
 **Issue**:
-A unit of work tracked in Linear. Its labels say whether the factory can take it and where it sits.
+A unit of work tracked in Linear. Its labels say whether Autopilot can take it and where it sits.
 _Avoid_: Ticket (as a separate concept), task, card
 
 **Suggestion**:
@@ -27,26 +27,40 @@ An issue improve files for the maintainer to triage. Its brief includes the scan
 The label that lets improve find earlier suggestions, including canceled ones. It defaults to `flight-improve` and stays on an accepted suggestion alongside the feature label. On its own it never lets build take the issue.
 
 **Tracker**:
-The system where a repo's issues live. For now, it is Linear.
+The system where a repo's issues live. Everyday skills can use the configured tracker. Autopilot flows require Linear.
 _Avoid_: System of record, error tracker (Sentry and PostHog file issues into the tracker and are not trackers)
 
+**Principle**:
+A rule of thumb shared across skills. For example, use the project's vocabulary and question a decision when evidence challenges its rationale.
+
+**Skill**:
+Instructions that teach an agent how to do one job, such as exploring an idea or reproducing a bug.
+
 **Flow**:
-A skill the factory runs. Improve suggests work. Build, check, and watch take an issue through its stages. The maintainer can run any flow by hand.
+A flow chooses which skills to use and when to stop. Shape helps a developer and an agent agree on a feature. Autopilot has four flows. Improve suggests work, and build, check, and watch take an issue through its stages.
 _Avoid_: Workflow, command
+
+**Independent review**
+
+A fresh agent examines a design or implementation without seeing the earlier conversation. The agent handling the task leads the review and verifies the findings.
+
+**Panel**
+
+An independent review by three different models. Each reviews the whole proposal or change. In Autopilot, check owns the draft verdict. A repo can also require a panel before a push.
 
 **Stage**:
 A step an issue passes through on its way to a pull request: build, then check, then watch once the review bots have reviewed it. Each stage is run by its own flow, in a fresh session.
 _Avoid_: Pipeline, phase
 
-**Factory session**:
+**Autopilot session**:
 A Claude Code session that a scheduled task starts to run one flow.
 _Avoid_: Agent run, job
 
 **Hand run**:
-A flow the maintainer starts in their own session. It does the same work as a factory session.
+An Autopilot flow the maintainer starts in their own session. It does the same work as an Autopilot session.
 
 **Scheduled task**:
-A Claude Desktop scheduled task that starts a factory session. A factory has one for each flow it runs on a schedule.
+A Claude Desktop scheduled task that starts an Autopilot session. Autopilot has one for each flow it runs on a schedule.
 _Avoid_: Runner (the archived design's program), cron job
 
 **Entry label**:
@@ -55,7 +69,7 @@ _Avoid_: Trigger label, tag
 
 **Flight status**:
 The single-select label group `flight-status`, which says where a taken issue sits: `building`, `checking`, `review`, `watching`, or `needs-you`. An issue with an entry label and no flight status is ready to take.
-_Avoid_: Factory status (the archived design's eight Linear statuses), state
+_Avoid_: State, the archived design's eight Linear statuses
 
 **Take**:
 To add the flow's own flight status to an issue before any other work, so that no other session starts it: `building` for build, or `watching` for watch.
@@ -66,7 +80,7 @@ To stop an issue's work until the maintainer acts. The session comments, sets `n
 _Avoid_: Block (blocking is a relation between issues), escalate
 
 **Repo record**:
-The TOML file a repo commits for its factory. It names the entry labels, the suggestion label, and the skills that fill each slot. It can limit how many suggestions improve files per run. The repo's build and test commands stay in its own `AGENTS.md`.
+The repo's `flight-deck.yaml` file. It can name the tracker, spec destination, code comment policy, verification tools, pull request reviewers, and local skills. The optional `autopilot` section holds the labels, commands, worktree location, skill slots, and suggestion cap.
 _Avoid_: Config, manifest, settings
 
 **Slot**:
@@ -102,9 +116,9 @@ The limit of 2 send-backs for one issue. On the third verdict with findings, che
 _Avoid_: Retry limit
 
 **Review bot**:
-A reviewer outside the repo's own workflows that reviews a pull request only once it is marked ready, such as Copilot code review. The skills in the repo record's `bots` slot name each one and say how to read it.
+An automated reviewer that reports on a pull request. For everyday work, `reviews` identifies which reviews to wait for. Autopilot uses the skills in its `watch.bots` slot to identify each reviewer and read its findings.
 _Avoid_: Bot (alone), AI reviewer
 
 **Round**:
-One watch run that pushes fixes for review bots' findings. Each push goes back through check. After 3 rounds since the maintainer last answered, watch pauses the issue in place of a fourth.
+In a PR watch, one confirmed push of fixes. Everyday [watch-pr](skills/watch-pr/SKILL.md#decide-whether-another-fix-will-help) checks progress after three rounds and allows at most five. Autopilot's `watch` sends each push back through check and pauses the issue before a fourth round since the maintainer last answered.
 _Avoid_: Bot round (the archived design's second verdict), iteration
