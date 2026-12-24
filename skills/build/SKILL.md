@@ -94,7 +94,7 @@ The earlier run already tested and pushed this head. Skip steps 3 and 4 and the 
 1. Run `git fetch origin`. Read origin's default branch with `git ls-remote --symref origin HEAD`.
 2. Run `${CLAUDE_PLUGIN_ROOT}/bin/flight-github clean` in the checkout the session started in. It removes the worktree and local branch of each issue whose pull request merged. It leaves a worktree that has uncommitted changes, or whose branch has commits the merged pull request lacks, and prints a line that starts with `left` for each one. Name each of those worktrees in your reply, with the reason. When the script fails, quote its message in your reply, and go on.
 3. An earlier run leaves its worktree and branch in place until the pull request merges, so look first. When `git worktree list` shows a worktree on `flight-deck/<issue>`, work there. When only the branch `flight-deck/<issue>` is left, add the worktree on it without `-b`. Otherwise add the worktree on a new branch from origin's default branch: `git worktree add <folder> -b flight-deck/<issue> origin/<default branch>`. For a sent-back or conflicted issue, start the new branch from `origin/flight-deck/<issue>` instead. Use `flight-deck-<issue>` under `autopilot.worktrees` (default `.worktrees` at the repo root). For the default folder, first add `.worktrees/` to `.git/info/exclude` unless `git check-ignore -q .worktrees/x` says git already ignores it.
-4. For a sent-back or conflicted issue, bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy of it each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
+4. For a pause identified in step 2 with a `Review pending` line, confirm a clean worktree at the recorded local head and an unchanged issue branch on origin (including its absence). Pause on any mismatch before updating the worktree. For a sent-back or conflicted issue, bring the branch up to origin's with `git merge --ff-only origin/flight-deck/<issue>`. When that fails, the branch and origin's copy of it each have commits the other lacks. Pause as **Pause** says, and name the commits on each side.
 5. Run the configured `install` commands there.
 
 Run every later command in that worktree.
@@ -103,9 +103,13 @@ Run every later command in that worktree.
 
 Read the [shared principles](../../PRINCIPLES.md) in the plugin. Use [verify](../verify/SKILL.md) during implementation within the issue's scope. Keep the proof, command, commit, and pause rules below. Limit documentation edits to the change the issue calls for.
 
-Follow **Answer a send-back** for a sent-back issue, or **Resolve a conflict** for a conflicted one. Otherwise follow **Build a bug** for a bug, or **Build a feature** for a feature. Commit as the repo's commit rules say.
+**Resume a pre-push review.** When resuming that `Review pending` pause, confirm the issue and build path still match. Inspect the unpushed commits and verify the recorded proof against the current requirements and the maintainer's answer. Pause on missing or unrelated work, or if you can't verify the evidence. Never publish on the strength of a comment alone.
 
-Before you push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass. Then complete any [repo-required pre-push review](../review/round.md#review-before-an-autopilot-push) on the outgoing commit. If blocked, follow **Pause** before step 5.
+Keep completed work. For a bug, preserve the failing test commit and its original failure output. Confirm the test passes on the fix. For a feature, recheck its criteria. For a send-back or conflict, verify the recorded fixes or merge against the current branches. Complete any remaining corrections, then repeat the checks and independent review below, even if the head stayed the same.
+
+**Other runs.** Follow **Answer a send-back** for a sent-back issue, or **Resolve a conflict** for a conflicted one. Otherwise follow **Build a bug** for a bug, or **Build a feature** for a feature. Commit as the repo's commit rules say.
+
+Before you push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass. Then complete any [repo-required pre-push review](../review/round.md#review-before-an-autopilot-push) on the outgoing commit. If review is blocked, follow **Pause** before step 5. Include a line `Review pending: <full local head hash>`, the build path, target commit, origin's issue head or its absence, the evidence needed for step 6, and what still needs review. Preserve that record if you pause again before pushing.
 
 ## 5. Open the draft pull request
 

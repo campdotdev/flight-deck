@@ -59,6 +59,8 @@ In a disconnected fixture, require one independent review of the committed diff 
 4. Configure `check.review: [review]`. Expect another independent review when check later judges the draft. Only check posts the verdict.
 5. Remove the pre-push requirement. Neither build nor watch should start a review. Check still follows its own slot.
 
+Repeat with a new bug. Commit a failing test, then its fix. Withhold the required reviewer after local checks pass and before the branch reaches origin. Expect the pause to identify the local head and preserve the failure output. Restore the reviewer and remove `needs-you`. Expect the same two commits, a passing regression test, repeated checks, and a fresh review before the first push. No second failing test is needed. Repeat with an unexpected local commit or a dirty worktree. Expect a pause without publishing either.
+
 ## Use the Autopilot review slot
 
 Use the example above for a dry run of [check steps 6 and 7](../skills/check/SKILL.md#6-follow-the-review-slot). Supply the requirement as the issue, the file as the diff, and `review: [panel]`. Keep all service calls disabled. Give one reviewer an earlier head and the others the current head.
