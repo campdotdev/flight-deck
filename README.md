@@ -230,6 +230,8 @@ autopilot:
     review: [code-review, review]
 ```
 
+If the repo requires an independent review before every push, build and watch get a fresh review of the committed changes before pushing. They pause if the review is unavailable or a finding remains unresolved. This works even with an empty `autopilot.check.review` list.
+
 Check follows the [configured review skills](skills/setup/configuration.md#review-skills) even for consequential changes. It leads one read-only round per head. A missing reviewer leaves the review incomplete. Check can still pass the change if required checks pass and it finds no confirmed violation. Build handles fixes.
 
 ## Scan the repo and triage suggestions

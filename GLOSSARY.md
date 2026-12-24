@@ -46,7 +46,7 @@ A fresh agent examines a design or implementation without seeing the earlier con
 
 **Panel**
 
-An independent review by three different models. Each reviews the whole proposal or change. In Autopilot, check leads the panel and owns the verdict.
+An independent review by three different models. Each reviews the whole proposal or change. In Autopilot, check owns the draft verdict. A repo can also require a panel before a push.
 
 **Stage**:
 A step an issue passes through on its way to a pull request: build, then check, then watch once the review bots have reviewed it. Each stage is run by its own flow, in a fresh session.

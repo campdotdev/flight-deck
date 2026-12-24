@@ -17,7 +17,7 @@ Use the trusted [project settings](../setup/configuration.md#project-verificatio
 
 Within one task, reuse a completed independent review only if it covers the same scope, revision, and requested reviewers. Honor requests for a fresh review.
 
-Under [Autopilot](../check/SKILL.md#6-follow-the-review-slot), check leads one read-only round on the supplied base and head. Use the issue, the repo's rules, and only the proof commands check permits. Return candidate findings and gaps to check. Check alone decides and posts the verdict. Build owns fixes.
+In Autopilot, use the issue, the starting checkout's rules, and only the proof commands the calling flow permits. Return findings and gaps to that flow. [Check](../check/SKILL.md#6-follow-the-review-slot) leads its own read-only round on the draft and alone posts the verdict. A [pre-push review](#review-before-an-autopilot-push) cannot replace it.
 
 ## Brief each reviewer
 
@@ -50,6 +50,14 @@ For code, [account for tool findings](../verify/SKILL.md#account-for-tool-findin
 Sometimes a required job runs only when a PR opens or a new commit lands. Report **Local review complete, CI pending** when every available required check passed, no material concerns remain, and the missing results can only come from that publication. Name the pending checks. A failed check, a missing local result, or a job already available on a draft cannot qualify.
 
 The lead may return this outcome to the caller only when every requested reviewer approved or reached this outcome for the same change. The caller can proceed with an authorized push or PR creation if repo rules allow it. Withhold approval and merge readiness until the required results pass on that revision. Reuse the review if the change stays the same.
+
+## Review before an Autopilot push
+
+When repo rules require independent review before a push, build or watch leads one read-only round after local checks, before changing draft status or pushing. Otherwise skip this step. It applies to the final committed diff, including retries, conflict resolutions and resumed fixes.
+
+Use the reviewers the repo requires, defaulting to one fresh agent. Give each the full diff from the target to the outgoing commit, the exact commit IDs, issue, repo rules and permitted checks. Follow [the reviewer brief](#brief-each-reviewer) and verify the findings. Reviewers never edit, publish, or start a flow.
+
+Proceed only on approval or [local review complete with CI pending](#review-before-a-push) when repo rules permit. Pause the issue on a missing reviewer, unresolved finding, or unmet prerequisite. Keep commits local. Recheck both commit IDs before publication. If either changed, reassess the diff, repeat affected checks, and get a fresh review before pushing. Never use this round as check's verdict or use a previous verdict to skip this round.
 
 ## Close the round
 

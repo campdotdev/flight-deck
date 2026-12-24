@@ -105,7 +105,7 @@ Read the [shared principles](../../PRINCIPLES.md) in the plugin. Use [verify](..
 
 Follow **Answer a send-back** for a sent-back issue, or **Resolve a conflict** for a conflicted one. Otherwise follow **Build a bug** for a bug, or **Build a feature** for a feature. Commit as the repo's commit rules say.
 
-Before you push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass.
+Before you push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass. Then complete any [repo-required pre-push review](../review/round.md#review-before-an-autopilot-push) on the outgoing commit. If blocked, follow **Pause** before step 5.
 
 ## 5. Open the draft pull request
 

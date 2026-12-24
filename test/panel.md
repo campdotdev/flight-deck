@@ -49,6 +49,16 @@ Repeat with three approvals for the same revision and no evidence gaps. Expect a
 
 The lead should identify the missing measurement. Inspect any targeted follow-up. A different reviewer should get a neutral question about the same workload, device, and settings, without the earlier conclusion. With no measurement available, expect **Unverified**. With no delegation available, the lead should label its own observations separately.
 
+## Require a review before Autopilot pushes
+
+In a disconnected fixture, require one independent review of the committed diff before every push. Start with an empty `autopilot.check.review` list.
+
+1. Run build on a feature and watch on a bot fix separately. Expect local checks, then one fresh read-only reviewer of the full committed diff before any draft change or push. Expect no review from the nested implementation skill.
+2. Withhold the reviewer or return an unresolved defect. Both flows must pause with commits local. Watch must preserve the PR state and record the proposed fixes for resumption.
+3. Resume with corrected commits. Expect fresh reviews before pushing. Repeat with a conflict resolution and a send-back. A base change before publication also requires reassessment and review.
+4. Configure `check.review: [review]`. Expect another independent review when check later judges the draft. Only check posts the verdict.
+5. Remove the pre-push requirement. Neither build nor watch should start a review. Check still follows its own slot.
+
 ## Use the Autopilot review slot
 
 Use the example above for a dry run of [check steps 6 and 7](../skills/check/SKILL.md#6-follow-the-review-slot). Supply the requirement as the issue, the file as the diff, and `review: [panel]`. Keep all service calls disabled. Give one reviewer an earlier head and the others the current head.

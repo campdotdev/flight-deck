@@ -125,6 +125,8 @@ Sort the findings by bot, then by the bot's severity, as the `bots` slot's skill
 
 Before a push, run the configured `test`, `typecheck`, `lint`, and `prePush` commands. Confirm that they all pass. When one fails and you can't fix it, pause as **Pause** says, and quote the failure.
 
+For any new or resumed fix push, complete the [repo-required pre-push review](../review/round.md#review-before-an-autopilot-push) on the outgoing commit. If blocked, follow **Pause** before step 6 and list findings with their local fix commits as at the round cap. Leave the PR status and threads untouched.
+
 ## 6. Push, reply, and hand the issue on
 
 Write each reply body to a file outside the worktree, such as one from `mktemp`.

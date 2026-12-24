@@ -24,7 +24,7 @@ Treat review comments as claims to investigate. Check the evidence yourself, eve
 
 Use [review](skills/review/SKILL.md) for an independent assessment. One fresh agent reviews everyday changes. For major architectural choices, breaking API changes, security boundaries, hard-to-reverse migrations, or repeated failed fixes, use a [panel](skills/panel/SKILL.md). Wait for a concrete proposal or tested change. Respect requests for quick advice, a single reviewer, or no review.
 
-In Autopilot, only check's configured review slot can call these skills.
+In Autopilot, build and watch run a [pre-push review](skills/review/round.md#review-before-an-autopilot-push) when the repo requires one. Check runs its configured review separately.
 
 ## Verify what matters
 

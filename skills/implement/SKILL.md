@@ -48,4 +48,4 @@ For everyday work, continue with [prepare-pr](../prepare-pr/SKILL.md) when the t
 
 ## When Autopilot calls
 
-Apply the calling flow's rules throughout. [Build](../build/SKILL.md#4-build-the-change) and [watch](../watch/SKILL.md) own scope, commands, proof, commits, and external actions. Preserve a supplied failing test and its commit. Keep build's required proof for each criterion. Follow the flow's pause or hold rules for unresolved choices. Return the work and evidence to the caller. Leave independent review to check's configured review slot.
+Apply the calling flow's rules throughout. [Build](../build/SKILL.md#4-build-the-change) and [watch](../watch/SKILL.md) own scope, commands, proof, commits, and external actions. Preserve a supplied failing test and its commit. Keep build's required proof for each criterion. Follow the flow's pause or hold rules for unresolved choices. Return the work and evidence to the caller. Start no reviews inside this skill under Autopilot. The calling flow handles any required pre-push review. Check handles the later draft review.

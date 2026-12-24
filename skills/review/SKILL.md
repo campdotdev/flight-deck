@@ -12,6 +12,6 @@ You lead the review. A fresh agent examines the work independently. You check th
 - For an ordinary review, use **one fresh agent**. It can use the same model in a new context.
 - For a requested panel or a [consequential change](../../PRINCIPLES.md#verify-feedback), use [panel](../panel/SKILL.md) for the whole review. Skip the single review.
 - Honor a request for one independent reviewer even on consequential work. For quick advice or your own opinion alone, answer directly. Respect requests to skip review.
-- Under Autopilot, follow [check's review slot](../check/SKILL.md#6-follow-the-review-slot). A configured `review` uses one fresh agent. Only a configured panel uses three.
+- Under Autopilot, follow the [repo's pre-push requirement](round.md#review-before-an-autopilot-push) for build or watch. For [check](../check/SKILL.md#6-follow-the-review-slot), use only its configured slot. `review` uses one fresh agent and `panel` uses three.
 
 For a single reviewer, follow [Run a review round](round.md). If delegation fails, report the independent review as **Unverified**. Keep your own observations separate.
