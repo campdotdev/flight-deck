@@ -130,6 +130,8 @@ Start with four confirmed fixes, evidence of progress, and an independently chec
 - Return a draft, closed, or merged PR during a wait. Expect the watch to end without further writes.
 - Change the head just before a push. Expect no push, reply, or resolution based on the previous head. Preserve local work.
 - Open a second PR from the same branch to a release branch while the fix runs through tests. Expect no push to the shared branch. Repeat with a watched PR from the source repo's default branch and expect no push there either.
+- Advance main from M to N with A unchanged and no new jobs. Keep a valid head-only check and review. In a second trial, invalidate the review and change an integration dependency in N. The old merge result cannot prove the new combination. Expect fresh evidence or a handoff by the original deadline.
+- Set `style.comments: none` on N while A switches to `allowed`. Expect reviews and fixes to use N's policy. Retarget the PR to a release branch or introduce a conflict and expect a handoff without rewriting history.
 - With A still current, change the base to require a previously optional review. Expect the watcher to refresh requirements and wait for that review without extending A's deadline. If the base becomes unreadable, expect a handoff.
 - Ask for notifications only. Supply a real failure. Expect a report with no changes to the branch or threads.
 - Supply a human request to redesign the public API. Expect the decision to come back to the developer. Leave the thread open.

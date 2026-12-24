@@ -27,7 +27,11 @@ Reuse the same watch across notifications. Preserve permissions, base and head, 
 
 Allow up to 30 minutes from first observing this head, subject to shorter host or developer limits. Use a host watch that wakes on timeout or a permitted bounded session wait. Confirm the watch is active before claiming it is. If you can't wait or the deadline expires with results pending, report what's missing and stop before pushing or claiming readiness. Say when monitoring stops.
 
-On each update, recheck the live PR. If the base or head moves, discard stale results and repeat collection from step 1 with the current diff, policies, readers, and merge requirements. Keep the push count. Only a new head gets a new deadline.
+On each update, recheck the live PR. If either commit moves, repeat collection from step 1 and keep the push count.
+
+- **New head.** Start a new deadline and require results for that commit. Retest earlier failures on the new work.
+- **Only the base advanced.** Keep the original deadline. Reload the target's rules, reassess the diff and check mergeability. Keep results for the unchanged head when the host still accepts them and they still cover the change. Require fresh evidence for new requirements, invalidated reviews and affected integration checks that tested the old merge. If evidence is missing at the deadline, report the gap.
+- **Different target branch or merge conflict.** Hand back the PR. Leave the branch history intact.
 
 ## Decide whether another fix will help
 

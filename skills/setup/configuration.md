@@ -49,7 +49,7 @@ style:
 
 If the file or setting is absent, use `links-only` without asking. Flag an unknown value and use the default until corrected. Follow explicit repo requirements, such as a ban on comments or mandatory public API documentation. Preserve required tool directives. Leave unrelated comments alone.
 
-In Autopilot, use the setting from the checkout where the session started. A change to the policy in a pull request cannot change how that pull request is judged.
+For everyday PR preparation, review and fixes, use the target commit's comment policy. Reload it if the target advances. In Autopilot, use the checkout where the session started. A PR cannot change the policy used to judge itself.
 
 ## Project verification
 
