@@ -4,6 +4,8 @@ Flight Deck is a toolkit for building software with an agent. Use its everyday s
 
 You can start a conversation in your own words. Claude can pick up on what you need as the conversation changes. Use a slash command if you want to choose a skill yourself. Autopilot flows require an explicit command. Before scheduling one, [test whether Claude Desktop can start it](docs/schedule-build-and-check.md#1-the-task-runs-the-flow).
 
+Flight Deck draws on [skills by Addy Osmani, Matt Pocock, Lauren Tan, and Theo Browne](CREDITS.md).
+
 ## Talk through an idea
 
 Use [`/flight-deck:talk-through`](skills/talk-through/SKILL.md) when something feels off or you want a second opinion. You can start with a half-formed thought.
